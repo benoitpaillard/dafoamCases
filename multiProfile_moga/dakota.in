@@ -32,7 +32,7 @@ interface,
 	copy_files = 'templateDir/*'#can be removed because nothing to copy
 	named 'workdirs/workdir'
 	file_save directory_save#comment to not save dirs
-	asynchronous evaluation_concurrency 4
+	asynchronous evaluation_concurrency 1
 #	failure_capture continuation
 	failure_capture recover 100
 

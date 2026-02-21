@@ -6,12 +6,12 @@ doc=FreeCAD.newDocument()
 if os.path.exists('profile'):os.remove('profile')
 if os.path.exists('box'):os.remove('box')
 
-mainJibRatio=2
+mainJibRatio=0.5
 jibL=2/(1+mainJibRatio)
 mainL=mainJibRatio*jibL
 
-rotations=[0,-40]#[0,-38.01979412]
-translations=[[0,0],[mainL,-.05]]#[[0,0],[0.9664187219+.5,-0.05]]#[[0,0],[0.98,-.12]]
+rotations=[0,-31.10044356]#[0,-40]
+translations=[[0,0],[mainL+-0.01716255619,-0.1083378353]]#[[0,0],[0.98,-.12]]
 scales=[mainL,jibL]#[1,1]
 
 
@@ -24,7 +24,7 @@ profile0=numpy.loadtxt('profile0')
 
 if os.path.exists('profile1'):os.remove('profile1')
 
-os.system('xfoil << EOF\n naca9401\n gdes \ntset\n\n0.1406803934\n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
+os.system('xfoil << EOF\n naca9401\n gdes \ntset\n\n0.1449327075\n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
 
 profiles=[list(profile0),list(numpy.loadtxt('profile1'))]
 
@@ -45,7 +45,7 @@ nPointFFD=int(len(box0)/2)
 
 if os.path.exists('box1'):os.remove('box1')
 
-os.system('xfoil << EOF\n naca9403\n gdes \ntset\n\n0.1406803934\n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
+os.system('xfoil << EOF\n naca9403\n gdes \ntset\n\n0.1449327075\n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
 
 boxes=[box0,numpy.loadtxt('box1')]
 

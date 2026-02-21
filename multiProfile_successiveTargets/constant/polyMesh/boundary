@@ -22,35 +22,35 @@ FoamFile
     {
         type            symmetry;
         inGroups        1(symmetry);
-        nFaces          38460;
-        startFace       77155;
+        nFaces          37530;
+        startFace       75287;
     }
     symmetry2
     {
         type            symmetry;
         inGroups        1(symmetry);
-        nFaces          38460;
-        startFace       115615;
+        nFaces          37530;
+        startFace       112817;
     }
     inout
     {
         type            patch;
         nFaces          88;
-        startFace       154075;
+        startFace       150347;
     }
     profile0
     {
         type            wall;
         inGroups        1(wall);
-        nFaces          653;
-        startFace       154163;
+        nFaces          420;
+        startFace       150435;
     }
     profile1
     {
         type            wall;
         inGroups        1(wall);
-        nFaces          388;
-        startFace       154816;
+        nFaces          642;
+        startFace       150855;
     }
 )
 

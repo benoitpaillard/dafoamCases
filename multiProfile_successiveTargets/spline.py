@@ -25,15 +25,15 @@ from matplotlib import pyplot as plt
 #        0 +--------------------------------------------------------------------+
 #          0            0.2           0.4          0.6           0.8            1
 
-xtop=0.2873757933#.2#absolute
-xbot=0.2*(0.5-xtop)+xtop#.01+xtop#absolute
+xtop=0.2379406084#.2#absolute
+xbot=0.1562836289*(0.5-xtop)+xtop#.01+xtop#absolute
 
 ytop1=1#absolute
-ytop2=0.8877892325*ytop1#.8*ytop1#relative
-ybot1=0.8508311243*ytop2#.7*ytop2#relative
-ybot2=0.2*(ytop1-ybot1)+ybot1#0.3465252401*(ytop1-ybot1)+ybot1#.5*(ytop1-ybot1)+ybot1#relative
+ytop2=0.7155816456*ytop1#.8*ytop1#relative
+ybot1=0.8674588356*ytop2#.7*ytop2#relative
+ybot2=0.8999948569*(ytop1-ybot1)+ybot1#.5*(ytop1-ybot1)+ybot1#relative
 
-ytop1Thick=0.3099640064#0.35
+ytop1Thick=0.3276234672#0.35
 
 #x = np.array([0,  xtop,    .5, 1-xtop, 1,1-xbot,    .5,  xbot, 0])
 #y = np.array([0, ytop2, ytop1,  ytop2, 0, ybot1, ybot2, ybot1, 0])
@@ -60,7 +60,7 @@ fig, ax = plt.subplots(1, 1)
 ax.plot(xi, yi, '-b')
 
 ### BOX
-offset=.1
+offset=.2
 x = np.array([1+offset/2, 1-xtop+offset,    .5,  xtop-offset,-offset/2,offset/2, xbot+offset,    .5, 1-xbot-offset, 1-offset/2,1+offset/2])
 y = np.array([-offset/10,  ytop2+offset, ytop1+offset, ytop2+offset,-offset/10,-offset/10,ybot1-offset, ybot2-offset,  ybot1-offset, -offset/10,-offset/10])
 

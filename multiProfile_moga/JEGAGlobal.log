@@ -438,3 +438,90 @@ Global Log logging to console window
 08:10:59: quiet- duplicate_free: 199 evaluations so far.
 20:26:22: quiet- duplicate_free: 7 generations so far.
 20:26:22: quiet- duplicate_free: 228 evaluations so far.
+JEGA Genetic Algorithm Optimization Software v2.7.0
+Run started Thu Jan  8 07:53:50 2026
+
+Global Log initialized using "normal" as default level.
+Global Log logging to file JEGAGlobal.log
+Global Log logging to console window
+07:53:50: quiet- JEGA Front End: Random seed = 1
+07:53:50: quiet- : Matched new set to a group that is not the current group.  Adopting the new group.
+07:53:50: quiet- Error encountered while retrieving parameter named "method.max_time" of type "d" from parameter database reading: Parameter not found for tag: method.max_time
+16:10:04: quiet- duplicate_free: 1 generation so far.
+16:10:04: quiet- duplicate_free: 50 evaluations so far.
+00:59:58: quiet- duplicate_free: 2 generations so far.
+00:59:58: quiet- duplicate_free: 89 evaluations so far.
+09:07:40: quiet- duplicate_free: 3 generations so far.
+09:07:40: quiet- duplicate_free: 121 evaluations so far.
+15:51:33: quiet- duplicate_free: 4 generations so far.
+15:51:33: quiet- duplicate_free: 151 evaluations so far.
+JEGA Genetic Algorithm Optimization Software v2.7.0
+Run started Fri Jan 16 18:16:39 2026
+
+Global Log initialized using "normal" as default level.
+Global Log logging to file JEGAGlobal.log
+Global Log logging to console window
+18:16:39: quiet- JEGA Front End: Random seed = 1
+18:16:39: quiet- : Matched new set to a group that is not the current group.  Adopting the new group.
+18:16:39: quiet- Error encountered while retrieving parameter named "method.max_time" of type "d" from parameter database reading: Parameter not found for tag: method.max_time
+18:16:39: quiet- duplicate_free: 1 generation so far.
+18:16:39: quiet- duplicate_free: 50 evaluations so far.
+18:16:39: quiet- duplicate_free: 2 generations so far.
+18:16:39: quiet- duplicate_free: 89 evaluations so far.
+18:16:39: quiet- duplicate_free: 3 generations so far.
+18:16:39: quiet- duplicate_free: 121 evaluations so far.
+18:16:39: quiet- duplicate_free: 4 generations so far.
+18:16:39: quiet- duplicate_free: 151 evaluations so far.
+20:49:23: quiet- duplicate_free: 5 generations so far.
+20:49:23: quiet- duplicate_free: 181 evaluations so far.
+06:30:54: quiet- duplicate_free: 6 generations so far.
+06:30:54: quiet- duplicate_free: 217 evaluations so far.
+14:24:00: quiet- duplicate_free: 7 generations so far.
+14:24:00: quiet- duplicate_free: 251 evaluations so far.
+23:47:15: quiet- duplicate_free: 8 generations so far.
+23:47:15: quiet- duplicate_free: 291 evaluations so far.
+11:44:46: quiet- duplicate_free: 9 generations so far.
+11:44:46: quiet- duplicate_free: 341 evaluations so far.
+21:39:30: quiet- duplicate_free: 10 generations so far.
+21:39:30: quiet- duplicate_free: 387 evaluations so far.
+11:18:54: quiet- duplicate_free: 11 generations so far.
+11:18:54: quiet- duplicate_free: 439 evaluations so far.
+JEGA Genetic Algorithm Optimization Software v2.7.0
+Run started Mon Jan 19 13:02:50 2026
+
+Global Log initialized using "normal" as default level.
+Global Log logging to file JEGAGlobal.log
+Global Log logging to console window
+13:02:50: quiet- JEGA Front End: Random seed = 1
+13:02:50: quiet- : Matched new set to a group that is not the current group.  Adopting the new group.
+13:02:50: quiet- Error encountered while retrieving parameter named "method.max_time" of type "d" from parameter database reading: Parameter not found for tag: method.max_time
+13:02:50: quiet- duplicate_free: 1 generation so far.
+13:02:50: quiet- duplicate_free: 50 evaluations so far.
+13:02:50: quiet- duplicate_free: 2 generations so far.
+13:02:50: quiet- duplicate_free: 89 evaluations so far.
+13:02:50: quiet- duplicate_free: 3 generations so far.
+13:02:50: quiet- duplicate_free: 121 evaluations so far.
+13:02:50: quiet- duplicate_free: 4 generations so far.
+13:02:50: quiet- duplicate_free: 151 evaluations so far.
+13:02:50: quiet- duplicate_free: 5 generations so far.
+13:02:50: quiet- duplicate_free: 181 evaluations so far.
+13:02:50: quiet- duplicate_free: 6 generations so far.
+13:02:50: quiet- duplicate_free: 217 evaluations so far.
+13:02:50: quiet- duplicate_free: 7 generations so far.
+13:02:50: quiet- duplicate_free: 251 evaluations so far.
+13:02:50: quiet- duplicate_free: 8 generations so far.
+13:02:50: quiet- duplicate_free: 291 evaluations so far.
+13:02:50: quiet- duplicate_free: 9 generations so far.
+13:02:50: quiet- duplicate_free: 341 evaluations so far.
+13:02:50: quiet- duplicate_free: 10 generations so far.
+13:02:50: quiet- duplicate_free: 387 evaluations so far.
+13:02:50: quiet- duplicate_free: 11 generations so far.
+13:02:50: quiet- duplicate_free: 439 evaluations so far.
+23:28:42: quiet- duplicate_free: 12 generations so far.
+23:28:42: quiet- duplicate_free: 492 evaluations so far.
+14:39:25: quiet- duplicate_free: 13 generations so far.
+14:39:25: quiet- duplicate_free: 547 evaluations so far.
+03:36:31: quiet- duplicate_free: 14 generations so far.
+03:36:31: quiet- duplicate_free: 608 evaluations so far.
+19:40:27: quiet- duplicate_free: 15 generations so far.
+19:40:27: quiet- duplicate_free: 676 evaluations so far.

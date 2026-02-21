@@ -290,15 +290,15 @@ class Top(Multipoint):
 ########################
 
         # define the design variables to the top level
-        self.add_design_var("aoa", lower=-5, upper=5, scaler=1.0)
-        for ii in range(len(profiles)):
-            self.add_design_var("shape"+str(ii), lower=-.01, upper=.01, scaler=1.0)
+        self.add_design_var("aoa", lower=-5, upper=5, scaler=.1)
+        for ii in [0]:#range(len(profiles)):
+            self.add_design_var("shape"+str(ii), lower=-.05, upper=.05, scaler=10)
 #            self.add_constraint("geometry.thickcon"+str(ii), lower=1, upper=1, scaler=1.0)
             self.add_constraint("geometry.linearcon"+str(ii), equals=0.0, scaler=1.0, linear=True)
             self.add_constraint("geometry.linearcon2"+str(ii), equals=0.0, scaler=1.0, linear=True)
         
-        self.add_design_var("translate1", lower=[-0.05, -0.05], upper=[0.05, 0.05], scaler=1.0)
-        self.add_design_var("twist1", lower=-1.0, upper=1.0, scaler=1.0)
+        self.add_design_var("translate1", lower=[-0.05, -0.05], upper=[0.05, 0.05], scaler=10)
+        self.add_design_var("twist1", lower=-2.5, upper=2.5, scaler=0.2)
         self.add_constraint("geometry.linearcon30", equals=0.0, scaler=1.0, linear=True)
 #            self.add_constraint("geometry.volcon"+str(ii), lower=1.0, scaler=1.0)
         

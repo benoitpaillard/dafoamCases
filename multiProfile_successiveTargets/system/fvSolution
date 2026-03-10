@@ -18,6 +18,12 @@ SIMPLE
 {
     consistent                         false;
     nNonOrthogonalCorrectors           0;
+        residualControl
+    {
+        p       1e-5;
+        U       1e-5;
+        nuTilda 1e-3;
+    }
 }
 
 solvers

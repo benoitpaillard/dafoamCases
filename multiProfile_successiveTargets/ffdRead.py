@@ -1,4 +1,9 @@
 import os,numpy,glob
+from stl import mesh
+
+os.system("surfaceMeshExtract -patches 'profile0' profile0.stl")
+# Using an existing stl file:
+mesh0 = mesh.Mesh.from_file('profile0.stl')
 
 os.system("csplit -z deformedFFD.dat /Zone/ '{*}'")
 
@@ -24,5 +29,13 @@ for ii in range(nElements):
 	
 ##debug
 
-#numpy.savetxt('LEconsProfile0',[1e-3,1e-3,0])
-#numpy.savetxt('TEconsProfile0',[1-1e-3,1e-3,0])
+test=numpy.array([numpy.mean([x for x in mesh0.v0 if x[0]>xx and x[0]<xx+.01], axis=0) for xx in [1e-3,0.1,0.2,0.3,0.4,0.5]])
+
+numpy.savetxt('LEconsProfile0',test)#[1e-2,1e-2,0])
+
+#point1=numpy.mean([x for x in mesh0.v0 if x[0]>0.4 and x[0]<.41], axis=0)
+#point0=numpy.mean([x for x in mesh0.v0 if x[0]>0.001 and x[0]<.01], axis=0)
+
+#numpy.savetxt('LEconsProfile0',point0)#[1e-2,1e-2,0])
+##numpy.savetxt('TEconsProfile0',[1-1e-2,1e-2,0])
+#numpy.savetxt('TEconsProfile0',point1)#[0.4,0.165,0])

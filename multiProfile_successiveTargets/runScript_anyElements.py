@@ -35,7 +35,7 @@ profiles=['profile'+str(i) for i in range(len(glob.glob('profile*.stl')))]
 U0 = 5.0
 p0 = 0.0
 nuTilda0 = 4.5e-5#nu*4.349*(turbl)**0.25
-CL_target = 2.5
+CL_target = 2.52
 aoa0 = 0
 #A0 = 1*(1+0.5+0.5)
 A0 = .1*(len(profiles))
@@ -165,7 +165,7 @@ class Top(Multipoint):
         self.geometry.nom_setConstraintSurface(tri_points)
 
         # Create reference axis for the twist variables
-        for ii in range(len(profiles)):
+        for ii in [1]:#range(len(profiles)):
             leListFlap = np.loadtxt('LEconsProfile'+str(ii))
             leListFlap = np.vstack((leListFlap,leListFlap))
             xFlap = leListFlap[:,0]
@@ -221,8 +221,8 @@ class Top(Multipoint):
                 shapes0.append({pts0[i, j, 0]: dir_y, pts0[-i-1, j, 0]: dir_y, pts0[i, j, 1]: dir_y, pts0[-i-1, j, 1]: dir_y})
         ############################
         ##### center
-        for j in range(pts0.shape[1]):
-            shapes0.append({pts0[int(pts0.shape[0]/2), j, 0]: dir_y, pts0[int(pts0.shape[0]/2), j, 1]: dir_y})
+#        for j in range(pts0.shape[1]):
+#            shapes0.append({pts0[int(pts0.shape[0]/2), j, 0]: dir_y, pts0[int(pts0.shape[0]/2), j, 1]: dir_y})
         
         
         ############################
@@ -256,15 +256,20 @@ class Top(Multipoint):
         leList=[]
         teList=[]
         for ii in [0]:
-            leList.append(np.loadtxt('LEconsProfile'+str(ii)))
-            leList[ii] = np.vstack((leList[ii],leList[ii]))
-            leList[ii][0,-1]=1e-4
-            leList[ii][1,-1]=.1-1e-4
-            teList.append(np.loadtxt('TEconsProfile'+str(ii)))
-            teList[ii] = np.vstack((teList[ii],teList[ii]))
-            teList[ii][0,-1]=1e-4
-            teList[ii][1,-1]=.1-1e-4
-            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList[ii], teList[ii], nSpan=2, nChord=10)
+#            leList.append(np.loadtxt('LEconsProfile'+str(ii)))
+#            leList[ii] = np.vstack((leList[ii],leList[ii]))
+#            leList[ii][0,-1]=1e-4
+#            leList[ii][1,-1]=.1-1e-4
+#            teList.append(np.loadtxt('TEconsProfile'+str(ii)))
+#            teList[ii] = np.vstack((teList[ii],teList[ii]))
+#            teList[ii][0,-1]=1e-4
+#            teList[ii][1,-1]=.1-1e-4
+#            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList[ii], teList[ii], nSpan=2, nChord=10)
+            leList=np.loadtxt('LEconsProfile'+str(ii))
+            leList[:,-1]=1e-4
+            teList=np.loadtxt('LEconsProfile'+str(ii))
+            teList[:,-1]=.1-1e-4
+            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList, teList, nSpan=6, nChord=2)
                             ###         setup the volume constraints
 #            self.geometry.nom_addVolumeConstraint("volcon"+str(ii), leList[ii], teList[ii], nSpan=2, nChord=10)
 
@@ -278,7 +283,7 @@ class Top(Multipoint):
 #            self.add_constraint("geometry.linearcon2"+str(ii), equals=0.0, scaler=1.0, linear=True)
 
         self.add_design_var("shape0", lower=-.05, upper=.05, scaler=10)
-        self.add_constraint("geometry.thickcon0", lower=1., upper=3.0, scaler=1)
+        self.add_constraint("geometry.thickcon0", lower=1., upper=1.5, scaler=1)
         self.add_design_var("translate1", lower=[-0.05, -0.05], upper=[0.05, 0.05], scaler=10)
         self.add_design_var("twist1", lower=-3.0, upper=3.0, scaler=0.2)
         
@@ -292,7 +297,7 @@ class Top(Multipoint):
 #        self.add_constraint("scenario1.aero_post.CL", lower=CL_target, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.CD", upper=10, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.skewness", upper=6.0, scaler=1.0)
-#        self.add_constraint("scenario1.aero_post.nonOrtho", upper=70.0, scaler=1.0)
+        self.add_constraint("scenario1.aero_post.nonOrtho", upper=70.0, scaler=1.0)
 
 
 # OpenMDAO setup
@@ -322,7 +327,10 @@ prob.driver.options["optimizer"] = args.optimizer
 #    }
 if args.optimizer == "IPOPT":
     prob.driver.opt_settings = {
-        "tol": 1.0e-5,
+        "tol": 1.0e-4,
+        "constr_viol_tol": 1e-4,
+        "dual_inf_tol": 1e-3,
+        "compl_inf_tol": 1e-4,
         "constr_viol_tol": 1.0e-5,
 #        "max_iter": 10,# for cl opt 3
         "max_iter": 100,# for cl opt 3
@@ -333,13 +341,16 @@ if args.optimizer == "IPOPT":
         "nlp_scaling_method": "none",
         "alpha_for_y": "full",
         "recalc_y": "yes",
-        'acceptable_tol': 1.0e-2,            # loosen acceptable KKT threshold
-        'acceptable_iter': 1,                # stop after 1 acceptable iterate
-        'acceptable_obj_change_tol': 1.0e-2, # objective change threshold
-        # optional: if you *still* want feasibility reasonably tight before early-stop
-"acceptable_constr_viol_tol": 1e-2,     # or 1e-4 if 1e-5 is too strict for your run
-# optional: if complementarity matters for your inequality constraints/bounds
-#"acceptable_compl_inf_tol": 1e-3,       # default is 1e-2
+  # acceptable early stop (for "Solved To Acceptable Level")
+  "acceptable_tol": 5e-3,
+  "acceptable_constr_viol_tol": 5e-3,
+  "acceptable_dual_inf_tol": 1e2,
+  "acceptable_compl_inf_tol": 5e-3,
+  # helpful if you use quasi-Newton / limited-memory Hessian:
+  "acceptable_obj_change_tol": 1e-3,
+
+  # key change vs your run:
+  "acceptable_iter": 5,      # require 5 successive acceptable iterates
         "print_info_string": "yes",
 	"print_level": 7,
     }

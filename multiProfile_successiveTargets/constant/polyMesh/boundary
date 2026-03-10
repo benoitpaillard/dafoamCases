@@ -1,7 +1,7 @@
 /*--------------------------------*- C++ -*----------------------------------*\
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
-|  \\    /   O peration     | Version:  2506                                  |
+|  \\    /   O peration     | Version:  2512                                  |
 |   \\  /    A nd           | Website:  www.openfoam.com                      |
 |    \\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
@@ -22,35 +22,35 @@ FoamFile
     {
         type            symmetry;
         inGroups        1(symmetry);
-        nFaces          37530;
-        startFace       75287;
+        nFaces          34293;
+        startFace       68803;
     }
     symmetry2
     {
         type            symmetry;
         inGroups        1(symmetry);
-        nFaces          37530;
-        startFace       112817;
+        nFaces          34293;
+        startFace       103096;
     }
     inout
     {
         type            patch;
         nFaces          88;
-        startFace       150347;
+        startFace       137389;
     }
     profile0
     {
         type            wall;
         inGroups        1(wall);
-        nFaces          420;
-        startFace       150435;
+        nFaces          452;
+        startFace       137477;
     }
     profile1
     {
         type            wall;
         inGroups        1(wall);
-        nFaces          642;
-        startFace       150855;
+        nFaces          511;
+        startFace       137929;
     }
 )
 

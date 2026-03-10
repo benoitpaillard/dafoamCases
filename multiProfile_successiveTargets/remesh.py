@@ -1,6 +1,6 @@
 import os, subprocess,glob,numpy
 
-for jj in [0.5]:#numpy.arange(.5,3,.25):
+for jj in [1]:#numpy.arange(.5,3,.25):
 
 	os.system("sed -i 's/^mainJibRatio=.*/mainJibRatio="+str(jj)+"/' multiProfile.py")
 
@@ -8,7 +8,7 @@ for jj in [0.5]:#numpy.arange(.5,3,.25):
 
 	os.system('rm -rf results;mkdir results')
 
-	Cls=numpy.arange(2.5,3.6,0.1)
+	Cls=numpy.arange(2.5,3,0.02)
 
 	for ii in range(len(Cls)):
 

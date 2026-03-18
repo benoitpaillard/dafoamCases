@@ -45,11 +45,11 @@ def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
     out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("all_CL_CD.csv")
 
-    matches = sorted(root.glob("**/ratio*/iter*/logOpt*"))
+    matches = sorted(root.glob("**/logOpt*"))
     matches = [p for p in matches if p.is_file()]
 
     if not matches:
-        print(f"No files found under {root} matching **/ratio*/iter*/logOpt*")
+        print(f"No files found under {root} matching **/logOpt*")
         sys.exit(2)
 
     total_pairs = 0

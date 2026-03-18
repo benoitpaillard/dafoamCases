@@ -24,8 +24,8 @@ localRefinement
 {
     "(profile.*)"
     {
-                cellSize 0.05;
-        refinementThickness 0.6;
+        cellSize 0.1;
+        refinementThickness 0.4;
     }
 }
 
@@ -33,16 +33,16 @@ surfaceMeshRefinement
 {
     hull
     {
-        surfaceFile "mep.stl";
-                cellSize 0.01;
-        refinementThickness 0.2;
+        surfaceFile "mep_forMesh.stl";
+        cellSize 0.025;
+        refinementThickness 0.1;
     }
 }
 
-refFine		0.001;
+refFine		0.0025;
 widthFine	0.012;
 
-refNormal		0.005;
+refNormal		0.01;
 widthNormal		0.05;
 
 objectRefinements

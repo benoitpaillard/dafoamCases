@@ -80,6 +80,13 @@ xi, yi = interpolate.splev([
 .8,	.85,	.875,	.9, 	#bottomRight
 1.
 ], tck)
+#xi, yi = interpolate.splev([
+#0.,	.05,	0.1,	.15, 	0.19,	#topRight
+#0.21, 	.25,	0.3,	.35,	.4,	#topLeft
+#.5,	.525,	.55,	.6,	0.65,	#bottomLeft
+#0.75,	.8,	.85,	.875,	.9, 	#bottomRight
+#1.
+#], tck)
 yi*=ytop1Thick
 
 ax.plot(xi, yi, 'or')
@@ -93,11 +100,6 @@ ax.set_aspect('equal', adjustable='box')
 plt.show()
 
 np.savetxt('box0',box.T[:-1])
-
-#import termplotlib as tpl
-#fig= tpl.figure()
-#fig.plot(x, y, 'o')
-#fig.show()
 
 
 

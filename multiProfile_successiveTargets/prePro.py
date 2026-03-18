@@ -2,6 +2,7 @@ from foamlib import FoamCase
 import numpy,os,glob
 
 os.system('surfaceGenerateBoundingBox mep.stl box.stl 10 10 10 10 0 0')
+os.system("surfaceTransformPoints -translate '(0 .05 0)' mep.stl mep_forMesh.stl")
 
 os.system('head -n -32 box.stl > temp.stl && mv temp.stl box.stl')
 

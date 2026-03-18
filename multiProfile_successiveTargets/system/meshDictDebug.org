@@ -35,14 +35,14 @@ surfaceMeshRefinement
     {
         surfaceFile "mep.stl";
         cellSize 0.05;
-        refinementThickness 0.2;
+        refinementThickness 0.1;
     }
 }
 
-refFine		0.002;
+refFine		0.005;
 widthFine	0.012;
 
-refNormal		0.01;
+refNormal		0.02;
 widthNormal		0.05;
 
 objectRefinements

@@ -60,7 +60,8 @@ profile0=numpy.loadtxt('profile0')
 
 if os.path.exists('profile1'):os.remove('profile1')
 
-os.system('xfoil << EOF\n naca9401\n gdes \ntset\n\n0.15\n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
+#os.system('xfoil << EOF\n naca9401\n gdes \ntset\n\n0.15\n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
+os.system('xfoil << EOF\n naca7401\n gdes \n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
 
 ##wing sail
 #os.system('xfoil << EOF\n naca0015\n gdes \n tgap 0.005\n0.3\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
@@ -117,7 +118,8 @@ nPointFFD=int(len(box0)/2)
 
 if os.path.exists('box1'):os.remove('box1')
 
-os.system('xfoil << EOF\n naca9403\n gdes \ntset\n\n0.15\n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
+#os.system('xfoil << EOF\n naca9403\n gdes \ntset\n\n0.15\n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
+os.system('xfoil << EOF\n naca7403\n gdes \n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
 #os.system('xfoil << EOF\n load profilCl2\n gdes \ntset\n0.05\n\n tgap 0.015\n1\n \nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box \n quit \n EOF')
 
 ##wing sail

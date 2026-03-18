@@ -24,8 +24,8 @@ localRefinement
 {
     "(profile.*)"
     {
-                cellSize 0.05;
-        refinementThickness 0.6;
+        cellSize 0.1;
+        refinementThickness 0.4;
     }
 }
 
@@ -33,16 +33,16 @@ surfaceMeshRefinement
 {
     hull
     {
-        surfaceFile "mep.stl";
-                cellSize 0.01;
-        refinementThickness 0.2;
+        surfaceFile "mep_forMesh.stl";
+        cellSize 0.025;
+        refinementThickness 0.1;
     }
 }
 
-refFine		0.001;
+refFine		0.0025;
 widthFine	0.012;
 
-refNormal		0.005;
+refNormal		0.01;
 widthNormal		0.05;
 
 objectRefinements
@@ -127,9 +127,9 @@ objectRefinements
     
         radius1 $widthFine;
     
-        p0 (0.98214245 -0.05325725 0.0);
+        p0 (0.954876720905304 -0.07842026650905609 0.0010000000474974513);
     
-        p1 (0.98214245 -0.05325725 1);
+        p1 (0.954876720905304 -0.07842026650905609 1);
     }
     LEProfile1Normal
     {
@@ -142,9 +142,9 @@ objectRefinements
     
         radius1 $widthNormal;
     
-        p0 (0.98214245 -0.05325725 0.0);
+        p0 (0.954876720905304 -0.07842026650905609 0.0010000000474974513);
     
-        p1 (0.98214245 -0.05325725 1);
+        p1 (0.954876720905304 -0.07842026650905609 1);
     }
     TEProfile1Fine
     {
@@ -157,9 +157,9 @@ objectRefinements
     
         radius1 $widthFine;
     
-        p0 (1.8328462 -0.524153 0.0);
+        p0 (1.7292349338531494 -0.6764761209487915 0.0010000000474974513);
     
-        p1 (1.8328462 -0.524153 1);
+        p1 (1.7292349338531494 -0.6764761209487915 1);
     }
     TEProfile1Normal
     {
@@ -172,9 +172,9 @@ objectRefinements
     
         radius1 $widthNormal;
     
-        p0 (1.8328462 -0.524153 0.0);
+        p0 (1.7292349338531494 -0.6764761209487915 0.0010000000474974513);
     
-        p1 (1.8328462 -0.524153 1);
+        p1 (1.7292349338531494 -0.6764761209487915 1);
     }
 }
 

@@ -29,13 +29,124 @@ args = parser.parse_args()
 
 
 profiles=['profile'+str(i) for i in range(len(glob.glob('profile*.stl')))]
+
+
+# =============================================================================
+# Rear-element axis / main-element anchor constraint setup
+# =============================================================================
+# This custom geometric constraint keeps the rear-element axis colinear with an
+# anchor point embedded in the main element. The rear axis is defined by two
+# embedded points A and B, typically near the flap leading and trailing edges.
+#
+# Provide the anchor point either by creating AnchorProfile1.txt (preferred) or
+# by editing HINGE_POINT_PROFILE1 below.
+#
+# File format accepted by the helper below:
+#   x y
+# or
+#   x y z
+#
+# If only x and y are given, z is set to 0.05 (mid-plane of the 2D extrusion).
+
+REAR_PROFILE_INDEX = 1
+HINGE_POINT_PROFILE1 = np.loadtxt('center0')#np.array([0.5, 0.14, 0.05])
+
+
+def _load_single_point(fname, default_z=0.05):
+    arr = np.atleast_1d(np.loadtxt(fname)).astype(float).reshape(-1)
+    if arr.size < 2:
+        raise ValueError(f"{fname} must contain at least x and y coordinates")
+    if arr.size == 2:
+        arr = np.array([arr[0], arr[1], default_z])
+    return arr[:3]
+
+
+def _get_constraint_points(profile_index=REAR_PROFILE_INDEX):
+    le_file = f"LEconsProfile{profile_index}"
+    te_file = f"TEconsProfile{profile_index}"
+    anchor_file = f"AnchorProfile{profile_index}.txt"
+
+    axis_a = _load_single_point(le_file)
+
+    if not os.path.isfile(te_file):
+        raise FileNotFoundError(
+            f"Missing {te_file}. The custom colinearity constraint needs a rear-axis point near the trailing edge."
+        )
+    axis_b = _load_single_point(te_file)
+
+    if os.path.isfile(anchor_file):
+        anchor = _load_single_point(anchor_file)
+    elif HINGE_POINT_PROFILE1 is not None:
+        anchor = np.asarray(HINGE_POINT_PROFILE1, dtype=float).reshape(3)
+    else:
+        raise FileNotFoundError(
+            f"Missing {anchor_file}. Create this file with the anchor-point coordinates inside the main element, or set HINGE_POINT_PROFILE1 in the script."
+        )
+
+    ref_chord = np.linalg.norm(axis_b[:2] - axis_a[:2])
+    if ref_chord <= 1.0e-12:
+        raise ValueError(
+            f"Rear-axis reference length built from {le_file} and {te_file} is zero."
+        )
+
+    return anchor, axis_a, axis_b, ref_chord
+
+
+ANCHOR_POINT_1, REAR_AXIS_POINT_A_1, REAR_AXIS_POINT_B_1, REAR_AXIS_REF_CHORD_1 = _get_constraint_points()
+
+
+class RearAxisAnchorConstraint(om.ExplicitComponent):
+    """Constraint g = 0 enforcing that anchor, A, and B remain colinear in x-y."""
+
+    def initialize(self):
+        self.options.declare("c_ref", types=float)
+
+    def setup(self):
+        self.add_input("anchor", shape=3)
+        self.add_input("axis_a", shape=3)
+        self.add_input("axis_b", shape=3)
+        self.add_output("rearAxisThroughAnchor", shape=1)
+
+        rows = np.zeros(3, dtype=int)
+        cols = np.arange(3, dtype=int)
+        self.declare_partials("rearAxisThroughAnchor", "anchor", rows=rows, cols=cols)
+        self.declare_partials("rearAxisThroughAnchor", "axis_a", rows=rows, cols=cols)
+        self.declare_partials("rearAxisThroughAnchor", "axis_b", rows=rows, cols=cols)
+
+    def compute(self, inputs, outputs):
+        H = inputs["anchor"]
+        A = inputs["axis_a"]
+        B = inputs["axis_b"]
+        c2 = self.options["c_ref"] ** 2
+
+        ax = H[0] - A[0]
+        ay = H[1] - A[1]
+        bx = B[0] - A[0]
+        by = B[1] - A[1]
+
+        outputs["rearAxisThroughAnchor"] = (ax * by - ay * bx) / c2
+
+    def compute_partials(self, inputs, partials):
+        H = inputs["anchor"]
+        A = inputs["axis_a"]
+        B = inputs["axis_b"]
+        c2 = self.options["c_ref"] ** 2
+
+        ax = H[0] - A[0]
+        ay = H[1] - A[1]
+        bx = B[0] - A[0]
+        by = B[1] - A[1]
+
+        partials["rearAxisThroughAnchor", "anchor"] = np.array([by, -bx, 0.0]) / c2
+        partials["rearAxisThroughAnchor", "axis_b"] = np.array([-ay, ax, 0.0]) / c2
+        partials["rearAxisThroughAnchor", "axis_a"] = np.array([ay - by, bx - ax, 0.0]) / c2
 # =============================================================================
 # Input Parameters
 # =============================================================================
 U0 = 5.0
 p0 = 0.0
 nuTilda0 = 4.5e-5#nu*4.349*(turbl)**0.25
-CL_target = 2.52
+CL_target = 3.099999999999999
 aoa0 = 0
 #A0 = 1*(1+0.5+0.5)
 A0 = .1*(len(profiles))
@@ -141,6 +252,13 @@ class Top(Multipoint):
         # add the geometry component (FFD)
         self.add_subsystem("geometry", OM_DVGEOCOMP(file="FFD/wing.xyz", type="ffd"))
 
+        # custom nonlinear geometric constraint enforcing that the rear-element
+        # axis keeps passing through an anchor point in the main element
+        self.add_subsystem(
+            "rear_axis_anchor_con",
+            RearAxisAnchorConstraint(c_ref=REAR_AXIS_REF_CHORD_1),
+        )
+
         # add a scenario (flow condition) for optimization, we pass the builder
         # to the scenario to actually run the flow and adjoint
         self.mphys_add_scenario("scenario1", ScenarioAerodynamic(aero_builder=dafoam_builder))
@@ -164,9 +282,20 @@ class Top(Multipoint):
         tri_points = self.mesh.mphys_get_triangulated_surface()
         self.geometry.nom_setConstraintSurface(tri_points)
 
+        # Add embedded pointsets used by the custom rear-axis/anchor constraint
+        self.geometry.nom_addPointSet(ANCHOR_POINT_1, "anchor_profile1")
+        self.geometry.nom_addPointSet(REAR_AXIS_POINT_A_1, "rear_axis_a_profile1")
+        self.geometry.nom_addPointSet(REAR_AXIS_POINT_B_1, "rear_axis_b_profile1")
+
+        idx3 = np.arange(3, dtype=int)
+
+        self.connect("geometry.anchor_profile1", "rear_axis_anchor_con.anchor", src_indices=idx3)
+        self.connect("geometry.rear_axis_a_profile1", "rear_axis_anchor_con.axis_a", src_indices=idx3)
+        self.connect("geometry.rear_axis_b_profile1", "rear_axis_anchor_con.axis_b", src_indices=idx3)
+
         # Create reference axis for the twist variables
         for ii in [1]:#range(len(profiles)):
-            leListFlap = np.loadtxt('LEconsProfile'+str(ii))
+            leListFlap = np.loadtxt('LEconsProfile'+str(ii))#LEconsProfile1 is a text file with the position of the leading edge of the rear profile
             leListFlap = np.vstack((leListFlap,leListFlap))
             xFlap = leListFlap[:,0]
             yFlap = leListFlap[:,1]
@@ -174,7 +303,7 @@ class Top(Multipoint):
             cFlap = Curve(x=xFlap, y=yFlap, z=zFlap, k=2)
             # Note here we set raySize=5 to avoid the warning when having highly skewed FFDs
             # "ray might not have been longenough to intersect the nearest curve."
-            self.geometry.nom_addRefAxis(name="Axis"+str(ii), curve=cFlap, axis="z", volumes=[ii], raySize=5)
+            self.geometry.nom_addRefAxis(name="Axis"+str(ii), curve=cFlap, axis="z", volumes=[ii], raySize=10)
             def translateVar(axis):
                 def translateflap(val, geo):
                     C = geo.extractCoef(axis)
@@ -202,7 +331,7 @@ class Top(Multipoint):
             self.dvs.add_output("twist"+str(ii), val=np.array([0.0]))
 
             self.connect("twist"+str(ii), "geometry.twist"+str(ii))
-            
+        
         pts = []
         shapes=[[]]*len(profiles)
         
@@ -217,8 +346,9 @@ class Top(Multipoint):
         for i in range(1,int(pts0.shape[0]/2)):
             for j in range(pts0.shape[1]):
                 # k=0 and k=1 move together to ensure symmetry
-                shapes0.append({pts0[i, j, 0]: dir_x, pts0[-i-1, j, 0]: -dir_x, pts0[i, j, 1]: dir_x, pts0[-i-1, j, 1]: -dir_x})
+#                shapes0.append({pts0[i, j, 0]: dir_x, pts0[-i-1, j, 0]: -dir_x, pts0[i, j, 1]: dir_x, pts0[-i-1, j, 1]: -dir_x})
                 shapes0.append({pts0[i, j, 0]: dir_y, pts0[-i-1, j, 0]: dir_y, pts0[i, j, 1]: dir_y, pts0[-i-1, j, 1]: dir_y})
+#            shapes0.append({pts0[i, 0, 0]: dir_y, pts0[-i-1, 0, 0]: dir_y, pts0[i, 0, 1]: dir_y, pts0[-i-1, 0, 1]: dir_y, pts0[i, 1, 0]: dir_y, pts0[-i-1, 1, 0]: dir_y, pts0[i, 1, 1]: dir_y, pts0[-i-1, 1, 1]: dir_y})
         ############################
         ##### center
 #        for j in range(pts0.shape[1]):
@@ -269,10 +399,10 @@ class Top(Multipoint):
             leList[:,-1]=1e-4
             teList=np.loadtxt('LEconsProfile'+str(ii))
             teList[:,-1]=.1-1e-4
-            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList, teList, nSpan=6, nChord=2)
+            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList, teList, nSpan=8, nChord=2)
                             ###         setup the volume constraints
 #            self.geometry.nom_addVolumeConstraint("volcon"+str(ii), leList[ii], teList[ii], nSpan=2, nChord=10)
-
+#            self.geometry.nom_addCurvatureConstraint1D("curvature1",start=[0.1, 0, 0.05],end=[0.9, 0, 0.05],nPts=20,axis=[0, 1, 0],curvatureType="mean",scaled=False,)
 ########################
 
         # define the design variables to the top level
@@ -283,7 +413,9 @@ class Top(Multipoint):
 #            self.add_constraint("geometry.linearcon2"+str(ii), equals=0.0, scaler=1.0, linear=True)
 
         self.add_design_var("shape0", lower=-.05, upper=.05, scaler=10)
-        self.add_constraint("geometry.thickcon0", lower=1., upper=1.5, scaler=1)
+        self.add_constraint("geometry.thickcon0", lower=1., upper=2., scaler=1)
+#        self.add_constraint("geometry.thickcon0", equals=1., scaler=1)
+        self.add_constraint("rear_axis_anchor_con.rearAxisThroughAnchor", lower=-2e-3, upper=2e-3, scaler=10.0)
         self.add_design_var("translate1", lower=[-0.05, -0.05], upper=[0.05, 0.05], scaler=10)
         self.add_design_var("twist1", lower=-3.0, upper=3.0, scaler=0.2)
         
@@ -297,7 +429,8 @@ class Top(Multipoint):
 #        self.add_constraint("scenario1.aero_post.CL", lower=CL_target, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.CD", upper=10, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.skewness", upper=6.0, scaler=1.0)
-        self.add_constraint("scenario1.aero_post.nonOrtho", upper=70.0, scaler=1.0)
+        self.add_constraint("scenario1.aero_post.nonOrtho", upper=70.0, scaler=0.01)
+#        self.add_constraint("geometry.curvature1", lower=0.0, upper=0.1, scaler=10.0)
 
 
 # OpenMDAO setup
@@ -327,14 +460,40 @@ prob.driver.options["optimizer"] = args.optimizer
 #    }
 if args.optimizer == "IPOPT":
     prob.driver.opt_settings = {
+    ############DEBUG
+    # much looser final convergence
+#    "tol": 1e-2,
+#    "constr_viol_tol": 1e-3,
+#    "dual_inf_tol": 1e-1,
+#    "compl_inf_tol": 1e-2,
+
+#    # stop early once things look roughly OK
+#    "acceptable_tol": 5e-2,
+#    "acceptable_constr_viol_tol": 5e-2,
+#    "acceptable_dual_inf_tol": 1e1,
+#    "acceptable_compl_inf_tol": 5e-2,
+#    "acceptable_obj_change_tol": 1e-2,
+#    "acceptable_iter": 2,
+
+#    # keep optimizer cheap
+#    "limited_memory_max_history": 5,
+#    "mu_strategy": "adaptive",
+#    "nlp_scaling_method": "none",
+
+#    # optional but useful for debug
+#    "max_iter": 50,
+
+#    # less terminal spam
+#    "print_level": 4,
+#    "print_info_string": "yes",
+#    "output_file": "opt_IPOPT_debug.txt",
+    
+    ######### PROD
+            "max_iter": 100,# for cl opt 3
         "tol": 1.0e-4,
         "constr_viol_tol": 1e-4,
         "dual_inf_tol": 1e-3,
         "compl_inf_tol": 1e-4,
-        "constr_viol_tol": 1.0e-5,
-#        "max_iter": 10,# for cl opt 3
-        "max_iter": 100,# for cl opt 3
-        "print_level": 5,
         "output_file": "opt_IPOPT.txt",
         "mu_strategy": "adaptive",
         "limited_memory_max_history": 10,
@@ -348,7 +507,6 @@ if args.optimizer == "IPOPT":
   "acceptable_compl_inf_tol": 5e-3,
   # helpful if you use quasi-Newton / limited-memory Hessian:
   "acceptable_obj_change_tol": 1e-3,
-
   # key change vs your run:
   "acceptable_iter": 5,      # require 5 successive acceptable iterates
         "print_info_string": "yes",

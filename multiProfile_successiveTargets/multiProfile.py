@@ -4,14 +4,15 @@ from FreeCAD import Base
 doc=FreeCAD.newDocument()
 
 if os.path.exists('profile'):os.remove('profile')
+
 if os.path.exists('box'):os.remove('box')
 
 mainJibRatio=1
 jibL=2/(1+mainJibRatio)
 mainL=mainJibRatio*jibL
 
-rotations=[0,-30]#[0,-38.01979412]
-translations=[[0,0],[mainL-.025,-.05]]#[[0,0],[0.9664187219+.5,-0.05]]#[[0,0],[0.98,-.12]]
+rotations=[0,-24]#[0,-38.01979412]
+translations=[[0,0],[mainL-.01,-.05]]#[[0,0],[0.9664187219+.5,-0.05]]#[[0,0],[0.98,-.12]]
 scales=[mainL,jibL]#[1,1]
 
 
@@ -20,6 +21,7 @@ if os.path.exists('profile0'):os.remove('profile0')
 
 ### from splines
 os.system('python spline.py')
+#os.system('python offset_extract_x05_balanced_lower_limited_uniform_clockwise.py profile0     --offset 0.005     --n-pairs 20     --axis-x 0.5     --lower-x-min 0.01     --lower-x-max 0.99     --prefix profile0_x05_uniform_clockwise     --plot')
 profile0=numpy.loadtxt('profile0')
 
 if os.path.exists('profile1'):os.remove('profile1')
@@ -41,6 +43,7 @@ os.system('cat '+(' ').join(['profile'+str(i)+'.stl' for i in range(len(rotation
 ###Generating box
 ### from splines
 box0=numpy.loadtxt('box0')
+#box0=numpy.loadtxt('profile0_x05_uniform_clockwise_raw_clockwise_xy.dat')
 
 nPointFFD=int(len(box0)/2)
 
@@ -61,9 +64,9 @@ boxWires=[Part.makePolygon([Base.Vector(*x) for x in box]) for box in boxes]
 boxWireFlap=[boxWires[ii].copy().rotate(Base.Vector(0,0,0),Base.Vector(0,0,1), rotations[ii]).scale(scales[ii]).translate(Base.Vector(*translations[ii])) for ii in range(len(rotations))]
 ####### SHITTY HACK TO REORDER POINTS FOR PLOT3D FORMAT
 for ii in range(len(boxWireFlap)):
-    boxCoords=numpy.array([[x.X,x.Y,x.Z] for x in boxWireFlap[ii].Vertexes])
+    boxCoords=numpy.array([[x.X,x.Y,-1e-3] for x in boxWireFlap[ii].Vertexes])
     boxCoords=numpy.vstack((boxCoords[:int(len(boxCoords)/2)],boxCoords[:int(len(boxCoords)/2)-1:-1])).T
-    boxCoords2=numpy.array([[x.X,x.Y,.1] for x in boxWireFlap[ii].Vertexes])
+    boxCoords2=numpy.array([[x.X,x.Y,.1+1e-3] for x in boxWireFlap[ii].Vertexes])
     boxCoords2=numpy.vstack((boxCoords2[:int(len(boxCoords2)/2)],boxCoords2[:int(len(boxCoords2)/2)-1:-1])).T
     numpy.savetxt('FFD/profile'+str(ii)+'.xyz',numpy.hstack([boxCoords,boxCoords2]))
 

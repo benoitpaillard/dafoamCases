@@ -36,7 +36,7 @@ profiles=['profile'+str(i) for i in range(len(glob.glob('profile*.stl')))]
 U0 = 5.0
 p0 = 0.0
 nuTilda0 = 4.5e-5#nu*4.349*(turbl)**0.25
-CL_target = 3.5
+CL_target = 2.7
 aoa0 = 0
 #A0 = 1*(1+0.5+0.5)
 A0 = .1*(len(profiles))
@@ -300,7 +300,7 @@ class Top(Multipoint):
         self.add_constraint("scenario1.aero_post.CL", equals=CL_target, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.CL", lower=CL_target, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.skewness", upper=6.0, scaler=1.0)
-#        self.add_constraint("scenario1.aero_post.nonOrtho", upper=70.0, scaler=1.0)
+        self.add_constraint("scenario1.aero_post.nonOrtho", upper=70.0, scaler=1.0)
 
 
 # OpenMDAO setup
@@ -330,10 +330,11 @@ prob.driver.options["optimizer"] = args.optimizer
 #    }
 if args.optimizer == "IPOPT":
     prob.driver.opt_settings = {
-        "tol": 1.0e-5,
-        "constr_viol_tol": 1.0e-5,
-#        "max_iter": 10,# for cl opt 3
-        "max_iter": 3,# for cl opt 3
+        "tol": 1.0e-4,
+        "constr_viol_tol": 1.0e-4,
+#        "max_iter": 10,#
+#        "max_iter": 3,# for cl opt 3
+                "max_iter": 500,# for cl opt 3
         "print_level": 5,
         "output_file": "opt_IPOPT.txt",
         "mu_strategy": "adaptive",

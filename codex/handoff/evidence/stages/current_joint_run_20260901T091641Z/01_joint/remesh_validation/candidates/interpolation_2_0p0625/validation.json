@@ -1,0 +1,115 @@
+{
+  "candidate_iteration": "interpolation_2_0.0625",
+  "optimizer_cl": 3.3961163373958567,
+  "cold_start": {
+    "samples_printed": 0,
+    "last_cl": null,
+    "last_window_std": null,
+    "last_window_slope": null,
+    "criteria_satisfied": false,
+    "reached_end_time": false
+  },
+  "strict_residual": {
+    "CL": 3.2529709662247726,
+    "CD": 0.29578319112433915,
+    "aoa_deg": 14.831654186068633,
+    "optimization_stage": "joint",
+    "primal_mode": "strict",
+    "field_scenario": "high_lift",
+    "stall_probe_enabled": true,
+    "stall_probe_aoa_deg": 13.831654186068633,
+    "stall_probe_CL": 3.263986694598475,
+    "lift_slope_margin": -0.011015728373702238,
+    "lift_slope_margin_limit": 0.0,
+    "stall_probe_delta_deg": 1.0,
+    "main_separation": 0.023606339826683056,
+    "flap_separation": 0.0037503270510553825,
+    "main_separation_limit": 0.3,
+    "flap_separation_limit": 0.3,
+    "optimizer_main_separation_limit": 0.3,
+    "optimizer_flap_separation_limit": 0.3,
+    "separation_tau_ref_pa": 1.0,
+    "separation_softplus_beta": 10.0,
+    "separation_measure_mode": "separatedAreaFraction",
+    "criteria_satisfied": false,
+    "minimal_residual": null,
+    "convergence_basis": null,
+    "force_stability": {
+      "satisfied": false,
+      "required_scenarios": 2,
+      "window": 8,
+      "relative_range_limit": 0.0005,
+      "relative_slope_limit": 0.0001,
+      "continuity_limit": 1e-06,
+      "field_residual_limit": 1e-05,
+      "scenarios": [
+        {
+          "samples": 8,
+          "last_cl": 3.25297096622,
+          "relative_range": 0.0006004309581956727,
+          "relative_slope_per_sample": 8.393931123177768e-05,
+          "reached_end_time": true,
+          "continuity_error": 1.95864146849e-07,
+          "field_initial_residuals": {
+            "U0": 2.93163735305e-07,
+            "U1": 3.35578401529e-07,
+            "he": 6.14611743023e-07,
+            "p": 4.41265684776e-07,
+            "nuTilda": 3.61574055793e-06
+          },
+          "satisfied": false
+        },
+        {
+          "samples": 8,
+          "last_cl": 3.2639866946,
+          "relative_range": 0.0005398486994981772,
+          "relative_slope_per_sample": 7.710395938445068e-05,
+          "reached_end_time": true,
+          "continuity_error": 1.6471037238e-07,
+          "field_initial_residuals": {
+            "U0": 2.61483541533e-07,
+            "U1": 3.00904372193e-07,
+            "he": 4.86663450432e-07,
+            "p": 3.72109354159e-07,
+            "nuTilda": 3.76914475492e-06
+          },
+          "satisfied": false
+        }
+      ]
+    }
+  },
+  "cold_force_stable": false,
+  "strict_converged": false,
+  "cold_strict_cl_delta": null,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": null,
+      "strict": 0.023606339826683056,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    },
+    "flap": {
+      "cold": null,
+      "strict": 0.0037503270510553825,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": -0.011015728373702238,
+    "limit": 0.0,
+    "available": true,
+    "satisfied": false
+  },
+  "stall_slope_satisfied": false,
+  "validated": false,
+  "validated_cl": null,
+  "validation_tier": "screening",
+  "screening_passed": false,
+  "screening_cl": null,
+  "restartable": false
+}

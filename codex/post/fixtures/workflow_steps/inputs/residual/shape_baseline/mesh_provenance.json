@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "mesh_backend": "snappy",
+  "evidence": [
+    "mesh.log: snappyHexMesh"
+  ],
+  "reason": "proven cached mesh backend",
+  "mesh_digest": "7ab4840859552c50fa414bac62ad51840aae88bf512dad299f6cf90ca6ec0fad"
+}

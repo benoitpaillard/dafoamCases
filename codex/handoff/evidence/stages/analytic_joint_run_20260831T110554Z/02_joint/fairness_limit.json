@@ -1,0 +1,16 @@
+{
+  "fairness_limited": false,
+  "limit": 3.5,
+  "boundary_fraction": 0.95,
+  "boundary_threshold": 3.3249999999999997,
+  "selected_ratios": {
+    "main_suction": 1.079120175861705,
+    "main_pressure": 1.1503318010012058,
+    "flap_suction": 1.0057965411523,
+    "flap_pressure": 0.9823286291206746
+  },
+  "maximum_selected_ratio": 1.1503318010012058,
+  "near_boundary": false,
+  "fairness_rejection_count": 0,
+  "fairness_rejections": []
+}

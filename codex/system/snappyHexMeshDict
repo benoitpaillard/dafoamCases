@@ -1,0 +1,126 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object snappyHexMeshDict;
+}
+
+castellatedMesh true;
+snap true;
+addLayers true;
+
+geometry
+{
+    main.stl { type triSurfaceMesh; name main; }
+    flap.stl { type triSurfaceMesh; name flap; }
+    nearBody
+    {
+        type searchableBox;
+        min (-0.20 -0.50 -0.01);
+        max ( 1.35  0.50  0.51);
+    }
+    wake
+    {
+        type searchableBox;
+        min (0.70 -0.50 -0.01);
+        max (4.00  0.50  0.51);
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells 2000000;
+    maxGlobalCells 8000000;
+    minRefinementCells 0;
+    maxLoadUnbalance 0.10;
+    nCellsBetweenLevels 3;
+
+    features
+    (
+        { file "main.eMesh"; level 6; }
+        { file "flap.eMesh"; level 6; }
+    );
+
+    refinementSurfaces
+    {
+        main { level (5 6); patchInfo { type wall; } }
+        flap { level (5 6); patchInfo { type wall; } }
+    }
+
+    resolveFeatureAngle 25;
+
+    refinementRegions
+    {
+        nearBody { mode inside; levels ((1e15 4)); }
+        wake { mode inside; levels ((1e15 3)); }
+    }
+
+    locationInMesh (5 2 0.25);
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch 5;
+    tolerance 2.0;
+    nSolveIter 100;
+    nRelaxIter 8;
+    nFeatureSnapIter 15;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes true;
+    layers
+    {
+        "(main|flap)" { nSurfaceLayers 3; }
+    }
+    expansionRatio 1.25;
+    finalLayerThickness 0.30;
+    minThickness 0.03;
+    nGrow 0;
+    featureAngle 180;
+    slipFeatureAngle 80;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 3;
+    nSmoothNormals 5;
+    nSmoothThickness 15;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 75;
+    nRelaxedIter 20;
+}
+
+meshQualityControls
+{
+    maxNonOrtho 65;
+    maxBoundarySkewness 5;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol 1e-13;
+    minTetQuality -1e30;
+    minArea -1;
+    minTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.02;
+    minVolRatio 0.005;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+    relaxed
+    {
+        maxNonOrtho 70;
+        maxBoundarySkewness 8;
+        maxInternalSkewness 6;
+        minTetQuality -1e30;
+    }
+}
+
+debug 0;
+mergeTolerance 1e-6;

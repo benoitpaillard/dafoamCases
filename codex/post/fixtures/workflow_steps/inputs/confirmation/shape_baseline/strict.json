@@ -1,0 +1,278 @@
+{
+  "CL": 3.3946932049038594,
+  "CD": 0.29966603766051847,
+  "aoa_deg": 14.822860841358523,
+  "optimization_stage": "joint",
+  "primal_mode": "strict",
+  "primal_stopping": {
+    "schema_version": 2,
+    "name": "residual_or_cl",
+    "cl_enabled": true,
+    "min_iterations": 100,
+    "end_time": 4000.0,
+    "std_tolerance": 0.0001,
+    "slope_tolerance_per_iteration": 1e-07,
+    "window_fraction": 0.25,
+    "minimum_window_samples": 8,
+    "normalization": "abs(mean(CL))",
+    "residual_tolerance": 1e-07,
+    "cold_start": false,
+    "angle_change_rule": "residual",
+    "angle_input_name": "patchV",
+    "angle_input_index": 1,
+    "angle_tolerance_deg": 1e-06,
+    "seed_angle_deg": 0.0,
+    "seed_angle_source": "0/U.gz:inletValue",
+    "max_invocations": 40,
+    "co_requirements": {
+      "continuity_max": null,
+      "field_residual_max": null,
+      "applies_to": "native_cl_stops"
+    },
+    "history_print_interval": 1
+  },
+  "primal_stops": [
+    {
+      "schema_version": 2,
+      "accepted": true,
+      "iteration": 101.0,
+      "cumulative_iterations": 1310.0,
+      "invocations": 12,
+      "invocation_log": [
+        {
+          "iteration": 124.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 165.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 112.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "residual",
+          "coincident_criterion": null
+        }
+      ],
+      "CL": 3.3946932049038594,
+      "native_exit_status": 0,
+      "stop_policy": "residual_or_cl",
+      "criterion": "residual",
+      "basis": "residual",
+      "rejection_reason": null,
+      "angle_change": {
+        "requested_deg": 14.822860841358523,
+        "state_deg": 0.0,
+        "state_angle_known": true,
+        "differs": true,
+        "rule": "residual",
+        "rule_applied": "residual_required"
+      },
+      "co_requirements": {
+        "continuity": {
+          "limit": null,
+          "value": 3.0526217087e-09,
+          "status": "not_required",
+          "enforced": false
+        },
+        "field_residual": {
+          "limit": null,
+          "value": 6.65605338388e-08,
+          "status": "not_required",
+          "enforced": false
+        },
+        "satisfied": true
+      },
+      "final_statistics": {
+        "criterion": "residual",
+        "coincident_criterion": null,
+        "iteration": 101.0,
+        "minimal_residual": 6.65605338388e-08,
+        "residual_tolerance": 1e-07,
+        "relative_std": null,
+        "std_tolerance": null,
+        "relative_slope_per_iteration": null,
+        "slope_tolerance": null,
+        "continuity_error": 3.0526217087e-09,
+        "field_initial_residuals": {
+          "U0": 1.3747708033e-08,
+          "U1": 5.1182267706e-09,
+          "he": 2.62540724074e-08,
+          "p": 2.20616499008e-08,
+          "nuTilda": 6.65605338388e-08
+        },
+        "field_residual_max": 6.65605338388e-08
+      }
+    },
+    {
+      "schema_version": 2,
+      "accepted": true,
+      "iteration": 101.0,
+      "cumulative_iterations": 2836.0,
+      "invocations": 10,
+      "invocation_log": [
+        {
+          "iteration": 1651.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 211.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 267.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "cl",
+          "coincident_criterion": null
+        },
+        {
+          "iteration": 101.0,
+          "criterion": "residual",
+          "coincident_criterion": null
+        }
+      ],
+      "CL": 3.3656581155513727,
+      "native_exit_status": 0,
+      "stop_policy": "residual_or_cl",
+      "criterion": "residual",
+      "basis": "residual",
+      "rejection_reason": null,
+      "angle_change": {
+        "requested_deg": 13.822860841358523,
+        "state_deg": 14.822860841358523,
+        "state_angle_known": true,
+        "differs": true,
+        "rule": "residual",
+        "rule_applied": "residual_required"
+      },
+      "co_requirements": {
+        "continuity": {
+          "limit": null,
+          "value": 3.57490606627e-09,
+          "status": "not_required",
+          "enforced": false
+        },
+        "field_residual": {
+          "limit": null,
+          "value": 6.23378081763e-08,
+          "status": "not_required",
+          "enforced": false
+        },
+        "satisfied": true
+      },
+      "final_statistics": {
+        "criterion": "residual",
+        "coincident_criterion": null,
+        "iteration": 101.0,
+        "minimal_residual": 6.23378081763e-08,
+        "residual_tolerance": 1e-07,
+        "relative_std": null,
+        "std_tolerance": null,
+        "relative_slope_per_iteration": null,
+        "slope_tolerance": null,
+        "continuity_error": 3.57490606627e-09,
+        "field_initial_residuals": {
+          "U0": 1.65520511085e-08,
+          "U1": 5.35345755608e-09,
+          "he": 2.7906115248e-08,
+          "p": 2.01729489473e-08,
+          "nuTilda": 6.23378081763e-08
+        },
+        "field_residual_max": 6.23378081763e-08
+      }
+    }
+  ],
+  "field_scenario": "high_lift",
+  "stall_probe_enabled": true,
+  "stall_probe_aoa_deg": 13.822860841358523,
+  "stall_probe_CL": 3.3656581155513727,
+  "lift_slope_margin": 0.029035089352486665,
+  "lift_slope_margin_limit": 0.0,
+  "stall_probe_delta_deg": 1.0,
+  "main_separation": 0.005821293482428228,
+  "flap_separation": 0.014199482722121752,
+  "main_separation_limit": 0.3,
+  "flap_separation_limit": 0.3,
+  "optimizer_main_separation_limit": 0.3,
+  "optimizer_flap_separation_limit": 0.3,
+  "separation_tau_ref_pa": 1.0,
+  "separation_softplus_beta": 10.0,
+  "separation_measure_mode": "separatedAreaFraction"
+}

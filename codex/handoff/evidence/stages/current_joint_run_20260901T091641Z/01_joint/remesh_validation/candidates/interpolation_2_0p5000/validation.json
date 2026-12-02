@@ -1,0 +1,78 @@
+{
+  "candidate_iteration": "interpolation_2_0.5",
+  "optimizer_cl": 3.407926451061411,
+  "cold_start": {
+    "samples_printed": 0,
+    "last_cl": null,
+    "last_window_std": null,
+    "last_window_slope": null,
+    "criteria_satisfied": false,
+    "reached_end_time": false
+  },
+  "strict_residual": {
+    "criteria_satisfied": false,
+    "minimal_residual": null,
+    "convergence_basis": null,
+    "force_stability": {
+      "satisfied": false,
+      "required_scenarios": 2,
+      "window": 8,
+      "relative_range_limit": 0.0005,
+      "relative_slope_limit": 0.0001,
+      "continuity_limit": 1e-06,
+      "field_residual_limit": 1e-05,
+      "scenarios": [
+        {
+          "samples": 8,
+          "last_cl": 3.23878388405,
+          "relative_range": 0.001674980679663348,
+          "relative_slope_per_sample": 0.00023661261466153923,
+          "reached_end_time": true,
+          "continuity_error": 5.53309469433e-07,
+          "field_initial_residuals": {
+            "U0": 8.38318547413e-07,
+            "U1": 1.01462346724e-06,
+            "he": 1.65908144909e-06,
+            "p": 1.24303200607e-06,
+            "nuTilda": 1.09251657017e-05
+          },
+          "satisfied": false
+        }
+      ]
+    }
+  },
+  "cold_force_stable": false,
+  "strict_converged": false,
+  "cold_strict_cl_delta": null,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    },
+    "flap": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": null,
+    "limit": null,
+    "available": false,
+    "satisfied": true
+  },
+  "stall_slope_satisfied": true,
+  "validated": false,
+  "validated_cl": null,
+  "validation_tier": "screening",
+  "screening_passed": false,
+  "screening_cl": null,
+  "restartable": false
+}

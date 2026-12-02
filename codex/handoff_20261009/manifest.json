@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "paths_relative_to": "bundle",
+  "created_at_utc": "2026-10-09T05:57:18.158655+00:00",
+  "source_revision": "723b5ce28db1a645507db0850b1057d6e8e68824",
+  "source_branch": "codex/two-element-maxlift-handoff-20260918",
+  "source_host": "jony3",
+  "image": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh",
+  "checkpoints": {
+    "snappy_control_20261005": {
+      "report": "restart/snappy_control_20261005/validation.json",
+      "validated_cl": 3.394693148763606,
+      "mesh_backend": "snappy",
+      "restartable": true,
+      "adjoint_scope": "high_lift.aero_post.CL objective",
+      "mesh_digest": "0bdba560ca08af6603c294d9053a730ef2c9825c2b6c4f2962aea799e760db2a",
+      "primary_fields": {
+        "U": "19c81949081f149cb86321c67c6bdb1d92c5934dbdfc0bd22167892224aed459",
+        "p": "d469f4f29fa176addd62e567b95a1680e157cbd3120101db9de2d3089d7a829e",
+        "T": "228d86fad645076348faa0a2648d32bdc26b7a00b6bcc1a078c7e2086be359e6",
+        "nuTilda": "ee89f71116d0d978b76a62eeb617607278ed221a670c728591261026f1c85b08",
+        "nut": "98b161ea6f56559569c38fbdfd7d9b1d708298ab104a70af5b6cc29b77b87110",
+        "alphat": "4af153c41e269c514c94ae9a3fd15e7a97259db002df52bb1c9b4e9ea23ad5eb"
+      },
+      "aoa_deg": 14.822860841358523,
+      "original_report": "/home/jony/dafoamRuns/multi-element-snappy-control-20261005T170812Z/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/validation.json",
+      "source_record": "logs/analysis/snappy_control_20261005/restart_checkpoint.json"
+    }
+  },
+  "scope": "Single restart checkpoint: the October 5 snappy control (CL 3.3946931488). Baseline reproduction; no optimization gain or independent accuracy claim.",
+  "excluded": [
+    "Docker image layers",
+    "processor decompositions",
+    "scenario_states",
+    "cold_start_seed",
+    "decomposition logs",
+    "coloring caches",
+    "credentials"
+  ],
+  "files": [
+    {
+      "path": "restart/snappy_control_20261005/candidate/FFD/twoElementFFD.xyz",
+      "bytes": 3248,
+      "sha256": "d50205651d6133c694cb4d3bed85a6565ed3ffdb76dc30ff9ae7ee8b2f4db408"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/adjoint.log",
+      "bytes": 80678,
+      "sha256": "87398cc9e80e3159f4c2d060e08b9d8cd291e610838d50cb819636ae9503ddb0"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/cad/flap.dat",
+      "bytes": 14096,
+      "sha256": "4df233ce834b4e581d6844eb4d8d6ac9bdadc25af2703dcabb7afeb49d157251"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/cad/geometry.json",
+      "bytes": 4919,
+      "sha256": "3d306bfd355e56647aee1f8dd08b009b08946a7c452857fa9af0ff44dd7724c4"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/cad/main.dat",
+      "bytes": 13815,
+      "sha256": "e2ece26b86a926413a3556a34e091b629ddb8b961936bd43b2786ad7dbff8bbf"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/0/T.gz",
+      "bytes": 95216,
+      "sha256": "228d86fad645076348faa0a2648d32bdc26b7a00b6bcc1a078c7e2086be359e6"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/0/U.gz",
+      "bytes": 365004,
+      "sha256": "19c81949081f149cb86321c67c6bdb1d92c5934dbdfc0bd22167892224aed459"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/0/alphat.gz",
+      "bytes": 119842,
+      "sha256": "4af153c41e269c514c94ae9a3fd15e7a97259db002df52bb1c9b4e9ea23ad5eb"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/0/nuTilda.gz",
+      "bytes": 107649,
+      "sha256": "ee89f71116d0d978b76a62eeb617607278ed221a670c728591261026f1c85b08"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/0/nut.gz",
+      "bytes": 118488,
+      "sha256": "98b161ea6f56559569c38fbdfd7d9b1d708298ab104a70af5b6cc29b77b87110"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/0/p.gz",
+      "bytes": 102912,
+      "sha256": "d469f4f29fa176addd62e567b95a1680e157cbd3120101db9de2d3089d7a829e"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/boundary",
+      "bytes": 1477,
+      "sha256": "b6c6cac021f45ce2f4810932c71e8f6c4b115d3cfa89281dd7af111397f37b60"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/cellLevel.gz",
+      "bytes": 7357,
+      "sha256": "a278894b1253b1cb0f396fe009a3b77c452bbdec81a84e55c232839b5c64fbab"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/cellZones.gz",
+      "bytes": 327,
+      "sha256": "1b20e14cd9ff6eb56293d5886a630ac0c2871c8f22704283c63b72dcde2b4cb7"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/faceZones.gz",
+      "bytes": 327,
+      "sha256": "816c52f44aff6365ad6eb4e54e0450cf99dafe744db5be75ced232ba76bb9597"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/faces.gz",
+      "bytes": 556364,
+      "sha256": "0f5f96ff5836a87e3524050cb18b0e8d1631e45e56e35325fda1517169df8ac6"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/level0Edge.gz",
+      "bytes": 360,
+      "sha256": "dd682d897158f84f34f861304d1642716e8854bd982f26240b3516daf23b279e"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/neighbour.gz",
+      "bytes": 58050,
+      "sha256": "2544c4f9ab40cbd003fd357c56e684404f2a0ae452df2c51c0f34620ab957b5c"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/owner.gz",
+      "bytes": 113165,
+      "sha256": "97bceb585942eeb9d4dc4b6e520901132fb99c2ac526cbd37a51be28a2f1fef4"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/pointLevel.gz",
+      "bytes": 21091,
+      "sha256": "54e04c067c480376991f10f512f67bafc3b6913aa6f406ca6d83d088b779007b"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/pointZones.gz",
+      "bytes": 392,
+      "sha256": "7724c14410398e6dff7ca05fb80223818d154ba224fe037abb8b88746da8cfb0"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/points.gz",
+      "bytes": 449232,
+      "sha256": "3147b4c774ac6bf7b06d7ecb2219034bb8e6a738b09d2ab6b624aaf7b1045593"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/sets/concaveCells.gz",
+      "bytes": 1800,
+      "sha256": "727796afec268c0e1edcae9b0224c2c49be41444433413eae97ea205fab6e6eb"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/sets/concaveFaces.gz",
+      "bytes": 340,
+      "sha256": "ffa05e65d680b2f3134761128488c47d9ac0440ffce41787d672a6f879b2b840"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/sets/twoInternalFacesCells.gz",
+      "bytes": 360,
+      "sha256": "bc0714f7ce212efb6a1e386e0e90ca93207dd1514d4884a5e1db67b9530f105a"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/sets/underdeterminedCells.gz",
+      "bytes": 38565,
+      "sha256": "98c498399c3fba014ee361cbaa103582fdd6b26812aa264e37cbbc87b06aca56"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/case_state/polyMesh/surfaceIndex.gz",
+      "bytes": 26849,
+      "sha256": "17c8752a6629c7982611dd5b05e3bec9bf3d709788a6034f0673fd19dc92624a"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/mesh.log",
+      "bytes": 100061,
+      "sha256": "a7929d5456914e212b0f04f94984facc015052b19854689a450ed0fd10305e9e"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/mesh_provenance.json",
+      "bytes": 232,
+      "sha256": "ae0c06f903c303f6c932d16c2c55314a5c1afa42b35eebc5894092a81596c7fc"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/primary.json",
+      "bytes": 572,
+      "sha256": "601ab846a29d3bfd965a4a039a6532d2a74c6992fcd48ed8f646d2af8a90f148"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/primary.log",
+      "bytes": 70767,
+      "sha256": "2b91c957d95943fba61109aff0b9d31e126a5a95457896a80a11350786d43dfe"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/primary_capture.json",
+      "bytes": 643,
+      "sha256": "28e5efabc8ebf13d483f90426cfa265b3cea1ebe31c471f78e915a9ac6227ee2"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/profile_regularity.json",
+      "bytes": 2588,
+      "sha256": "d434b92bf8a18544cc20060b65136840e3efda433d2b319ba461150137011148"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/strict.json",
+      "bytes": 766,
+      "sha256": "bb855aa8d07640f2c7a8aae8bba38d3d80866badfee3bb825fd53a3bb2f2bfe2"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/strict.log",
+      "bytes": 76806,
+      "sha256": "967d2c6727f28a5c10677f89f8bd37a3351188b93e9853652c6de5c5335b1263"
+    },
+    {
+      "path": "restart/snappy_control_20261005/candidate/validation.json",
+      "bytes": 5036,
+      "sha256": "dd5f2873b0d6cd0fa10ff587dff763b9a147cb6e0eb0d021dbd1f830295e9ff7"
+    },
+    {
+      "path": "restart/snappy_control_20261005/validation.json",
+      "bytes": 5812,
+      "sha256": "3108149720abc837c8b4fdcf75ee412c3a3f6194a83d09b6ac0f06aa66f305d0"
+    }
+  ],
+  "total_bytes": 2565206
+}

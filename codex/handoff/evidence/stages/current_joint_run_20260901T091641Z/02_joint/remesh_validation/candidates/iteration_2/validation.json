@@ -1,0 +1,78 @@
+{
+  "candidate_iteration": "2",
+  "optimizer_cl": 3.42029443635,
+  "cold_start": {
+    "samples_printed": 0,
+    "last_cl": null,
+    "last_window_std": null,
+    "last_window_slope": null,
+    "criteria_satisfied": false,
+    "reached_end_time": false
+  },
+  "strict_residual": {
+    "criteria_satisfied": false,
+    "minimal_residual": null,
+    "convergence_basis": null,
+    "force_stability": {
+      "satisfied": false,
+      "required_scenarios": 2,
+      "window": 8,
+      "relative_range_limit": 0.0005,
+      "relative_slope_limit": 0.0001,
+      "continuity_limit": 1e-06,
+      "field_residual_limit": 1e-05,
+      "scenarios": [
+        {
+          "samples": 8,
+          "last_cl": 3.22069895035,
+          "relative_range": 0.0029891822348379208,
+          "relative_slope_per_sample": 0.0004238915293293888,
+          "reached_end_time": true,
+          "continuity_error": 1.01269792272e-06,
+          "field_initial_residuals": {
+            "U0": 1.51364193696e-06,
+            "U1": 1.90108181887e-06,
+            "he": 2.85554609207e-06,
+            "p": 2.25444277925e-06,
+            "nuTilda": 1.70193253427e-05
+          },
+          "satisfied": false
+        }
+      ]
+    }
+  },
+  "cold_force_stable": false,
+  "strict_converged": false,
+  "cold_strict_cl_delta": null,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    },
+    "flap": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": null,
+    "limit": null,
+    "available": false,
+    "satisfied": true
+  },
+  "stall_slope_satisfied": true,
+  "validated": false,
+  "validated_cl": null,
+  "validation_tier": "screening",
+  "screening_passed": false,
+  "screening_cl": null,
+  "restartable": false
+}

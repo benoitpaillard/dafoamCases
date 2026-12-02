@@ -1,0 +1,80 @@
+{
+  "max_turn_limit_deg": 5.0,
+  "max_curvature_variation_ratio": 3.5,
+  "fairness_reference_enabled": true,
+  "elements": {
+    "main": {
+      "max_turn_deg": 2.377430352396201,
+      "point_index": 196,
+      "x_over_c": 0.021609288902155417,
+      "edge_exclusion": 0.02,
+      "limit_deg": 5.0,
+      "satisfied": true,
+      "fairness": {
+        "edge_exclusion": 0.05,
+        "smoothing_points": 7,
+        "surfaces": {
+          "suction": {
+            "curvature_variation": 4.389839919651175,
+            "max_abs_curvature": 3.6436712675364347,
+            "max_turn_deg": 1.105165313609387,
+            "inflection_count": 0,
+            "point_count": 128,
+            "reference_curvature_variation": 2.695070863276463,
+            "curvature_variation_ratio": 1.6288402577713077,
+            "limit_ratio": 3.5,
+            "satisfied": true
+          },
+          "pressure": {
+            "curvature_variation": 6.126055848192036,
+            "max_abs_curvature": 4.084372640134455,
+            "max_turn_deg": 1.1863375197341584,
+            "inflection_count": 1,
+            "point_count": 129,
+            "reference_curvature_variation": 3.1233170787816515,
+            "curvature_variation_ratio": 1.9613941504080967,
+            "limit_ratio": 3.5,
+            "satisfied": true
+          }
+        }
+      }
+    },
+    "flap": {
+      "max_turn_deg": 2.105896676053217,
+      "point_index": 196,
+      "x_over_c": 0.021723603916496817,
+      "edge_exclusion": 0.02,
+      "limit_deg": 5.0,
+      "satisfied": true,
+      "fairness": {
+        "edge_exclusion": 0.05,
+        "smoothing_points": 7,
+        "surfaces": {
+          "suction": {
+            "curvature_variation": 3.0639075396045605,
+            "max_abs_curvature": 3.1725859237653005,
+            "max_turn_deg": 0.9423105536330574,
+            "inflection_count": 0,
+            "point_count": 127,
+            "reference_curvature_variation": 2.69507086122889,
+            "curvature_variation_ratio": 1.136856022482277,
+            "limit_ratio": 3.5,
+            "satisfied": true
+          },
+          "pressure": {
+            "curvature_variation": 4.418835137374833,
+            "max_abs_curvature": 3.450082913513379,
+            "max_turn_deg": 0.968791695865025,
+            "inflection_count": 1,
+            "point_count": 130,
+            "reference_curvature_variation": 3.123317077695234,
+            "curvature_variation_ratio": 1.4147891576335219,
+            "limit_ratio": 3.5,
+            "satisfied": true
+          }
+        }
+      }
+    }
+  },
+  "satisfied": true
+}

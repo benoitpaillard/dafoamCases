@@ -1,0 +1,562 @@
+{
+ "schema_version": 1,
+ "purpose": "Frozen family-fingerprint inputs for post/test_topology_identity.py",
+ "family_table": "docs/FINDINGS_AND_DECISIONS.md sections 20-21 (offset 0 only)",
+ "control": {
+  "name": "snappy_control_20261005 (refinement_meshes offset_0)",
+  "mesh": {
+   "directory_digest": "0bdba560ca08af6603c294d9053a730ef2c9825c2b6c4f2962aea799e760db2a",
+   "coordinates_sha256": "bdb5acf5d47dc2035d65bffee388688a3fa730acb60f1072aaaf4b9325027d38",
+   "faces_sha256": "3c7f30a2d2e460ae1b606841f1f49c87f12142979ec89dccfd2784715709fa73",
+   "owner_sha256": "c401850e8b0fcdbcd2cf2ef8e7aeef1bc2d13f3189d41d7abd43e680645e8ae9",
+   "neighbour_sha256": "44aa74c26647a803b0d278434438ff70d7717ba10f4f06461552ade31a2b6c3a",
+   "connectivity_sha256": "9c3968903072fbc9326a358344ee893d1aefe49c4ee0c4d3af8eda9bdfd66347",
+   "boundary_sha256": "8db81ee713a47dfb2c2dc59d133e21416a35ab2f733266a6957c34db30e20ba7",
+   "format": "ascii",
+   "counts": {
+    "points": 35864,
+    "cells": 17096,
+    "faces": 69221,
+    "internal_faces": 34257
+   },
+   "patches": {
+    "main": {
+     "type": "wall",
+     "nFaces": 417,
+     "startFace": 34257
+    },
+    "flap": {
+     "type": "wall",
+     "nFaces": 99,
+     "startFace": 34674
+    },
+    "sym": {
+     "type": "symmetry",
+     "nFaces": 34192,
+     "startFace": 34773
+    },
+    "inout": {
+     "type": "patch",
+     "nFaces": 256,
+     "startFace": 68965
+    }
+   },
+   "sha256": "6fca2112187b2c56586d38970303103820341bc9c2ba0c1592c799100e12b22e"
+  },
+  "part_files": {
+   "boundary": "b6c6cac021f45ce2f4810932c71e8f6c4b115d3cfa89281dd7af111397f37b60",
+   "faces.gz": "0f5f96ff5836a87e3524050cb18b0e8d1631e45e56e35325fda1517169df8ac6",
+   "neighbour.gz": "2544c4f9ab40cbd003fd357c56e684404f2a0ae452df2c51c0f34620ab957b5c",
+   "owner.gz": "97bceb585942eeb9d4dc4b6e520901132fb99c2ac526cbd37a51be28a2f1fef4",
+   "points.gz": "3147b4c774ac6bf7b06d7ecb2219034bb8e6a738b09d2ab6b624aaf7b1045593"
+  },
+  "source": "logs/analysis/refinement_meshes_20261008/evidence/offset_0/polyMesh",
+  "cad_fit_max_m": {
+   "main": {
+    "max_m": 1.022639942310221e-08,
+    "mean_m": 1.3003682507016934e-09,
+    "p95_m": 4.382135818777934e-09
+   },
+   "flap": {
+    "max_m": 3.718854418260199e-08,
+    "mean_m": 7.885561351234399e-09,
+    "p95_m": 2.2866234794302532e-08
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "c1/interpolation_4_0p5000",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p5000/mesh.log",
+    "sha256": "ed7fd5c7e406d2bfb03f8950bb038abd2bcd38f221ae6e3f9920e380d6b141f5",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.08k",
+   "cells": 17078,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 97
+   },
+   "first_feature_marked_cells": 7,
+   "finding_family_by_cells": "A",
+   "log_excerpt": "Marked for refinement due to explicit features             : 7 cells.\nMarked for refinement due to explicit features             : 18 cells.\nMarked for refinement due to explicit features             : 30 cells.\nMarked for refinement due to explicit features             : 64 cells.\nMarked for refinement due to explicit features             : 16 cells.\nMarked for refinement due to explicit features             : 183 cells.\nMarked for refinement due to explicit features             : 237 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17078\n    hexahedra:     16075\n    prisms:        115\n    polyhedra:     888\n    Max aspect ratio = 315.54325445 OK.\n    Mesh non-orthogonality Max: 39.6144433849 average: 5.04111185655\n    Max skewness = 0.976071882335 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.39066474245e-05 -0.028092242519 0) (0.799932956696 0.101152754249 0.1)\n                    flap       97      194  ok (non-closed singly connected) (0.769542590662 -0.178931802511 0) (1.05541801453 -0.0256801814802 0.1)\n                     sym    34156    35822  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    34926    35822      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_4_0p7500",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7500/mesh.log",
+    "sha256": "c031d3802bb52e8b3488e9f26a256a77d93fa553a2903084b1d54cc3fa96d932",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.08k",
+   "cells": 17084,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 97
+   },
+   "first_feature_marked_cells": 7,
+   "finding_family_by_cells": "A",
+   "log_excerpt": "Marked for refinement due to explicit features             : 7 cells.\nMarked for refinement due to explicit features             : 12 cells.\nMarked for refinement due to explicit features             : 4 cells.\nMarked for refinement due to explicit features             : 37 cells.\nMarked for refinement due to explicit features             : 77 cells.\nMarked for refinement due to explicit features             : 190 cells.\nMarked for refinement due to explicit features             : 224 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17084\n    hexahedra:     16081\n    prisms:        115\n    polyhedra:     888\n    Max aspect ratio = 315.401193819 OK.\n    Mesh non-orthogonality Max: 39.5845974884 average: 5.04039163034\n    Max skewness = 0.962022862586 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.39361587524e-05 -0.0281122422849 0) (0.799932956696 0.101306388618 0.1)\n                    flap       97      194  ok (non-closed singly connected) (0.769563070841 -0.179023593664 0) (1.05539941788 -0.0256843945673 0.1)\n                     sym    34168    35834  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    34938    35834      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_4_0p7812",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7812/mesh.log",
+    "sha256": "f86b9e0575efbc7b7ffe793ffb509a7ebeec81e35c15eb5241e3229b2d2895c5",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.08k",
+   "cells": 17084,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 97
+   },
+   "first_feature_marked_cells": 7,
+   "finding_family_by_cells": "A",
+   "log_excerpt": "Marked for refinement due to explicit features             : 7 cells.\nMarked for refinement due to explicit features             : 14 cells.\nMarked for refinement due to explicit features             : 30 cells.\nMarked for refinement due to explicit features             : 8 cells.\nMarked for refinement due to explicit features             : 74 cells.\nMarked for refinement due to explicit features             : 33 cells.\nMarked for refinement due to explicit features             : 152 cells.\nMarked for refinement due to explicit features             : 233 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17084\n    hexahedra:     16081\n    prisms:        115\n    polyhedra:     888\n    Max aspect ratio = 315.389113272 OK.\n    Mesh non-orthogonality Max: 39.5806629085 average: 5.04293864151\n    Max skewness = 0.960288094507 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.39398454372e-05 -0.028114743306 0) (0.799932956696 0.101325594646 0.1)\n                    flap       97      194  ok (non-closed singly connected) (0.769565533066 -0.179035067558 0) (1.0553971529 -0.0256849245626 0.1)\n                     sym    34168    35834  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    34938    35834      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_4_0p7891",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7891/mesh.log",
+    "sha256": "af05ea0bfd50719f1ffa673913f26659103a5deadc8681b1ff502f6710d1033e",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17591,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 22 cells.\nMarked for refinement due to explicit features             : 44 cells.\nMarked for refinement due to explicit features             : 97 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 441 cells.\nMarked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 6 cells.\nMarked for refinement due to explicit features             : 1 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17591\n    hexahedra:     16514\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.387691892 OK.\n    Mesh non-orthogonality Max: 33.1226627497 average: 5.15115811663\n    Max skewness = 0.959623226217 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.39407651695e-05 -0.0281153680954 0) (0.799932956696 0.101330399878 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769566188625 -0.179037928581 0) (1.05539655685 -0.0257006223674 0.1)\n                     sym    35182    36952  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    36005    36952      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_4_0p7969",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7969/mesh.log",
+    "sha256": "aef0a5142c85722ee442ca6b6b6c948123827e91ef58bfde478a2cbf64dbb12c",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15915,
+   "wall_faces_2d": {
+    "main": 234,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 2,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 10 cells.\nMarked for refinement due to explicit features             : 12 cells.\nMarked for refinement due to explicit features             : 45 cells.\nMarked for refinement due to explicit features             : 92 cells.\nMarked for refinement due to explicit features             : 194 cells.\nMarked for refinement due to explicit features             : 26 cells.\nMarked for refinement due to explicit features             : 50 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15915\n    hexahedra:     15047\n    prisms:        114\n    polyhedra:     754\n    Max aspect ratio = 315.384491513 OK.\n    Mesh non-orthogonality Max: 33.1263129965 average: 4.80876221315\n    Max skewness = 0.959188777532 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      234      468  ok (non-closed singly connected) (-2.39416916335e-05 -0.0281159859256 0) (0.799932956696 0.101335216004 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769566784257 -0.179040804505 0) (1.05539596081 -0.025700710939 0.1)\n                     sym    31830    33212  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32470    33212      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_4_0p8125",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p8125/mesh.log",
+    "sha256": "abb9b51fb1046d735a166fa73e142791f25e3fed1760f8f2ff0003bfcaa4561f",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17590,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 22 cells.\nMarked for refinement due to explicit features             : 42 cells.\nMarked for refinement due to explicit features             : 40 cells.\nMarked for refinement due to explicit features             : 143 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 128 cells.\nMarked for refinement due to explicit features             : 233 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17590\n    hexahedra:     16513\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.374244044 OK.\n    Mesh non-orthogonality Max: 33.1335843419 average: 5.14965447245\n    Max skewness = 0.958316460426 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.39435308322e-05 -0.0281172424634 0) (0.799932956696 0.101344800672 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769568046042 -0.179046541452 0) (1.05539476871 -0.0257008863239 0.1)\n                     sym    35180    36950  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    36003    36950      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_4_0p8750",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p8750/mesh.log",
+    "sha256": "0c4009badcbf10cc062d42ef391ebc64266aa0572f6bb09d8176978caca5f83f",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17595,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 22 cells.\nMarked for refinement due to explicit features             : 37 cells.\nMarked for refinement due to explicit features             : 86 cells.\nMarked for refinement due to explicit features             : 187 cells.\nMarked for refinement due to explicit features             : 408 cells.\nMarked for refinement due to explicit features             : 88 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17595\n    hexahedra:     16518\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.331728105 OK.\n    Mesh non-orthogonality Max: 33.1645123583 average: 5.1420053764\n    Max skewness = 0.954872125931 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.39508915762e-05 -0.028122242638 0) (0.799932956696 0.101383205764 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769573215294 -0.179069474339 0) (1.05539011955 -0.0257015918759 0.1)\n                     sym    35190    36958  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    36013    36958      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_5_0p1250",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1250/mesh.log",
+    "sha256": "a71b7401a842e6f546ec745d560838cf4de84156f8943f26f6f9997b420d9a28",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17586,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 22 cells.\nMarked for refinement due to explicit features             : 44 cells.\nMarked for refinement due to explicit features             : 97 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 441 cells.\nMarked for refinement due to explicit features             : 1 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17586\n    hexahedra:     16509\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.621807298 OK.\n    Mesh non-orthogonality Max: 32.9077580752 average: 5.14738459364\n    Max skewness = 0.984903103565 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.35966403736e-05 -0.0280629177643 0) (0.799932956696 0.101074032795 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769539336819 -0.17886967957 0) (1.0554343462 -0.0256375050275 0.1)\n                     sym    35172    36946  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    35995    36946      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_5_0p1562",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1562/mesh.log",
+    "sha256": "0fd3b42968c0375cb29f4b85ec263732af97e3d35069ac81021435db3a3e0519",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17580,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 23 cells.\nMarked for refinement due to explicit features             : 49 cells.\nMarked for refinement due to explicit features             : 111 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 441 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17580\n    hexahedra:     16503\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.578457785 OK.\n    Mesh non-orthogonality Max: 32.9502837261 average: 5.14676916696\n    Max skewness = 0.980009153079 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.35341044141e-05 -0.0280655862851 0) (0.799932956696 0.101131166161 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769548764946 -0.178900033236 0) (1.05542910099 -0.0256257606691 0.1)\n                     sym    35160    36932  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    35983    36932      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_5_0p1641",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1641/mesh.log",
+    "sha256": "dac209034699e4d4f3062f51d72ed7529d38b334e85acbf67d1912bf8df33180",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15914,
+   "wall_faces_2d": {
+    "main": 234,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 22 cells.\nMarked for refinement due to explicit features             : 18 cells.\nMarked for refinement due to explicit features             : 44 cells.\nMarked for refinement due to explicit features             : 69 cells.\nMarked for refinement due to explicit features             : 32 cells.\nMarked for refinement due to explicit features             : 109 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15914\n    hexahedra:     15044\n    prisms:        115\n    polyhedra:     755\n    Max aspect ratio = 315.571927069 OK.\n    Mesh non-orthogonality Max: 32.9615515324 average: 4.80796799189\n    Max skewness = 0.978772347739 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      234      468  ok (non-closed singly connected) (-2.35184818718e-05 -0.0280662412327 0) (0.799932956696 0.101145473222 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769551145489 -0.178907632828 0) (1.05542778969 -0.0256228254101 0.1)\n                     sym    31828    33210  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32468    33210      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_5_0p1719",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1719/mesh.log",
+    "sha256": "6954cdae5655f02be2c6bcad9f4e7920ad3ee36fdce0b208edbcca60082b60fe",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17586,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 27 cells.\nMarked for refinement due to explicit features             : 46 cells.\nMarked for refinement due to explicit features             : 98 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 443 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17586\n    hexahedra:     16509\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.555571162 OK.\n    Mesh non-orthogonality Max: 32.9731666983 average: 5.141837984\n    Max skewness = 0.977540499742 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.35028630021e-05 -0.0280669203039 0) (0.799932956696 0.101159736317 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769553363297 -0.178915217519 0) (1.05542647839 -0.0256198898256 0.1)\n                     sym    35172    36942  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    35995    36942      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_5_0p1875",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1875/mesh.log",
+    "sha256": "5d8b528e7a4e4a97541f633fe1f0496e5eb479f417401af3a392e8a76575e8f2",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17583,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 19 cells.\nMarked for refinement due to explicit features             : 42 cells.\nMarked for refinement due to explicit features             : 96 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 173 cells.\nMarked for refinement due to explicit features             : 275 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17583\n    hexahedra:     16506\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.542066918 OK.\n    Mesh non-orthogonality Max: 32.9934775772 average: 5.15057205854\n    Max skewness = 0.975108521846 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.34716251606e-05 -0.0280682543243 0) (0.799932956696 0.101188306714 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769558079636 -0.178930401802 0) (1.05542385578 -0.0256140200607 0.1)\n                     sym    35166    36936  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    35989    36936      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_5_0p2500",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p2500/mesh.log",
+    "sha256": "5bb9025105c3c64b95d953d1d6e6fb3a4930ee915b753f6f9334e5b03ef6f03e",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15896,
+   "wall_faces_2d": {
+    "main": 232,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 12 cells.\nMarked for refinement due to explicit features             : 33 cells.\nMarked for refinement due to explicit features             : 67 cells.\nMarked for refinement due to explicit features             : 85 cells.\nMarked for refinement due to explicit features             : 103 cells.\nMarked for refinement due to explicit features             : 108 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15896\n    hexahedra:     15031\n    prisms:        113\n    polyhedra:     752\n    Max aspect ratio = 315.451489697 OK.\n    Mesh non-orthogonality Max: 33.0784084323 average: 4.79878596339\n    Max skewness = 0.96549357637 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      232      464  ok (non-closed singly connected) (-2.43252960332e-05 -0.0280735834629 0) (0.799932956696 0.101302598866 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769576919848 -0.178991124034 0) (1.05541336536 -0.0255883784081 0.1)\n                     sym    31792    33170  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32430    33170      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_5_0p5000",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p5000/mesh.log",
+    "sha256": "c19ac046b6525e853fa082324f6e96822f107729fcc5bb3cc713ba17430b62a3",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15889,
+   "wall_faces_2d": {
+    "main": 232,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 2,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 5 cells.\nMarked for refinement due to explicit features             : 12 cells.\nMarked for refinement due to explicit features             : 22 cells.\nMarked for refinement due to explicit features             : 47 cells.\nMarked for refinement due to explicit features             : 101 cells.\nMarked for refinement due to explicit features             : 87 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15889\n    hexahedra:     15024\n    prisms:        113\n    polyhedra:     752\n    Max aspect ratio = 315.093656211 OK.\n    Mesh non-orthogonality Max: 33.085520216 average: 4.79689335391\n    Max skewness = 0.926587612982 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      232      464  ok (non-closed singly connected) (-2.38247065529e-05 -0.0280949516388 0) (0.799932956696 0.101759693316 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769652041445 -0.179233953357 0) (1.05537116528 -0.0254851371939 0.1)\n                     sym    31778    33156  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32416    33156      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_6_0p0625",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0625/mesh.log",
+    "sha256": "94f988bfe58071a9cd8f1f2c036feec0d34ac092e80575f11ce541f5d5cbf4da",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17586,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 32 cells.\nMarked for refinement due to explicit features             : 49 cells.\nMarked for refinement due to explicit features             : 98 cells.\nMarked for refinement due to explicit features             : 206 cells.\nMarked for refinement due to explicit features             : 443 cells.\nMarked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 6 cells.\nMarked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 1 cells.\nMarked for refinement due to explicit features             : 6 cells.\nMarked for refinement due to explicit features             : 6 cells.\nMarked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 3 cells.\nMarked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17586\n    hexahedra:     16509\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.614409934 OK.\n    Mesh non-orthogonality Max: 32.9498093771 average: 5.15280638608\n    Max skewness = 0.978762818012 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.36571312252e-05 -0.0280661139187 0) (0.799932956696 0.101026252681 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769546999915 -0.178905203938 0) (1.05543208122 -0.025665185143 0.1)\n                     sym    35172    36946  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    35995    36946      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_6_0p0703",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0703/mesh.log",
+    "sha256": "6d65b8d547bc17f8202b39b4871b565a8b332e1ae5fd12e30335d53a483b3255",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15400,
+   "wall_faces_2d": {
+    "main": 234,
+    "flap": 97
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "D",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 6 cells.\nMarked for refinement due to explicit features             : 29 cells.\nMarked for refinement due to explicit features             : 63 cells.\nMarked for refinement due to explicit features             : 110 cells.\nMarked for refinement due to explicit features             : 32 cells.\nMarked for refinement due to explicit features             : 4 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15400\n    hexahedra:     14604\n    prisms:        91\n    polyhedra:     705\n    Max aspect ratio = 315.585899953 OK.\n    Mesh non-orthogonality Max: 39.6556659578 average: 4.67123504281\n    Max skewness = 0.975574021057 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      234      468  ok (non-closed singly connected) (-2.36333920292e-05 -0.0280678364622 0) (0.799932956696 0.101048865878 0.1)\n                    flap       97      194  ok (non-closed singly connected) (0.769552555183 -0.178924828768 0) (1.0554292202 -0.0256477095469 0.1)\n                     sym    30800    32078  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    31387    32078      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_6_0p0781",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0781/mesh.log",
+    "sha256": "a3286c6df52e178ebd60f8a472cbc7e373371ed265601deb70babf4bf1d70497",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15910,
+   "wall_faces_2d": {
+    "main": 234,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 2,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 17 cells.\nMarked for refinement due to explicit features             : 32 cells.\nMarked for refinement due to explicit features             : 69 cells.\nMarked for refinement due to explicit features             : 141 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15910\n    hexahedra:     15040\n    prisms:        115\n    polyhedra:     755\n    Max aspect ratio = 315.56306853 OK.\n    Mesh non-orthogonality Max: 33.0041339371 average: 4.81447593419\n    Max skewness = 0.972389589475 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      234      468  ok (non-closed singly connected) (-2.36096598731e-05 -0.0280695698814 0) (0.799932956696 0.10107146813 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769558206824 -0.178944453597 0) (1.05542635918 -0.0256603565255 0.1)\n                     sym    31820    33202  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32460    33202      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_6_0p0938",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0938/mesh.log",
+    "sha256": "0664f77741a9226c094a1307d9bf47c618f8c9be593cd6eec06724ad862c20ad",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15922,
+   "wall_faces_2d": {
+    "main": 234,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 31 cells.\nMarked for refinement due to explicit features             : 44 cells.\nMarked for refinement due to explicit features             : 96 cells.\nMarked for refinement due to explicit features             : 85 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15922\n    hexahedra:     15052\n    prisms:        115\n    polyhedra:     755\n    Max aspect ratio = 315.500516403 OK.\n    Mesh non-orthogonality Max: 33.0563562572 average: 4.82223097722\n    Max skewness = 0.966087958985 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      234      468  ok (non-closed singly connected) (-2.35622309337e-05 -0.0280730372211 0) (0.799932956696 0.101116658194 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769569487452 -0.178983688354 0) (1.05542051792 -0.0256555325716 0.1)\n                     sym    31844    33230  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32484    33230      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_6_0p1250",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p1250/mesh.log",
+    "sha256": "1d4a2b4b4b912f38bc36530f3d90166e1670d9d237b46b7739b10d9d6c1b05a0",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17592,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 32 cells.\nMarked for refinement due to explicit features             : 46 cells.\nMarked for refinement due to explicit features             : 100 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 441 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17592\n    hexahedra:     16515\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.407149257 OK.\n    Mesh non-orthogonality Max: 33.1602326102 average: 5.14963973081\n    Max skewness = 0.953620690658 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.34674670477e-05 -0.0280799840216 0) (0.799932956696 0.101207027091 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769592072111 -0.179062172771 0) (1.05540895462 -0.0256458957435 0.1)\n                     sym    35184    36954  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    36007    36954      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_6_0p2500",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p2500/mesh.log",
+    "sha256": "19404d111609360075b7759eb3cdce0a2744bce8f3a16fe72f5ef05de26bc1ca",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15897,
+   "wall_faces_2d": {
+    "main": 232,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 2,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 10 cells.\nMarked for refinement due to explicit features             : 12 cells.\nMarked for refinement due to explicit features             : 34 cells.\nMarked for refinement due to explicit features             : 69 cells.\nMarked for refinement due to explicit features             : 140 cells.\nMarked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15897\n    hexahedra:     15032\n    prisms:        113\n    polyhedra:     752\n    Max aspect ratio = 314.402112064 OK.\n    Mesh non-orthogonality Max: 33.6568587474 average: 4.80529758339\n    Max skewness = 0.89232724252 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      232      464  ok (non-closed singly connected) (-2.40659806432e-05 -0.0281077215647 0) (0.799932956696 0.101568580022 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769682458133 -0.179376021028 0) (1.05536234379 -0.025600459615 0.1)\n                     sym    31794    33172  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32432    33172      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/interpolation_6_0p5000",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p5000/mesh.log",
+    "sha256": "7867acbe6eebb0b40d968d5255ad96c576739c253d04ff42ac8c330b15032622",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17563,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 24 cells.\nMarked for refinement due to explicit features             : 44 cells.\nMarked for refinement due to explicit features             : 84 cells.\nMarked for refinement due to explicit features             : 181 cells.\nMarked for refinement due to explicit features             : 434 cells.\nMarked for refinement due to explicit features             : 88 cells.\nMarked for refinement due to explicit features             : 1 cells.\nMarked for refinement due to explicit features             : 1 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17563\n    hexahedra:     16484\n    prisms:        141\n    polyhedra:     938\n    Max aspect ratio = 279.971053116 OK.\n    Mesh non-orthogonality Max: 33.4291562447 average: 5.16672460959\n    Max skewness = 0.787005024599 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.26186690879e-05 -0.028170986164 0) (0.799900207472 0.102291638029 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.76986313508 -0.180003374815 0) (1.05526840687 -0.0255099373569 0.1)\n                     sym    35126    36900  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    35949    36900      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/iteration_4",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/iteration_4/mesh.log",
+    "sha256": "a46c1def9bbd11fdcbe94d1a16c3ad295a9b4229f757f6317dfa9cff77cf78ab",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17588,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 22 cells.\nMarked for refinement due to explicit features             : 42 cells.\nMarked for refinement due to explicit features             : 41 cells.\nMarked for refinement due to explicit features             : 143 cells.\nMarked for refinement due to explicit features             : 325 cells.\nMarked for refinement due to explicit features             : 236 cells.\nMarked for refinement due to explicit features             : 5 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17588\n    hexahedra:     16511\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.273974972 OK.\n    Mesh non-orthogonality Max: 33.224444262 average: 5.14603461838\n    Max skewness = 0.947988204391 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.42448317119e-05 -0.0281328894253 0) (0.799932956696 0.101460030087 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769583367547 -0.179115369916 0) (1.05538082123 -0.0257030078036 0.1)\n                     sym    35176    36944  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    35999    36944      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/iteration_5",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/iteration_5/mesh.log",
+    "sha256": "5c98e6741928251d67f3d9169b32702d21258c8818f1b11f82c9bb737d0937a1",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17055",
+   "cells": 17055,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 97
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "A",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 31 cells.\nMarked for refinement due to explicit features             : 42 cells.\nMarked for refinement due to explicit features             : 96 cells.\nMarked for refinement due to explicit features             : 135 cells.\nMarked for refinement due to explicit features             : 303 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17055\n    hexahedra:     16049\n    prisms:        117\n    polyhedra:     889\n    Max aspect ratio = 279.505612545 OK.\n    Mesh non-orthogonality Max: 34.8002346235 average: 5.07122521849\n    Max skewness = 0.819916264852 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.21440836628e-05 -0.028153156997 0) (0.799914842519 0.1026738497 0.1)\n                    flap       97      194  ok (non-closed singly connected) (0.769802253524 -0.179719373584 0) (1.05528640747 -0.0252761596903 0.1)\n                     sym    34110    35786  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    34880    35786      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/iteration_6",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/iteration_6/mesh.log",
+    "sha256": "3312587640bd2ea95dcde42735e9bd2d35ab09bb1acc8612c31ab6ad495d6e3c",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15901,
+   "wall_faces_2d": {
+    "main": 232,
+    "flap": 149
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 27 cells.\nMarked for refinement due to explicit features             : 36 cells.\nMarked for refinement due to explicit features             : 33 cells.\nMarked for refinement due to explicit features             : 62 cells.\nMarked for refinement due to explicit features             : 32 cells.\nMarked for refinement due to explicit features             : 2 cells.\nMarked for refinement due to explicit features             : 68 cells.\nMarked for refinement due to explicit features             : 87 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15901\n    hexahedra:     15035\n    prisms:        116\n    polyhedra:     750\n    Max aspect ratio = 279.970686057 OK.\n    Mesh non-orthogonality Max: 35.0764353751 average: 4.80212908383\n    Max skewness = 0.681370548894 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      232      464  ok (non-closed singly connected) (-2.18290734009e-05 -0.0282743773958 0) (0.799912818244 0.103737789604 0.1)\n                    flap      149      298  ok (non-closed singly connected) (0.770250234025 -0.181256651878 0) (1.055077672 -0.0253323146764 0.1)\n                     sym    31802    33180  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32439    33180      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/probe_6_minus_0p1250",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/probe_6_minus_0p1250/mesh.log",
+    "sha256": "61085b2eaf45583847c66db818368d834d2c9339eaa758b0748b8329c7b2f402",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "15.4k-15.95k",
+   "cells": 15934,
+   "wall_faces_2d": {
+    "main": 236,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "C",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 18 cells.\nMarked for refinement due to explicit features             : 34 cells.\nMarked for refinement due to explicit features             : 29 cells.\nMarked for refinement due to explicit features             : 120 cells.\nMarked for refinement due to explicit features             : 97 cells.\nMarked for refinement due to explicit features             : 90 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15934\n    hexahedra:     15062\n    prisms:        115\n    polyhedra:     757\n    Max aspect ratio = 316.206100332 OK.\n    Mesh non-orthogonality Max: 32.9953462282 average: 4.82156374188\n    Max skewness = 1.06042753687 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      236      472  ok (non-closed singly connected) (-2.4229589709e-05 -0.0280245017163 0) (0.799932956696 0.100483959282 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769411450435 -0.178434118629 0) (1.05550134182 -0.0257233113546 0.1)\n                     sym    31868    33256  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    32510    33256      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/probe_6_plus_0p1250",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/probe_6_plus_0p1250/mesh.log",
+    "sha256": "2860e17e99847b1ec34d319f2d6de2be0ef55e2811eebac18ff06c81798a1226",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.55k-17.60k",
+   "cells": 17592,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 150
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "B",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 32 cells.\nMarked for refinement due to explicit features             : 46 cells.\nMarked for refinement due to explicit features             : 100 cells.\nMarked for refinement due to explicit features             : 204 cells.\nMarked for refinement due to explicit features             : 441 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17592\n    hexahedra:     16515\n    prisms:        139\n    polyhedra:     938\n    Max aspect ratio = 315.407149257 OK.\n    Mesh non-orthogonality Max: 33.1602326102 average: 5.14963973081\n    Max skewness = 0.953620690658 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.34674670477e-05 -0.0280799840216 0) (0.799932956696 0.101207027091 0.1)\n                    flap      150      300  ok (non-closed singly connected) (0.769592072111 -0.179062172771 0) (1.05540895462 -0.0256458957435 0.1)\n                     sym    35184    36954  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    36007    36954      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "c1/shape_baseline",
+   "source": {
+    "path": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/shape_baseline/mesh.log",
+    "sha256": "a7929d5456914e212b0f04f94984facc015052b19854689a450ed0fd10305e9e",
+    "note": "c1 candidate fresh-mesh validation"
+   },
+   "c1_cell_group": "17.08k",
+   "cells": 17096,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 99
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "A",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 24 cells.\nMarked for refinement due to explicit features             : 40 cells.\nMarked for refinement due to explicit features             : 84 cells.\nMarked for refinement due to explicit features             : 182 cells.\nMarked for refinement due to explicit features             : 398 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17096\n    hexahedra:     16088\n    prisms:        116\n    polyhedra:     892\n    Max aspect ratio = 315.811488192 OK.\n    Mesh non-orthogonality Max: 39.5127972646 average: 5.05969610268\n    Max skewness = 1.00496835688 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.38473800229e-05 -0.0280522438465 0) (0.799932956696 0.100845485207 0.1)\n                    flap       99      198  ok (non-closed singly connected) (0.76950170289 -0.178748205304 0) (1.05545520782 -0.0256718567819 0.1)\n                     sym    34192    35864  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    34964    35864      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "pair/p3mm",
+   "source": {
+    "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/mesh.log",
+    "sha256": "8b242969cf6d2af56660b15a0bb3695b4849250b8302db06cb1290af1fb1ef22",
+    "note": "finding 21 +/-3 mm main[10] fresh mesh"
+   },
+   "c1_cell_group": null,
+   "cells": 17097,
+   "wall_faces_2d": {
+    "main": 417,
+    "flap": 99
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "A",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 24 cells.\nMarked for refinement due to explicit features             : 39 cells.\nMarked for refinement due to explicit features             : 30 cells.\nMarked for refinement due to explicit features             : 121 cells.\nMarked for refinement due to explicit features             : 282 cells.\nMarked for refinement due to explicit features             : 233 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            17097\n    hexahedra:     16089\n    prisms:        116\n    polyhedra:     892\n    Max aspect ratio = 315.811488192 OK.\n    Mesh non-orthogonality Max: 39.3263584713 average: 5.05000708352\n    Max skewness = 1.00496938131 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      417      834  ok (non-closed singly connected) (-2.38473800229e-05 -0.0280522438465 0) (0.799900356586 0.100845485207 0.1)\n                    flap       99      198  ok (non-closed singly connected) (0.76950170289 -0.178748205304 0) (1.05545520782 -0.0256718567819 0.1)\n                     sym    34194    35864  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    34966    35864      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  },
+  {
+   "name": "pair/m3mm",
+   "source": {
+    "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/candidate/mesh.log",
+    "sha256": "830d7748e590822999ea7e5f567aef6450a613a6157f2cb2df642fe5d8eb51cb",
+    "note": "finding 21 +/-3 mm main[10] fresh mesh"
+   },
+   "c1_cell_group": null,
+   "cells": 15435,
+   "wall_faces_2d": {
+    "main": 236,
+    "flap": 99
+   },
+   "first_feature_marked_cells": 9,
+   "finding_family_by_cells": "D",
+   "log_excerpt": "Marked for refinement due to explicit features             : 9 cells.\nMarked for refinement due to explicit features             : 19 cells.\nMarked for refinement due to explicit features             : 13 cells.\nMarked for refinement due to explicit features             : 55 cells.\nMarked for refinement due to explicit features             : 47 cells.\nMarked for refinement due to explicit features             : 97 cells.\nMarked for refinement due to explicit features             : 0 cells.\nExec   : checkMesh -allGeometry -allTopology\n    cells:            15435\n    hexahedra:     14633\n    prisms:        92\n    polyhedra:     710\n    Max aspect ratio = 315.811488192 OK.\n    Mesh non-orthogonality Max: 39.8975614417 average: 4.68262547159\n    Max skewness = 1.0049678233 OK.\nChecking patch topology for multiply connected surfaces...\n                   Patch    Faces   Points  Surface topology  Bounding box\n                    main      236      472  ok (non-closed singly connected) (-2.38473800229e-05 -0.0280522336943 0) (0.799932956696 0.1008455029 0.1)\n                    flap       99      198  ok (non-closed singly connected) (0.76950170289 -0.178748205304 0) (1.05545520782 -0.0256718567819 0.1)\n                     sym    30870    32156  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                   inout      256      512  ok (non-closed singly connected) (-8 -6 0) (12 6 0.1)\n                    \".*\"    31461    32156      ok (closed singly connected) (-8 -6 0) (12 6 0.1)\n\n"
+  }
+ ]
+}

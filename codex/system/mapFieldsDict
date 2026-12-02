@@ -1,0 +1,18 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Fresh-remesh branch-preserving volume-field transfer                       |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      mapFieldsDict;
+}
+
+// The far-field and wall patch names are unchanged, but the airfoil patches
+// move when CAD is regenerated.  Preserve the target boundary conditions and
+// interpolate only the volume-field internal values from the validated base.
+patchMap        ();
+cuttingPatches  ();
+
+// ************************************************************************* //

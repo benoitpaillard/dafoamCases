@@ -1,0 +1,17 @@
+Automatically picked the filtersqp preset
+Original model Python model
+28 variables, 119 constraints (0 equality, 119 inequality)
+Problem type: NLP
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Iterations
+ Major  Minor  Penalty   Radius    Phase |BFGS|  |BFGS|  ||Step||  Objective  Infeas    Statio    Compl     Status        
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 0      -      -         1.00e-01  OPT   0       -       -         -3.395e+00 0.00e+00  1.61e-01  0.00e+00  initial point 
+ 1      1      -         1.00e-01  OPT   1       -       1.00e-01  -3.270e+00 9.19e-01  -         -         ✘ (current)   
+ -      2      -         5.00e-02  OPT   2       -       5.00e-02  -3.418e+00 0.00e+00  3.34e-01  0.00e+00  ✔ (f-type)    
+ 2      1      -         1.00e-01  OPT   3       -       1.00e-01  -3.498e+00 0.00e+00  1.37e-01  0.00e+00  ✔ (f-type)    
+ 3      1      -         2.00e-01  OPT   4       -       2.00e-01  -3.629e+00 4.44e-16  1.36e-01  2.60e-18  ✔ (f-type)    
+ 4      1      -         4.00e-01  OPT   -       -       4.00e-01  -          -         -         -         eval. error   
+ -      2      -         2.00e-01  OPT   -       -       2.00e-01  -          -         -         -         eval. error   
+ -      3      -         1.00e-01  OPT   -       -       1.00e-01  -          -         -         -         eval. error   
+ -      4      -         5.00e-02  OPT   -       -       5.00e-02  -          -         -         -         eval. error   

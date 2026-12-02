@@ -1,0 +1,51 @@
+{
+  "reference_chord_m": 1.0,
+  "final_span_m": 0.1,
+  "operating_aoa_deg": 10.0,
+  "main": {
+    "profile": "NACA2412",
+    "chord_m": 0.8,
+    "origin_m": [
+      0.0,
+      0.0
+    ],
+    "angle_deg": 0.0,
+    "trailing_edge_thickness_m": 0.002011534878238
+  },
+  "flap": {
+    "profile": "NACA2412",
+    "chord_m": 0.32,
+    "origin_m": [
+      0.76,
+      -0.04
+    ],
+    "angle_deg": -15.0,
+    "reference_origin_m": [
+      0.76,
+      -0.04
+    ],
+    "reference_angle_deg": -15.0,
+    "trailing_edge_thickness_m": 0.0008046139514413076
+  },
+  "trailing_edge_regularized": false,
+  "ffd_envelope": {
+    "profile_padding_ratio": 0.02,
+    "main_local_bounds_m": [
+      -0.035,
+      0.835,
+      -0.105,
+      0.105
+    ],
+    "flap_local_bounds_m": [
+      -0.03,
+      0.35,
+      -0.06,
+      0.06
+    ],
+    "main_min_clearance_m": 0.034932948837399946,
+    "flap_min_clearance_m": 0.02997317953460038,
+    "all_profile_points_embedded": true
+  },
+  "baseline_nearest_vertex_distance_m": 0.028732695926430987,
+  "geometry_source": "preserved_profiles"
+}

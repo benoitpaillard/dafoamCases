@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "optimizer_accepted",
+  "evaluation": 4,
+  "optimizer_iteration": 4,
+  "n_major": 3,
+  "dafoam_solution_index": 5,
+  "dafoam_solution_time": "0.0005",
+  "cl": 2.687120967521558,
+  "field_scenario": "stall_probe",
+  "case_state": "case_state"
+}

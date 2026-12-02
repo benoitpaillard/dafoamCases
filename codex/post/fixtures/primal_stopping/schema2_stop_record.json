@@ -1,0 +1,72 @@
+{
+  "source": {
+    "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/adjoint.stops.jsonl",
+    "sha256": "2b584c236ad163781799e2e0ad35357142580d6bf5e836564f3679b5a99c4128",
+    "line": 1,
+    "run": "adaptive-topology T01 workflow_steps confirmation (jony4, image sha256:9ad739b9...)",
+    "meaning": "adjoint high-lift primal accepted on native CL at a same-angle warm solve (schema 2)"
+  },
+  "record": {
+    "schema_version": 2,
+    "accepted": true,
+    "iteration": 104.0,
+    "cumulative_iterations": 104.0,
+    "invocations": 1,
+    "invocation_log": [
+      {
+        "iteration": 104.0,
+        "criterion": "cl",
+        "coincident_criterion": null
+      }
+    ],
+    "CL": 3.394650426468763,
+    "native_exit_status": 0,
+    "stop_policy": "residual_or_cl",
+    "criterion": "cl",
+    "basis": "cl_only",
+    "rejection_reason": null,
+    "angle_change": {
+      "requested_deg": 14.822860841358523,
+      "state_deg": 14.822860841307394,
+      "state_angle_known": true,
+      "differs": false,
+      "rule": "residual",
+      "rule_applied": "cl_allowed"
+    },
+    "co_requirements": {
+      "continuity": {
+        "limit": null,
+        "value": 3.2476022997e-06,
+        "status": "not_required",
+        "enforced": false
+      },
+      "field_residual": {
+        "limit": null,
+        "value": 1.06399018096e-05,
+        "status": "not_required",
+        "enforced": false
+      },
+      "satisfied": true
+    },
+    "final_statistics": {
+      "criterion": "cl",
+      "coincident_criterion": null,
+      "iteration": 104.0,
+      "minimal_residual": null,
+      "residual_tolerance": null,
+      "relative_std": 1.68691642192e-05,
+      "std_tolerance": 0.0001,
+      "relative_slope_per_iteration": 3.26108429024e-08,
+      "slope_tolerance": 1e-07,
+      "continuity_error": 3.2476022997e-06,
+      "field_initial_residuals": {
+        "U0": 2.73500487102e-06,
+        "U1": 2.0466464587e-06,
+        "he": 9.34495693869e-06,
+        "p": 1.06399018096e-05,
+        "nuTilda": 1.72008313789e-06
+      },
+      "field_residual_max": 1.06399018096e-05
+    }
+  }
+}

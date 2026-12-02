@@ -1,0 +1,25 @@
+{
+  "base_cl": 3.3946932049038594,
+  "exploration_base_cl": 3.394693148763606,
+  "required_gain": 0.002,
+  "accept_ratio": 0.1,
+  "expand_ratio": 0.75,
+  "decision": "shrink",
+  "reason": "no_required_fresh_mesh_gain",
+  "best_candidate": "shape_baseline",
+  "best_validated_cl": 3.3946932049038594,
+  "best_actual_gain": 0.0,
+  "agreement_ratio": null,
+  "points": [
+    {
+      "candidate": "shape_baseline",
+      "candidate_iteration": "base",
+      "optimizer_cl": 3.394693148763606,
+      "validated_cl": 3.3946932049038594,
+      "predicted_gain": 0.0,
+      "actual_gain": 0.0,
+      "agreement_ratio": null,
+      "branch_seeded": true
+    }
+  ]
+}

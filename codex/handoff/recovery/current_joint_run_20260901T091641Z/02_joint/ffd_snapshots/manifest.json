@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "history": "/work/stages/current_joint_run_20260901T091641Z/02_joint/OptView.hst",
+  "geometry_base": "/work/stages/current_joint_run_20260901T091641Z/02_joint/base",
+  "snapshots": [
+    {
+      "evaluation": 0,
+      "optimizer_iteration": 0,
+      "major": false,
+      "failed": false,
+      "cl": 3.3946838600142293,
+      "plot3d": "evaluation_00000.xyz",
+      "tecplot": "evaluation_00000.dat"
+    },
+    {
+      "evaluation": 1,
+      "optimizer_iteration": 1,
+      "major": false,
+      "failed": false,
+      "cl": 3.3767201452056046,
+      "plot3d": "evaluation_00001.xyz",
+      "tecplot": "evaluation_00001.dat"
+    },
+    {
+      "evaluation": 2,
+      "optimizer_iteration": 2,
+      "major": true,
+      "failed": false,
+      "cl": 3.420294436349973,
+      "plot3d": "evaluation_00002.xyz",
+      "tecplot": "evaluation_00002.dat"
+    },
+    {
+      "evaluation": 3,
+      "optimizer_iteration": 3,
+      "major": true,
+      "failed": false,
+      "cl": 3.4366522470149192,
+      "plot3d": "evaluation_00003.xyz",
+      "tecplot": "evaluation_00003.dat"
+    },
+    {
+      "evaluation": 4,
+      "optimizer_iteration": 4,
+      "major": true,
+      "failed": false,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00004.xyz",
+      "tecplot": "evaluation_00004.dat"
+    },
+    {
+      "evaluation": 5,
+      "optimizer_iteration": 5,
+      "major": false,
+      "failed": true,
+      "cl": NaN,
+      "plot3d": "evaluation_00005.xyz",
+      "tecplot": "evaluation_00005.dat"
+    },
+    {
+      "evaluation": 6,
+      "optimizer_iteration": 6,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00006.xyz",
+      "tecplot": "evaluation_00006.dat"
+    },
+    {
+      "evaluation": 7,
+      "optimizer_iteration": 7,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00007.xyz",
+      "tecplot": "evaluation_00007.dat"
+    },
+    {
+      "evaluation": 8,
+      "optimizer_iteration": 8,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00008.xyz",
+      "tecplot": "evaluation_00008.dat"
+    },
+    {
+      "evaluation": 9,
+      "optimizer_iteration": 9,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00009.xyz",
+      "tecplot": "evaluation_00009.dat"
+    },
+    {
+      "evaluation": 10,
+      "optimizer_iteration": 10,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00010.xyz",
+      "tecplot": "evaluation_00010.dat"
+    },
+    {
+      "evaluation": 11,
+      "optimizer_iteration": 11,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00011.xyz",
+      "tecplot": "evaluation_00011.dat"
+    },
+    {
+      "evaluation": 12,
+      "optimizer_iteration": 12,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00012.xyz",
+      "tecplot": "evaluation_00012.dat"
+    },
+    {
+      "evaluation": 13,
+      "optimizer_iteration": 13,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00013.xyz",
+      "tecplot": "evaluation_00013.dat"
+    },
+    {
+      "evaluation": 14,
+      "optimizer_iteration": 14,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00014.xyz",
+      "tecplot": "evaluation_00014.dat"
+    },
+    {
+      "evaluation": 15,
+      "optimizer_iteration": 15,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00015.xyz",
+      "tecplot": "evaluation_00015.dat"
+    },
+    {
+      "evaluation": 16,
+      "optimizer_iteration": 16,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00016.xyz",
+      "tecplot": "evaluation_00016.dat"
+    },
+    {
+      "evaluation": 17,
+      "optimizer_iteration": 17,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00017.xyz",
+      "tecplot": "evaluation_00017.dat"
+    },
+    {
+      "evaluation": 18,
+      "optimizer_iteration": 18,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00018.xyz",
+      "tecplot": "evaluation_00018.dat"
+    },
+    {
+      "evaluation": 19,
+      "optimizer_iteration": 19,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00019.xyz",
+      "tecplot": "evaluation_00019.dat"
+    },
+    {
+      "evaluation": 20,
+      "optimizer_iteration": 20,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00020.xyz",
+      "tecplot": "evaluation_00020.dat"
+    },
+    {
+      "evaluation": 21,
+      "optimizer_iteration": 21,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00021.xyz",
+      "tecplot": "evaluation_00021.dat"
+    },
+    {
+      "evaluation": 22,
+      "optimizer_iteration": 22,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00022.xyz",
+      "tecplot": "evaluation_00022.dat"
+    },
+    {
+      "evaluation": 23,
+      "optimizer_iteration": 23,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00023.xyz",
+      "tecplot": "evaluation_00023.dat"
+    },
+    {
+      "evaluation": 24,
+      "optimizer_iteration": 24,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00024.xyz",
+      "tecplot": "evaluation_00024.dat"
+    },
+    {
+      "evaluation": 25,
+      "optimizer_iteration": 25,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00025.xyz",
+      "tecplot": "evaluation_00025.dat"
+    },
+    {
+      "evaluation": 26,
+      "optimizer_iteration": 26,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00026.xyz",
+      "tecplot": "evaluation_00026.dat"
+    },
+    {
+      "evaluation": 27,
+      "optimizer_iteration": 27,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00027.xyz",
+      "tecplot": "evaluation_00027.dat"
+    },
+    {
+      "evaluation": 28,
+      "optimizer_iteration": 28,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00028.xyz",
+      "tecplot": "evaluation_00028.dat"
+    },
+    {
+      "evaluation": 29,
+      "optimizer_iteration": 29,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00029.xyz",
+      "tecplot": "evaluation_00029.dat"
+    },
+    {
+      "evaluation": 30,
+      "optimizer_iteration": 30,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00030.xyz",
+      "tecplot": "evaluation_00030.dat"
+    },
+    {
+      "evaluation": 31,
+      "optimizer_iteration": 31,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00031.xyz",
+      "tecplot": "evaluation_00031.dat"
+    },
+    {
+      "evaluation": 32,
+      "optimizer_iteration": 32,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00032.xyz",
+      "tecplot": "evaluation_00032.dat"
+    },
+    {
+      "evaluation": 33,
+      "optimizer_iteration": 33,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00033.xyz",
+      "tecplot": "evaluation_00033.dat"
+    },
+    {
+      "evaluation": 34,
+      "optimizer_iteration": 34,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00034.xyz",
+      "tecplot": "evaluation_00034.dat"
+    },
+    {
+      "evaluation": 35,
+      "optimizer_iteration": 35,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00035.xyz",
+      "tecplot": "evaluation_00035.dat"
+    },
+    {
+      "evaluation": 36,
+      "optimizer_iteration": 36,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00036.xyz",
+      "tecplot": "evaluation_00036.dat"
+    },
+    {
+      "evaluation": 37,
+      "optimizer_iteration": 37,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00037.xyz",
+      "tecplot": "evaluation_00037.dat"
+    },
+    {
+      "evaluation": 38,
+      "optimizer_iteration": 38,
+      "major": false,
+      "failed": true,
+      "cl": 3.4376274870050967,
+      "plot3d": "evaluation_00038.xyz",
+      "tecplot": "evaluation_00038.dat"
+    }
+  ]
+}

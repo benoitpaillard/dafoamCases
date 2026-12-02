@@ -1,0 +1,10 @@
+{
+  "source_2d_nodes": 42327,
+  "extruded_nodes": 84654,
+  "prisms": 0,
+  "hexahedra": 41812,
+  "total_volume_cells": 41812,
+  "inout_faces": 108,
+  "main_faces": 562,
+  "flap_faces": 362
+}

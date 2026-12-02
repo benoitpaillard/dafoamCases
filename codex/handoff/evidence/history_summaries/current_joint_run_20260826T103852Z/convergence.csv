@@ -1,0 +1,2 @@
+cycle,validated_cl,improvement,main_separation,flap_separation,main_bound_m,flap_bound_m,aoa_max_deg,flap_max_deg,envelope_expanded,selected_iteration,optimizer_main_separation_limit,optimizer_flap_separation_limit,guard_tightened,validation_mismatch,trust_aoa_deg,trust_rotation_deg,trust_translation_m,trust_decision,model_agreement_ratio,fairness_limited,max_fairness_ratio,fairness_rejections
+1,4.07464598032,nan,0.012823640170116371,0.080653379587086,0.003,0.002,22,50,0,base,0.3,0.3,0,1,0.75,1.5,0.001,shrink,0.0,0,3.2710248069759955,0

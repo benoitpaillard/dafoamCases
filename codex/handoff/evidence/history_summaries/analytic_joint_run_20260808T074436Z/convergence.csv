@@ -1,0 +1,4 @@
+cycle,validated_cl,improvement,main_separation,flap_separation,main_bound_m,flap_bound_m,aoa_max_deg,flap_max_deg,envelope_expanded,selected_iteration,optimizer_main_separation_limit,optimizer_flap_separation_limit,guard_tightened,validation_mismatch
+1,2.24282813425,nan,0.005677255689396477,9.161276369801739e-05,0.045,0.025,22,50,0,interpolation_2_0.65625,0.3,0.3,0,0
+2,2.31886389287,0.07603575862175127,0.004082959182206704,0.00017193169871675856,0.045,0.025,22,50,0,interpolation_11_0.03125,0.3,0.3,0,0
+3,2.31886389287,0.0,0.004082959182206704,0.00017193169871675856,0.045,0.025,22,50,0,base,0.3,0.3,0,0

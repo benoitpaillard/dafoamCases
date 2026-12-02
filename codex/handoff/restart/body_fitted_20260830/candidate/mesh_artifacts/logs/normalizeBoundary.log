@@ -1,0 +1,4 @@
+inout: patch
+main: wall
+flap: wall
+sym: symmetry

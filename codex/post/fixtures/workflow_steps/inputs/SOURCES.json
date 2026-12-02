@@ -1,0 +1,400 @@
+{
+ "audit/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/baseline_audit_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/baseline_cache_decision.json",
+  "sha256": "073caadb46275e00e7dc64f6eec41616751fb5587f62a9bfc53dcbffdc214a89"
+ },
+ "audit/shape_baseline/mesh.log": {
+  "derived": "lines matching '^Exec\\\\s*:'",
+  "evidence": "logs/analysis/baseline_audit_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/mesh.log",
+  "sha256": "157ebe472c2a154fb35ecde29985649f2080ce2d5949cbc56c31bfbb46a620f9"
+ },
+ "audit/shape_baseline/mesh_artifacts/mesh_summary.json": {
+  "evidence": "logs/analysis/baseline_audit_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/mesh_artifacts/mesh_summary.json",
+  "sha256": "c5b1188b02037fc196810a65cf1acf37f243304690764a31762ff022a49e6025"
+ },
+ "audit/shape_baseline/profile_regularity.json": {
+  "evidence": "logs/analysis/baseline_audit_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/profile_regularity.json",
+  "sha256": "d434b92bf8a18544cc20060b65136840e3efda433d2b319ba461150137011148"
+ },
+ "audit/shape_baseline/strict.json": {
+  "evidence": "logs/analysis/baseline_audit_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict.json",
+  "sha256": "8016d76b043c7fd7ea7353f0206430316846cd91657ab888ce66eccd9309e10c"
+ },
+ "audit/shape_baseline/validation.json": {
+  "evidence": "logs/analysis/baseline_audit_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/validation.json",
+  "sha256": "52feb1621666fb053f01978e256d2b386bb9fb603e729cc2ded2417e57e708e6"
+ },
+ "c1/baseline.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/baseline.json",
+  "sha256": "9806e17a07bd164dfbfc03ce75bd655afd8116fc98b88d72829e3dc88aa77493"
+ },
+ "c1/baseline_primary_state/primary_capture.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/baseline_primary_state/primary_capture.json",
+  "sha256": "9b7f12f22ace298138ffddb6fd09faaac5786d09479548e5234ad1faf854f74f"
+ },
+ "c1/design_envelope.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/design_envelope.json",
+  "sha256": "5986f3f18e2e73899a4a41067b8da1a89126f59694f9a74afe343e8e084723af"
+ },
+ "c1/fairness_limit.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/fairness_limit.json",
+  "sha256": "3329c6e2c1fa3342e36b80394ce5c2f4fe01fc9a3f715c45687f38b69d85a82b"
+ },
+ "c1/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/baseline_cache_decision.json",
+  "sha256": "d1d64d11a625c1697febcdbca6d09acfdaeec0501e6fdde9ad3046ec40b9cf31"
+ },
+ "c1/remesh_validation/candidates.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates.json",
+  "sha256": "c60c5f36a525eed2f0811ece13325d1c59df6024c521f9e768b712287a53a0d4"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p5000/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p5000/validation.json",
+  "sha256": "cea1fb80bf51b1182d535c4e1b4955bdc2bc2002c79bbd4896691f369c3ee03e"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7500/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7500/validation.json",
+  "sha256": "e3d6e32595664c73370828c8d5b3613066e1f0114af2d65b7c3f312224a88263"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7812/mesh_provenance.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7812/mesh_provenance.json",
+  "sha256": "7c58f2ee5c77bd5ac8fcc98e5f9676c9badc58d40036275a0aa49590a747f3a5"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7812/primary_capture.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7812/primary_capture.json",
+  "sha256": "757a37600471d703a3662409ab393f5d1411d85b932e5079ff22677050c51149"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7812/profile_regularity.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7812/profile_regularity.json",
+  "sha256": "f54b2efe78351b87d7a82413d588ee2e1eaf1c22951d7a00b09dcf324874c219"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7812/screening.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7812/screening.json",
+  "sha256": "1ef6697199f4c81379d649f5ee8f3723bbd3ef0bea4f597b5c0ce974c03b7aba"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7812/strict.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7812/strict.json",
+  "sha256": "9ce20fa58158bfc13dba49c75a63d0135afcb71f888c724e5b1317ad4e24b2ec"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7812/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7812/validation.json",
+  "sha256": "4a72d3d7dd07e829b06f4084b2eda98a53b26cbdc1889d9e7df7b28b968ee8fc"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7891/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7891/validation.json",
+  "sha256": "b3a74b08930c4a47c771f3b35f68c9ed07c79863e7c25ddcabaea9d799d30a6d"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p7969/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p7969/validation.json",
+  "sha256": "0323e178f839e845194ae492fbf0a68626989dcff5eb8273fa02e4cea7262196"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p8125/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p8125/validation.json",
+  "sha256": "34177fa243ef327306d38a5335083c92013e120d4022c8783ced5edbfbeb880a"
+ },
+ "c1/remesh_validation/candidates/interpolation_4_0p8750/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_4_0p8750/validation.json",
+  "sha256": "b25ef5b088d510f5b2ef9c669ac2158f86ab79998e4311a443e7342237d603dc"
+ },
+ "c1/remesh_validation/candidates/interpolation_5_0p1250/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1250/validation.json",
+  "sha256": "6e21f26ceef022a959072ad40fb8b666c3ad17a64341569bd3175c609fe398a4"
+ },
+ "c1/remesh_validation/candidates/interpolation_5_0p1562/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1562/validation.json",
+  "sha256": "174531eaf3158135aa33dbbb7c8042150c4eac4373e9c9a1eb01efa637634754"
+ },
+ "c1/remesh_validation/candidates/interpolation_5_0p1641/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1641/validation.json",
+  "sha256": "ed9f90ddd1b62ccaac6485b3b2ad02c9b2d552ee07976bae534fdbf7deda2e1a"
+ },
+ "c1/remesh_validation/candidates/interpolation_5_0p1719/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1719/validation.json",
+  "sha256": "781fe8cb967d93c8b0156d3020654a573609b7e6cbf1759d6f42b0e79dfb8f06"
+ },
+ "c1/remesh_validation/candidates/interpolation_5_0p1875/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p1875/validation.json",
+  "sha256": "bec81d3df61ea851fda06d0037ce9a17fa51270dd3f9621cc5a694bf6ca79b69"
+ },
+ "c1/remesh_validation/candidates/interpolation_5_0p2500/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p2500/validation.json",
+  "sha256": "cb34c406ac1023f3d2a143db16c7e14c4047288f5e0d51dd2c809438c94ab329"
+ },
+ "c1/remesh_validation/candidates/interpolation_5_0p5000/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_5_0p5000/validation.json",
+  "sha256": "fced3b5d3d9fdf24fb1e41337a6257f0b4d409267b855758e92b1b0c413e8ffe"
+ },
+ "c1/remesh_validation/candidates/interpolation_6_0p0625/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0625/validation.json",
+  "sha256": "2e4b751c66c3a8ecb966e6992a817680f6e27d93f6c40bb3673e92806951d41c"
+ },
+ "c1/remesh_validation/candidates/interpolation_6_0p0703/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0703/validation.json",
+  "sha256": "f4e61eb56cc34b88249cc7986f295bf1edde0d931f2c7a5d62bb34a9a5a9982f"
+ },
+ "c1/remesh_validation/candidates/interpolation_6_0p0781/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0781/validation.json",
+  "sha256": "93016bb0f46fc7e0a4093f7b3e8cc912e4c2c8c9a9a71280c3aefb5a56b286a0"
+ },
+ "c1/remesh_validation/candidates/interpolation_6_0p0938/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p0938/validation.json",
+  "sha256": "e0c3b130cacd214deb9060d26bc9543f8fae3ab9d8295aa1f06188120c19cbba"
+ },
+ "c1/remesh_validation/candidates/interpolation_6_0p1250/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p1250/validation.json",
+  "sha256": "1eabea5e888c1cf5ff7f5f0fadd330336186671042094c4996674a1947615b7c"
+ },
+ "c1/remesh_validation/candidates/interpolation_6_0p2500/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p2500/validation.json",
+  "sha256": "64a6cc11872103c2a5a99d4a5489bce99681b32eaa1e3c43aff7ca019c0fe07d"
+ },
+ "c1/remesh_validation/candidates/interpolation_6_0p5000/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/interpolation_6_0p5000/validation.json",
+  "sha256": "068ff229f0d1a8b5fbcba691bb11e7c16f75eb17570579435b0bd8db7b723328"
+ },
+ "c1/remesh_validation/candidates/iteration_4/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/iteration_4/validation.json",
+  "sha256": "ff753524b823ce73200c52e409c1a43f247f00cc253d6c760202b7d7e531064a"
+ },
+ "c1/remesh_validation/candidates/iteration_5/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/iteration_5/validation.json",
+  "sha256": "a5697ef5d6108156a4b9b9d854a6376a2d545e4b62230a8c49dd2fc40ee526b4"
+ },
+ "c1/remesh_validation/candidates/iteration_6/profile_regularity.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/iteration_6/profile_regularity.json",
+  "sha256": "979a21bc0661474672f718efa7b0b1716442df092fdde3d5fead236d1f8530f8"
+ },
+ "c1/remesh_validation/candidates/iteration_6/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/iteration_6/validation.json",
+  "sha256": "04fb350786abc0a8b410c9424fb0b6864b2a7aecf5d4440c259f96bab77a9129"
+ },
+ "c1/remesh_validation/candidates/probe_6_minus_0p1250/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/probe_6_minus_0p1250/validation.json",
+  "sha256": "6c3162100fca97eb9169e88852730c800ba14a8a62f670803a07cb571d6fd06d"
+ },
+ "c1/remesh_validation/candidates/probe_6_plus_0p1250/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/probe_6_plus_0p1250/validation.json",
+  "sha256": "64b98b38cea296463d6af0c534d1cea03b77a78f22181532b163695d0721dca1"
+ },
+ "c1/remesh_validation/candidates/shape_baseline/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/candidates/shape_baseline/validation.json",
+  "sha256": "f38b40293f89058dd98b70230ab0b2ccfe721b8483d935c6cad1349a77852d97"
+ },
+ "c1/remesh_validation/model_agreement.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/model_agreement.json",
+  "sha256": "27e79a18086e351d04d47e8493ac8d96c1dee43f04bd6db930dcb48a97865d2c"
+ },
+ "c1/remesh_validation/recovery.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/recovery.json",
+  "sha256": "33aaee6050a234745d3c86dba19c968fa7d7f0dbb6acbc97aaa079722e379460"
+ },
+ "c1/remesh_validation/validation.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/remesh_validation/validation.json",
+  "sha256": "58ff5739d8b71e740e98b4f6d2da5b56704536f4a6c0eae5c756242dac08a984"
+ },
+ "c1/separation_guard.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/separation_guard.json",
+  "sha256": "3836c871dce6a8503641203c29ac301e8d32f8b3eaf2e822dc7c3dd001c0d6f7"
+ },
+ "c1/shape_window.json": {
+  "evidence": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/shape_window.json",
+  "sha256": "3f497f155afe14cf3580812479fcb1bacc007b3241b26a8e529afab4e14b8b38"
+ },
+ "confirmation/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/baseline_cache_decision.json",
+  "sha256": "4159cbecddaa280efa67e14f915559c06b158d85ebac972462446f60e195b389"
+ },
+ "confirmation/remesh_validation/model_agreement.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/model_agreement.json",
+  "sha256": "862c4e84b104e2d813ca341fd0ddd162175a8f5e11d36cf08efba147afb0ec95"
+ },
+ "confirmation/remesh_validation/validation.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/validation.json",
+  "sha256": "d3e04b80c8697ee92d2fd9fc177d92762ca40888d80fbb99ce4ef6498e93d099"
+ },
+ "confirmation/shape_baseline/mesh_provenance.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/mesh_provenance.json",
+  "sha256": "ae0c06f903c303f6c932d16c2c55314a5c1afa42b35eebc5894092a81596c7fc"
+ },
+ "confirmation/shape_baseline/primary_capture.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary_capture.json",
+  "sha256": "f66c7e193436905b54311c2132f1a95fc523f6cd253f29b9431a6fd0a897b72c"
+ },
+ "confirmation/shape_baseline/profile_regularity.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/profile_regularity.json",
+  "sha256": "d434b92bf8a18544cc20060b65136840e3efda433d2b319ba461150137011148"
+ },
+ "confirmation/shape_baseline/strict.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict.json",
+  "sha256": "133cf06fdc900c39d0ddf038cb6fcb2f427c156ec4c3059c77244b022f0df528"
+ },
+ "confirmation/shape_baseline/validation.json": {
+  "evidence": "logs/analysis/clstop_confirmation_20261008/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/validation.json",
+  "sha256": "ddea2a8ccf18308c249e00ed30711a1e06cb0069e6b4bf8845164839bb352170"
+ },
+ "control/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/baseline_cache_decision.json",
+  "sha256": "4159cbecddaa280efa67e14f915559c06b158d85ebac972462446f60e195b389"
+ },
+ "control/remesh_validation/candidates.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates.json",
+  "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+ },
+ "control/remesh_validation/model_agreement.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/model_agreement.json",
+  "sha256": "88a9c8e1e09bee42a0f32fd67af9c1465a2a8cb895ca9d9d46b32f6e0354d555"
+ },
+ "control/remesh_validation/validation.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/validation.json",
+  "sha256": "84f05655c2c72bdf4633709794078591c82379103e7358a17985c306f02fc0f3"
+ },
+ "control/shape_baseline/FFD/twoElementFFD.xyz": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/FFD/twoElementFFD.xyz",
+  "sha256": "d50205651d6133c694cb4d3bed85a6565ed3ffdb76dc30ff9ae7ee8b2f4db408"
+ },
+ "control/shape_baseline/cad/flap.dat": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/cad/flap.dat",
+  "sha256": "4df233ce834b4e581d6844eb4d8d6ac9bdadc25af2703dcabb7afeb49d157251"
+ },
+ "control/shape_baseline/cad/geometry.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/cad/geometry.json",
+  "sha256": "3d306bfd355e56647aee1f8dd08b009b08946a7c452857fa9af0ff44dd7724c4"
+ },
+ "control/shape_baseline/cad/main.dat": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/cad/main.dat",
+  "sha256": "e2ece26b86a926413a3556a34e091b629ddb8b961936bd43b2786ad7dbff8bbf"
+ },
+ "control/shape_baseline/case_state/polyMesh/boundary": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/case_state/polyMesh/boundary",
+  "sha256": "b6c6cac021f45ce2f4810932c71e8f6c4b115d3cfa89281dd7af111397f37b60"
+ },
+ "control/shape_baseline/mesh.log": {
+  "derived": "lines matching '^Exec\\\\s*:'",
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/mesh.log",
+  "sha256": "a7929d5456914e212b0f04f94984facc015052b19854689a450ed0fd10305e9e"
+ },
+ "control/shape_baseline/mesh_provenance.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/mesh_provenance.json",
+  "sha256": "ae0c06f903c303f6c932d16c2c55314a5c1afa42b35eebc5894092a81596c7fc"
+ },
+ "control/shape_baseline/primary_capture.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary_capture.json",
+  "sha256": "28e5efabc8ebf13d483f90426cfa265b3cea1ebe31c471f78e915a9ac6227ee2"
+ },
+ "control/shape_baseline/profile_regularity.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/profile_regularity.json",
+  "sha256": "d434b92bf8a18544cc20060b65136840e3efda433d2b319ba461150137011148"
+ },
+ "control/shape_baseline/strict.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict.json",
+  "sha256": "bb855aa8d07640f2c7a8aae8bba38d3d80866badfee3bb825fd53a3bb2f2bfe2"
+ },
+ "control/shape_baseline/validation.json": {
+  "evidence": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/validation.json",
+  "sha256": "dd5f2873b0d6cd0fa10ff587dff763b9a147cb6e0eb0d021dbd1f830295e9ff7"
+ },
+ "m3mm/candidate/profile_regularity.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/candidate/profile_regularity.json",
+  "sha256": "614857588caf64492fef5f261c584d1b1dd4567f685aeb0c6bc3df623edf4bc2"
+ },
+ "m3mm/candidate/strict.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/candidate/strict.json",
+  "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+ },
+ "m3mm/candidate/validation.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/candidate/validation.json",
+  "sha256": "9a2052bd56590ec598973e2994be06aa003516c9dcd6ab4b287646903ce25fe5"
+ },
+ "m3mm/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/remesh_validation/baseline_cache_decision.json",
+  "sha256": "f34d9bb0d1c68a76f6b0a2c1a0973957e9d348c42befedf1d9a6d9f0644a91c1"
+ },
+ "p3mm/candidate/mesh_provenance.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/mesh_provenance.json",
+  "sha256": "2104ab340670e8360a11eba171e3082038d44fce7d807149361655da3dc0260c"
+ },
+ "p3mm/candidate/primary_capture.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/primary_capture.json",
+  "sha256": "9ac0ada964bd413611e106f18c06313667161086fb5a1c7596c54b70decf139e"
+ },
+ "p3mm/candidate/strict.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/strict.json",
+  "sha256": "2e195f839a74b756b29349689236c692eed0505c944bc3d07b9ae18db448da82"
+ },
+ "p3mm/candidate/validation.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/validation.json",
+  "sha256": "426c759866443fc9c1e4fc0eb5ab81b00ba116e3061a2a633761801b52cfa56f"
+ },
+ "p3mm/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/remesh_validation/baseline_cache_decision.json",
+  "sha256": "f34d9bb0d1c68a76f6b0a2c1a0973957e9d348c42befedf1d9a6d9f0644a91c1"
+ },
+ "p3mm/remesh_validation/model_agreement.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/remesh_validation/model_agreement.json",
+  "sha256": "7812fbc3d4e3073beef982f2f7ee2279be79036f93c2590dc69558ad76935e8a"
+ },
+ "p3mm/remesh_validation/validation.json": {
+  "evidence": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/remesh_validation/validation.json",
+  "sha256": "8b62f8c90385e4be5e1392f2f0a683edc503bb62e9964e451e15e2ca6b8113f9"
+ },
+ "pilot/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/baseline_cache_decision.json",
+  "sha256": "4159cbecddaa280efa67e14f915559c06b158d85ebac972462446f60e195b389"
+ },
+ "pilot/remesh_validation/model_agreement.json": {
+  "evidence": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/model_agreement.json",
+  "sha256": "79a340ef4f711430f95addb02e75520808907d3980a7e1a4153c74b0ae53aa8c"
+ },
+ "pilot/remesh_validation/validation.json": {
+  "evidence": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/validation.json",
+  "sha256": "054c1b49f2560b1cfb159986ca9e0d726b75d78bde5d3dfd2d53060d1f7facb6"
+ },
+ "pilot/shape_baseline/mesh_provenance.json": {
+  "evidence": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/mesh_provenance.json",
+  "sha256": "ae0c06f903c303f6c932d16c2c55314a5c1afa42b35eebc5894092a81596c7fc"
+ },
+ "pilot/shape_baseline/primary_capture.json": {
+  "evidence": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary_capture.json",
+  "sha256": "8b3acf4a67ec2365dbcb51de08cd6d7e5d1de9c32a8377def946e7221428b82f"
+ },
+ "pilot/shape_baseline/strict.json": {
+  "evidence": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict.json",
+  "sha256": "035cc6b4100f667e343824c64732c36e1f1985260fa1fa1a0a1b132d2131e4d3"
+ },
+ "pilot/shape_baseline/validation.json": {
+  "evidence": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/validation.json",
+  "sha256": "1b0292606efbea9c07c5bfc64c6f363e5d43acc8b76813178be5c4f43aa889e2"
+ },
+ "refinement/offset_p1/mesh_refinement.json": {
+  "evidence": "logs/analysis/refinement_meshes_20261008/evidence/offset_p1/mesh_refinement.json",
+  "sha256": "d2e6ebcb9b5a4909be9e9f6699458caf0d71a6969f23897c81391b0f2e2b0075"
+ },
+ "residual/remesh_validation/baseline_cache_decision.json": {
+  "evidence": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/baseline_cache_decision.json",
+  "sha256": "4159cbecddaa280efa67e14f915559c06b158d85ebac972462446f60e195b389"
+ },
+ "residual/remesh_validation/model_agreement.json": {
+  "evidence": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/model_agreement.json",
+  "sha256": "7e1be07810b745a5f7258687c1303a07ac5365586acbf9c9e7e04a89d72966fe"
+ },
+ "residual/remesh_validation/validation.json": {
+  "evidence": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/validation.json",
+  "sha256": "5ba476c196b9570840b256848301d2da480c7b87dbbcfb2a3c80b2ba96428a6e"
+ },
+ "residual/shape_baseline/mesh_provenance.json": {
+  "evidence": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/mesh_provenance.json",
+  "sha256": "a57b01f6311d571e11a0ccc2c1b80f5663c029892bf5b29d7c98cf25145241af"
+ },
+ "residual/shape_baseline/primary_capture.json": {
+  "evidence": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary_capture.json",
+  "sha256": "49344a8c356156fc1cace59d5869527ab3ad519a02afa5fa7b174d9de320d7f0"
+ },
+ "residual/shape_baseline/strict.json": {
+  "evidence": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict.json",
+  "sha256": "4522a0481a261142f52942b524b53db5fa06e9e4035379b2946c07b5e7071d5a"
+ },
+ "residual/shape_baseline/validation.json": {
+  "evidence": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/validation.json",
+  "sha256": "a8f4eaf79ec187b2ca049b5ceced12110bbc4d80849cf05b5389b0c2a4f37670"
+ }
+}

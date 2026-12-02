@@ -1,0 +1,160 @@
+{
+  "candidate_iteration": "3",
+  "optimizer_cl": 2.48270804626,
+  "cold_start": {
+    "samples_printed": 0,
+    "last_cl": null,
+    "last_window_std": null,
+    "last_window_slope": null,
+    "criteria_satisfied": false,
+    "reached_end_time": false
+  },
+  "strict_residual": {
+    "CL": 2.4881708736397243,
+    "CD": 0.18385397006935378,
+    "aoa_deg": 11.874999999999996,
+    "optimization_stage": "joint",
+    "primal_mode": "strict",
+    "field_scenario": "high_lift",
+    "stall_probe_enabled": true,
+    "stall_probe_aoa_deg": 10.874999999999996,
+    "stall_probe_CL": 2.441217394186232,
+    "lift_slope_margin": 0.046953479453492264,
+    "lift_slope_margin_limit": 0.0,
+    "stall_probe_delta_deg": 1.0,
+    "main_separation": 0.004930350247834655,
+    "flap_separation": 6.259366391402815e-05,
+    "main_separation_limit": 0.3,
+    "flap_separation_limit": 0.3,
+    "optimizer_main_separation_limit": 0.3,
+    "optimizer_flap_separation_limit": 0.3,
+    "separation_tau_ref_pa": 1.0,
+    "separation_softplus_beta": 10.0,
+    "separation_measure_mode": "separatedAreaFraction",
+    "criteria_satisfied": true,
+    "minimal_residual": 9.95358590075e-08,
+    "convergence_basis": "residual",
+    "force_stability": {
+      "satisfied": false,
+      "required_scenarios": 2,
+      "window": 8,
+      "relative_range_limit": 0.0005,
+      "relative_slope_limit": 0.0001,
+      "continuity_limit": 1e-06,
+      "field_residual_limit": 1e-05,
+      "scenarios": [
+        {
+          "samples": 8,
+          "last_cl": 2.48817087364,
+          "relative_range": 5.4859697738432845e-05,
+          "relative_slope_per_sample": 7.755947301066267e-06,
+          "reached_end_time": false,
+          "continuity_error": 5.3108786349e-09,
+          "field_initial_residuals": {
+            "U0": 2.67059939361e-08,
+            "U1": 1.47609859002e-08,
+            "he": 6.43635214883e-08,
+            "p": 4.760883124e-08,
+            "nuTilda": 1.08252988665e-07
+          },
+          "satisfied": false
+        },
+        {
+          "samples": 8,
+          "last_cl": 2.44121739419,
+          "relative_range": 2.1030233199554692e-05,
+          "relative_slope_per_sample": 3.373731884790201e-06,
+          "reached_end_time": false,
+          "continuity_error": 2.70574815377e-09,
+          "field_initial_residuals": {
+            "U0": 1.6689624096e-08,
+            "U1": 7.55898451965e-09,
+            "he": 3.63405749922e-08,
+            "p": 2.60985246742e-08,
+            "nuTilda": 1.13243478188e-07
+          },
+          "satisfied": false
+        }
+      ]
+    }
+  },
+  "cold_force_stable": false,
+  "strict_converged": true,
+  "cold_strict_cl_delta": null,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": null,
+      "strict": 0.004930350247834655,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    },
+    "flap": {
+      "cold": null,
+      "strict": 6.259366391402815e-05,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": 0.046953479453492264,
+    "limit": 0.0,
+    "available": true,
+    "satisfied": true
+  },
+  "stall_slope_satisfied": true,
+  "validated": true,
+  "validated_cl": 2.4881708736397243,
+  "validation_tier": "full",
+  "adjoint_required": true,
+  "adjoint_succeeded": true,
+  "adjoint_scope": "high_lift.aero_post.CL objective",
+  "restartable": true,
+  "branch_seed": {
+    "requested": true,
+    "succeeded": true,
+    "method": "mapFields/cellPointInterpolate"
+  },
+  "cold_diagnostic": {
+    "enabled": false,
+    "authoritative": false,
+    "non_vetoing": true,
+    "exit_status": 0,
+    "bounded": true,
+    "force_stable": false,
+    "blocks_completed": 0
+  },
+  "field_state": {
+    "authoritative_scenario": "high_lift",
+    "case_state": "case_state",
+    "high_lift_state": "scenario_states/high_lift",
+    "stall_probe_state": "scenario_states/stall_probe",
+    "capture_validation": "primary_capture.json"
+  },
+  "primary_capture": {
+    "schema_version": 1,
+    "scenario": "high_lift",
+    "validated": true,
+    "checks": {
+      "finite": true,
+      "primary_only_model": true,
+      "primary_result_scenario": true,
+      "cl_reproduced": true,
+      "result_aoa_matches": true,
+      "field_aoa_matches": true
+    },
+    "expected_cl": 2.4881708736397243,
+    "captured_cl": 2.488179046051556,
+    "cl_delta": 8.17241183170836e-06,
+    "cl_tolerance": 0.002,
+    "expected_aoa_deg": 11.874999999999996,
+    "captured_result_aoa_deg": 11.874999999999996,
+    "captured_field_aoa_deg": 11.874999999997891,
+    "angle_tolerance_deg": 0.001,
+    "mpi_exit_status": 0,
+    "recovered_after_nonzero_exit": false
+  }
+}

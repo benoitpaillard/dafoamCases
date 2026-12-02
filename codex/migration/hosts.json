@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "reference_host": "jony3",
+  "compute_host": "jony3",
+  "image": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh",
+  "image_id_record": "handoff/environment.json",
+  "container_prefix": "dafoam-two-element",
+  "defaults": {
+    "runs_root": "/home/jony/dafoamRuns",
+    "min_free_disk_gib": 32,
+    "min_free_inodes": 200000,
+    "memory_cap_max_gib": 48,
+    "memory_cap_fraction_of_available": 0.75,
+    "memory_cap_min_gib": 16
+  },
+  "seeds": {
+    "snappy_control_20261005": {
+      "record": "logs/analysis/snappy_control_20261005/restart_checkpoint.json",
+      "portable_subdir": "seeds/snappy_control_20261005/shape_baseline/case_state"
+    }
+  },
+  "hosts": {
+    "jony1": {
+      "ssh_target": "jony1",
+      "ssh_options": [],
+      "physical_cores": 12,
+      "notes": "Threadripper 1920X, 62 GiB RAM, 228 GB disk often near full; no custom image yet"
+    },
+    "jony3": {
+      "ssh_target": "jony3",
+      "ssh_options": [],
+      "physical_cores": 32,
+      "seed_paths": {
+        "snappy_control_20261005": "/home/jony/dafoamRuns/multi-element-snappy-control-20261005T170812Z/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/case_state"
+      },
+      "notes": "reference host for timing; holds the original October 5 snapshot and the exact image"
+    },
+    "jony4": {
+      "ssh_target": "jony4-anywhere",
+      "ssh_options": [],
+      "physical_cores": 64,
+      "notes": "Threadripper 3990X, 31 GiB RAM, 916 GB disk; use the jony4-anywhere ssh alias (plain jony4 is a stale LAN entry); between hosts the plain name resolves via Tailscale MagicDNS; slow Wi-Fi link (~1 MB/s)"
+    }
+  }
+}

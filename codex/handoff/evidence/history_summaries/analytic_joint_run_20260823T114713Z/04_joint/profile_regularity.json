@@ -1,0 +1,22 @@
+{
+  "max_turn_limit_deg": 5.0,
+  "elements": {
+    "main": {
+      "max_turn_deg": 2.1534394886223978,
+      "point_index": 196,
+      "x_over_c": 0.0216534731694476,
+      "edge_exclusion": 0.02,
+      "limit_deg": 5.0,
+      "satisfied": true
+    },
+    "flap": {
+      "max_turn_deg": 1.9647627021783602,
+      "point_index": 196,
+      "x_over_c": 0.020833074233418385,
+      "edge_exclusion": 0.02,
+      "limit_deg": 5.0,
+      "satisfied": true
+    }
+  },
+  "satisfied": true
+}

@@ -1,0 +1,38 @@
+{
+  "base_cl": 3.3944291783007774,
+  "required_gain": 0.002,
+  "accept_ratio": 0.1,
+  "expand_ratio": 0.75,
+  "decision": "shrink",
+  "reason": "no_required_fresh_mesh_gain",
+  "best_candidate": "shape_baseline",
+  "best_validated_cl": 3.3944291783007774,
+  "best_actual_gain": 0.0,
+  "agreement_ratio": 0.0,
+  "points": [
+    {
+      "candidate": "shape_baseline",
+      "candidate_iteration": "base",
+      "optimizer_cl": 3.3946964402922717,
+      "validated_cl": 3.3944291783007774,
+      "predicted_gain": 0.0002672619914942942,
+      "actual_gain": 0.0,
+      "agreement_ratio": 0.0,
+      "branch_seeded": true
+    }
+  ],
+  "trust_window_before": {
+    "main_shape_m": 0.003,
+    "flap_shape_m": 0.002,
+    "aoa_deg": 0.75,
+    "flap_rotation_deg": 1.5,
+    "flap_translation_m": 0.001
+  },
+  "trust_window_after": {
+    "main_shape_m": 0.0015,
+    "flap_shape_m": 0.001,
+    "aoa_deg": 0.375,
+    "flap_rotation_deg": 0.75,
+    "flap_translation_m": 0.0005
+  }
+}

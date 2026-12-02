@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "label": "topology_perturb_main_p3mm",
+  "candidate": "mainShape_k10_p3mm",
+  "kind": "single_control_point_ffd_perturbation",
+  "design_variable": "mainShape",
+  "index": 10,
+  "delta_m": 0.003,
+  "moved_ffd_control_points_ijk": [
+    [
+      6,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      1
+    ]
+  ],
+  "max_profile_displacement_m": {
+    "main": 0.000807149809059382,
+    "flap": 0.0
+  },
+  "ffd_lattice_changed": false,
+  "base": {
+    "source": "handoff/restart/latest_snappy/candidate",
+    "digests": {
+      "cad/main.dat": "e2ece26b86a926413a3556a34e091b629ddb8b961936bd43b2786ad7dbff8bbf",
+      "cad/flap.dat": "4df233ce834b4e581d6844eb4d8d6ac9bdadc25af2703dcabb7afeb49d157251",
+      "cad/geometry.json": "3d306bfd355e56647aee1f8dd08b009b08946a7c452857fa9af0ff44dd7724c4",
+      "FFD/twoElementFFD.xyz": "d50205651d6133c694cb4d3bed85a6565ed3ffdb76dc30ff9ae7ee8b2f4db408"
+    },
+    "checkpoint_record": "logs/analysis/snappy_control_20261005/restart_checkpoint.json",
+    "validated_cl": 3.394693148763606
+  },
+  "perturbed_digests": {
+    "cad/main.dat": "00d7411eca0b89c224b94858b876f218e92dfffc96d0caa178557cecefd56d6d",
+    "cad/flap.dat": "4df233ce834b4e581d6844eb4d8d6ac9bdadc25af2703dcabb7afeb49d157251",
+    "cad/geometry.json": "3cfde9596d58ae4d8d936da46d3c51b5adb073cdcc160be9a2fc5e57f60af4f9",
+    "FFD/twoElementFFD.xyz": "d50205651d6133c694cb4d3bed85a6565ed3ffdb76dc30ff9ae7ee8b2f4db408"
+  },
+  "apply_to": [
+    "<case>/cad + <case>/FFD",
+    "<run>/<latest NN_joint>/base/{cad,FFD}"
+  ],
+  "adjoint_prediction": {
+    "source_log": "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/adjoint.log",
+    "source_log_sha256": "87398cc9e80e3159f4c2d060e08b9d8cd291e610838d50cb819636ae9503ddb0",
+    "objective": "high_lift.aero_post.CL",
+    "units": "dCL per metre of the design variable",
+    "gradient_component": 1.16638868,
+    "predicted_delta_cl": 0.0034991660400000004,
+    "predicted_cl": 3.398192314803606,
+    "main_shape_gradient": [
+      -0.71534038,
+      0.91041293,
+      0.17017919,
+      0.97267058,
+      0.21909323,
+      1.12040409,
+      0.20025232,
+      0.67151477,
+      0.2372021,
+      0.21007512,
+      1.16638868,
+      1.14351065,
+      -1.82030548,
+      -0.08552451
+    ]
+  },
+  "profile_regularity": {
+    "passed": true,
+    "reference": "/home/jony/dafoamCases/codex/reference/analytic_cad",
+    "reference_digests": {
+      "main.dat": "c3537a245937f70e7d4181ce09aa904c6d2823ddb80ebdd7fd1490b816dee717",
+      "flap.dat": "3f89a9b0abbbcc2454f0d070d3fdffa9ac5dbf2fb098ce98197bf51c3dbf4800"
+    },
+    "max_turn_deg_limit": 5.0,
+    "max_curvature_ratio_limit": 3.5,
+    "max_turn_deg": {
+      "main": 2.4060967811017546,
+      "flap": 2.1724865943042335
+    },
+    "curvature_variation_ratio": {
+      "main.suction": 1.5794232489955071,
+      "main.pressure": 2.0001016673782157,
+      "flap.suction": 1.0660832674546354,
+      "flap.pressure": 1.38851140651563
+    },
+    "base_curvature_variation_ratio": {
+      "main.suction": 1.5919391544889536,
+      "main.pressure": 1.9836785757839117,
+      "flap.suction": 1.0660832674546354,
+      "flap.pressure": 1.38851140651563
+    }
+  },
+  "canonicalised_by": "cad/generate_geometry.py --preserve-profiles (fixed point verified)",
+  "created_utc": "2026-10-08T19:25:40.637970+00:00"
+}

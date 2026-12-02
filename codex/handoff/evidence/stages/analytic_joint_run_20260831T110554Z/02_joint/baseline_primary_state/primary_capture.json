@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scenario": "high_lift",
+  "validated": true,
+  "checks": {
+    "finite": true,
+    "primary_only_model": true,
+    "primary_result_scenario": true,
+    "cl_reproduced": true,
+    "result_aoa_matches": true,
+    "field_aoa_matches": true
+  },
+  "expected_cl": 2.273330910546946,
+  "captured_cl": 2.273318567084978,
+  "cl_delta": -1.2343461968100655e-05,
+  "cl_tolerance": 0.002,
+  "expected_aoa_deg": 10.749999999999998,
+  "captured_result_aoa_deg": 10.749999999999998,
+  "captured_field_aoa_deg": 10.74999999999844,
+  "angle_tolerance_deg": 0.001,
+  "mpi_exit_status": 0,
+  "recovered_after_nonzero_exit": false
+}

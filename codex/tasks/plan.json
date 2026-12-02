@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "project": "codex two-element maximum-lift tool",
+  "updated": "2026-10-07",
+  "common_instructions": "You are working in the codex/ case of the dafoamCases repository. First read AGENTS.md, HANDOFF.md (top sections), docs/FINDINGS_AND_DECISIONS.md sections 13-17 and docs/MIGRATION.md. Obey the user operating rules in AGENTS.md: never launch CFD unless this task explicitly says so; a long remote launch means start the detached script, confirm the monitor, record it, then stop. Keep the October 5 snappy control (CL=3.3946931488) as the reference; do not promote the October 7 pilot. Do not modify handoff/ or reference/analytic_cad. Run `bash migration/check_project.sh` before finishing; it must pass. Do not commit unless the task says so. Finish by writing a concise completion note (what changed, evidence paths, open questions) to logs/tasks/<task-id>.md, then stop. Solver hosts are jony1, jony3 and jony4 (migration/hosts.json; `tasks/run_task.sh hosts` probes them); remote launches must go through migration/solver_hosts.py selection, never a hard-coded host.",
+  "tasks": [
+    {
+      "id": "0.1",
+      "phase": "0 housekeeping",
+      "title": "Commit the scoped October 5-7 work",
+      "kind": "shell",
+      "model": null,
+      "effort": null,
+      "estimate": "15 min",
+      "critical": true,
+      "depends_on": [],
+      "command": "tasks/commit_scoped.sh"
+    },
+    {
+      "id": "0.2",
+      "phase": "0 housekeeping",
+      "title": "Retire obsolete launcher/status scripts into legacy/",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "medium",
+      "estimate": "1 h",
+      "depends_on": [
+        "0.1"
+      ],
+      "validate": "test -d legacy && test -s legacy/README.md",
+      "prompt": "Task 0.2: tidy the case root without changing behaviour. The active entry points are launch.sh, workflow.sh, iterative_joint_workflow.sh, robust_validation_workflow.sh, resume_interrupted_validation.sh, staged_workflow.sh, status.sh, launch_dashboard.sh, cleanup_case_storage.sh, validate_workflow.sh and everything under migration/, post/, mesh/, cad/, docker/. Scripts for the closed Gmsh/structured/body-fitted/hybrid experiments (launch_body_fitted_*.sh, launch_hybrid_optimization.sh, resume_hybrid_from_validated.sh, launch_structured_*.sh, resume_structured_primal.sh, status_structured_*.sh, launch_geograd_build.sh, status_geograd_build.sh, launch_separation_build.sh, status_separation_build.sh, build_and_launch_separation.sh, finalize_*.sh, launch_decoupled_optimization.sh, benchmark_and_resume_workflow.sh, cross_mesh_audit.sh) should move to legacy/ with `git mv`, keeping executable bits. Before moving each one, grep the whole case (including workflow.sh, docs and README.md) for references and update them; if an active script sources or calls a candidate, leave it in place and say why. Write legacy/README.md stating these are retained history for findings sections 6, 10-11 and are not part of the snappy plan. Update README.md and docs/MIGRATION.md paths. migration/check_project.sh must still pass (adjust its glob to include legacy/*.sh for `bash -n`). Do not commit."
+    },
+    {
+      "id": "1.1",
+      "phase": "1 fix CL stopping",
+      "title": "Per-iteration CL/CD/continuity history capture in validation solves",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "medium",
+      "estimate": "1-2 h",
+      "critical": true,
+      "depends_on": [
+        "0.1"
+      ],
+      "validate": "test -f post/extract_primal_history.py && grep -q PRIMAL_HISTORY_INTERVAL launch.sh",
+      "prompt": "Task 1.1: the October 7 pilot (findings section 17, logs/analysis/snappy_clstop_pilot_20261007/analysis.json) showed the native CL stop firing on a transient, but the solver logs only print CL every 100 iterations, so the stopping rule cannot be calibrated offline. Add an opt-in per-iteration history capture: a new env control PRIMAL_HISTORY_INTERVAL (default 0 = off) forwarded by launch.sh and read in runScript.py, which when >0 sets the DAFoam primal print interval (printInterval / printIntervalUnsteady in the solver options, check the installed DAFoam 5.1 option name in the saved image inventory or the dafoam source at commit 9a201f3cdd1d7e44f4d5c2b3f3a54cae66a83be7) so CL, CD, the native std/slope statistics and the continuity error are printed every N iterations. Then add post/extract_primal_history.py that parses a primal log (strict/primary/adjoint logs) into one compact CSV per solve with columns scenario,iteration,CL,CD,native_std,native_slope,continuity,p_initRes,U_initRes,nuTilda_initRes, handling the two-scenario (high_lift then stall probe) layout and the 'Primal stopping guard' markers. Have robust_validation_workflow.sh call the extractor after each solve into <candidate>/history/<solve>.csv (no volume fields, no snapshots). Add unit tests using synthetic log fragments and the saved logs under logs/analysis/snappy_control_20261005/evidence and logs/analysis/snappy_clstop_pilot_20261007/evidence. Document the control in docs/MIGRATION.md 'Native CL stopping' table. Do not change the stopping policy itself and do not launch CFD."
+    },
+    {
+      "id": "1.2",
+      "phase": "1 fix CL stopping",
+      "title": "CFD: residual-only control with per-iteration history (ground truth)",
+      "kind": "shell",
+      "model": null,
+      "effort": null,
+      "estimate": "5 min CFD on jony3",
+      "critical": true,
+      "depends_on": [
+        "1.1"
+      ],
+      "launch_record": "logs/remote_residual_history_control.json",
+      "command": "migration/launch_remote_control.sh residual_history_control \"residual-only snappy control from the October 5 seed with per-iteration CL/CD/continuity history for stopping-rule calibration\" PRIMAL_STOP_POLICY=residual PRIMAL_HISTORY_INTERVAL=1"
+    },
+    {
+      "id": "1.3",
+      "phase": "1 fix CL stopping",
+      "title": "Offline calibration of candidate stopping rules",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2-3 h",
+      "critical": true,
+      "depends_on": [
+        "1.2"
+      ],
+      "validate": "test -f post/calibrate_primal_stopping.py && grep -q '^## 18' docs/FINDINGS_AND_DECISIONS.md",
+      "prompt": "Task 1.3: calibrate the native CL stopping rule offline; no CFD. Inputs: the finished residual-only control recorded in logs/remote_residual_history_control.json (fetch its candidates/shape_baseline/history/*.csv, validation.json, strict/primary/adjoint logs and resource records from jony3 into logs/analysis/residual_history_control_<date>/ with a checksummed manifest, reusing the collection approach in logs/analysis/snappy_control_20261005/collect_evidence.py), the October 5 control evidence, and the October 7 pilot evidence (findings section 17). Implement post/calibrate_primal_stopping.py that replays, on the per-iteration trajectories of every solve (converged-seed primary, stall probe transition, primary recapture, adjoint primal), the exact native criterion as implemented in post/primal_stopping.py and the DAFoam source (trailing window_fraction of iterations, relative std < std_tol, |relative slope| < slope_tol per iteration, min iterations), and these candidates: (a) residual required whenever the inlet angle differs from the seed state's angle, CL stop allowed only for warm same-angle solves; (b) native CL stop plus a co-requirement continuity <= 1e-6 and p/U initial residuals <= 1e-5; (c) slope tolerance 1e-7 with a larger probe minimum (e.g. 500); (d) combinations. For each rule and solve report: stop iteration, CL at stop, CL error versus the residual-converged value, lift-slope margin error, and iterations saved. Produce a table (markdown + JSON) and a figure (PNG) of CL trajectories with the stop points. Recommend one rule with the explicit requirement that probe CL error stays below 1e-3 and recapture error below 1e-4 while saving time where safe. State clearly that this is a calibration on one geometry/mesh, not a universal tolerance. Add unit tests with synthetic trajectories (monotone convergence, undershoot-recover, slow drift). Append a findings section 18 draft to docs/FINDINGS_AND_DECISIONS.md and summarize in HANDOFF.md. Do not change the production policy in this task."
+    },
+    {
+      "id": "1.4",
+      "phase": "1 fix CL stopping",
+      "title": "Decision: choose the production stopping rule",
+      "kind": "decision",
+      "model": "fable",
+      "effort": "medium",
+      "estimate": "30 min with the user",
+      "critical": true,
+      "depends_on": [
+        "1.3"
+      ],
+      "validate": "awk '/^## 18/{s=1} /^## 19/{s=0} s' docs/FINDINGS_AND_DECISIONS.md | grep -q -i 'decision'",
+      "prompt": "Task 1.4 (decision with the user, interactive): read findings sections 16-18 and the calibration output from task 1.3 (logs/tasks/1.3.md and the table it references). Present the trade-off between validation speed and stall-guard integrity in at most 15 lines, recommend one production rule and its exact PRIMAL_* defaults, state what the rule does and does not guarantee, and ask the user to confirm or amend. Record the decision as a short 'Decision' paragraph in docs/FINDINGS_AND_DECISIONS.md section 18 and in HANDOFF.md 'Current CL convergence policy'. Do not implement code and do not launch CFD."
+    },
+    {
+      "id": "1.5",
+      "phase": "1 fix CL stopping",
+      "title": "Implement the chosen rule, record the firing criterion, add vetoes",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "high",
+      "estimate": "2-3 h",
+      "critical": true,
+      "depends_on": [
+        "1.4"
+      ],
+      "validate": "grep -q -i 'firing\\|fired\\|terminating_criterion\\|stop_criterion' post/primal_stopping.py",
+      "prompt": "Task 1.5: implement the production stopping rule recorded as the task 1.4 decision in docs/FINDINGS_AND_DECISIONS.md section 18. Scope: post/primal_stopping.py, runScript.py (the Python boundary guard and the per-scenario policy: the rule may depend on whether the scenario's inlet angle differs from the seed state's angle), launch.sh defaults, robust_validation_workflow.sh and post/analyze_validation.py reporting. Requirements: (1) logs/primal_stops.jsonl and the strict/primary reports must record which criterion actually terminated each solve (residual, cl, iteration_cap) by parsing the solver's final statistics, not just the policy name; (2) any co-requirements (continuity/residual floors) are enforced in the runtime guard and reported per scenario; (3) a native stop that fails a co-requirement is rejected exactly like an iteration-cap stop; (4) convergence_basis becomes one of residual, cl_only, mixed_residual_cl per the actual criteria; (5) historical reports keep their interpretation. Add unit tests for every branch including the October 7 probe trajectory as a must-reject synthetic case and the October 5 primary as a must-accept case. Update docs/MIGRATION.md 'Native CL stopping' table and HANDOFF.md. Check the Cython/native API usage against logs/cl_stopping_source/compiled_api_check.json; do not rebuild the image. Do not launch CFD."
+    },
+    {
+      "id": "1.6",
+      "phase": "1 fix CL stopping",
+      "title": "CFD: confirmation pilot with the new rule",
+      "kind": "shell",
+      "model": null,
+      "effort": null,
+      "estimate": "5 min CFD on jony3",
+      "critical": true,
+      "depends_on": [
+        "1.5"
+      ],
+      "launch_record": "logs/remote_clstop_confirmation.json",
+      "command": "migration/launch_remote_control.sh clstop_confirmation \"unchanged-geometry snappy control with the task 1.4/1.5 production stopping rule, seeded from the October 5 checkpoint\" PRIMAL_HISTORY_INTERVAL=1"
+    },
+    {
+      "id": "1.7",
+      "phase": "1 fix CL stopping",
+      "title": "Analyze the confirmation pilot against Oct 5 and the residual control",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "medium",
+      "estimate": "1 h",
+      "critical": true,
+      "depends_on": [
+        "1.6"
+      ],
+      "validate": "grep -q '^## 19' docs/FINDINGS_AND_DECISIONS.md",
+      "prompt": "Task 1.7: analyze the finished confirmation pilot in logs/remote_clstop_confirmation.json (fetch compact evidence from jony3 into logs/analysis/clstop_confirmation_<date>/ with a checksummed manifest, as in logs/analysis/snappy_clstop_pilot_20261007/). Compare with the October 5 residual control (findings section 13) and the residual-history control (task 1.3): per solve, stop iteration, firing criterion, CL, probe CL and lift-slope margin, recapture delta, continuity, adjoint GMRES iterations and gradient agreement (reuse the component-wise comparison method from findings section 17), wall time and peak RAM. Acceptance for proceeding to optimization: probe CL within 1e-3 of the residual-converged value, recapture delta within 1e-4, lift-slope margin within 2e-3, all guards passed, no iteration-cap stops. Write findings section 19 with a verdict and update HANDOFF.md. If acceptance fails, state precisely which rule parameter to revisit and stop; do not launch CFD."
+    },
+    {
+      "id": "2.1",
+      "phase": "2 optimization continuation",
+      "title": "Build the bounded remote continuation launcher",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3-4 h",
+      "critical": true,
+      "depends_on": [
+        "1.7"
+      ],
+      "validate": "test -x migration/launch_remote_continuation.sh",
+      "prompt": "Task 2.1: build migration/launch_remote_continuation.sh, the remote counterpart of migration/launch_remote_control.sh for the actual optimization continuation. It must: choose the host with `python3 migration/solver_hosts.py select --cores 16 --ram-gib 32 --seed snappy_control_20261005 --json` (same registry/ssh plumbing as migration/launch_remote_control.sh; honour REMOTE_HOST/ALLOW_SHARED_HOST the same way and derive the container memory cap from the selection) and push a fresh snapshot with migration/push_source_snapshot.py (forward the host's ssh options); restore latest_snappy with recovery inputs; overlay the October 5 verified primary checkpoint (post/seed_primary_state.py with the record) and also write logs/validated_result.json pointing at a restartable report consistent with that seed (study iterative_joint_workflow.sh 'current' start mode: it requires logs/validated_result.json and capture_and_validate_primary; make sure the seeded root fields, CAD/FFD and that report describe the same state); start `./launch.sh joint-remesh-continue` with MESH_BACKEND=EXPLORATION_MESH_BACKEND=VALIDATION_MESH_BACKEND=snappy, REMESH_MAX_MAJOR=3, N_PROCS=16, MPI_BIND_TO_CORES=1, the selected memory cap (<=48 GiB), no container swap, 8 GiB shm, the production stopping policy, a distinct container name, AUTO_DASHBOARD=0; start the user-systemd resource monitor (migration/watch_run_resources.py) with a 12-hour wall cap and the same disk/inode/case-size limits; confirm container and unit and write logs/remote_<label>.json. Add a --dry-run mode that performs restore, seed overlay and all preflight checks in the remote snapshot without starting Docker, and run that dry run on jony3 as part of this task (that is not a CFD launch). Verify the immutable fairness reference is used (PROFILE_FAIRNESS_ROOT_DIR=reference/analytic_cad) and cumulative thickness/volume/curvature metadata is carried by the seeded CAD. Document in docs/MIGRATION.md. Do not start the actual optimization."
+    },
+    {
+      "id": "2.2",
+      "phase": "2 optimization continuation",
+      "title": "CFD: launch continuation cycle (3 major iterations + fresh-mesh validation)",
+      "kind": "shell",
+      "model": null,
+      "effort": null,
+      "estimate": "2-6 h CFD on jony3",
+      "critical": true,
+      "depends_on": [
+        "2.1"
+      ],
+      "launch_record": "logs/remote_joint_continuation_c1.json",
+      "command": "migration/launch_remote_continuation.sh joint_continuation_c1 \"bounded snappy joint continuation from the October 5 checkpoint, REMESH_MAX_MAJOR=3, production stopping rule\""
+    },
+    {
+      "id": "2.3",
+      "phase": "2 optimization continuation",
+      "title": "Analyze the continuation cycle; go/no-go",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2 h",
+      "critical": true,
+      "depends_on": [
+        "2.2"
+      ],
+      "validate": "grep -q '^## 20' docs/FINDINGS_AND_DECISIONS.md",
+      "prompt": "Task 2.3: analyze the finished continuation recorded in logs/remote_joint_continuation_c1.json. Fetch compact evidence (optimizer history OptView.hst, opt_Uno.txt, model_agreement.json, remesh_validation candidates' validation/strict/primary/adjoint JSON and logs, trust-window records, lift_convergence*.json, planned_optimizer_exit.json, resource records; no volume fields) into logs/analysis/joint_continuation_c1_<date>/ with a checksummed manifest. Report: accepted major points and their optimizer CL; fresh-mesh validated CL of each candidate versus the October 5 base 3.3946931488; predicted versus actual gain (findings section 10 definitions); trust-window adaptation; fairness/curvature activity against reference/analytic_cad; stall margin, separation, capture, adjoint outcomes; stopping criteria actually fired per solve; wall time per major iteration and per validation; peak RAM. Check post/check_planned_optimizer_exit.py output: distinguish planned checkpoint from crash. Regenerate the dashboard offline with post/plot_optimization.py --history on the fetched HST and include the PNG. Verdict: whether a validated gain >= 0.002 exists, whether to run another cycle unchanged, shrink/expand trust, or stop and investigate. Write findings section 20 and update HANDOFF.md and the result table. Do not launch CFD."
+    },
+    {
+      "id": "3.1",
+      "phase": "3 scientific robustness",
+      "title": "Topology-changing perturbation test (remesh CL shift)",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2 h + 30 min CFD",
+      "depends_on": [
+        "1.7"
+      ],
+      "validate": "ls logs/remote_*perturb*.json >/dev/null 2>&1 || ls logs/tasks/3.1.md >/dev/null",
+      "prompt": "Task 3.1: design and launch (one detached run, then stop) a controlled test of the remeshing CL shift noted in findings section 9 item 3. From the October 5 checkpoint, create a candidate with a single main-shape FFD control-point perturbation equal to the initial trust window (3 mm) using post/export_best_design.py machinery or a small script, regenerate the snappy mesh, map the verified primary fields, and run the baseline-only validation path on jony3 via a new label with migration/launch_remote_control.sh (extend it with an optional PRE_LAUNCH_HOOK that applies the perturbation to cad/ and FFD/ after the seed overlay, and record the perturbation JSON). Also prepare the exact mirror perturbation (-3 mm) as a second label to run afterwards. Before launching, verify profile regularity and fairness pass locally with post/check_profile_regularity.py against reference/analytic_cad. Launch only the +3 mm run, confirm the monitor, record logs/remote_<label>.json, write the analysis plan (expected CL change from the October 5 adjoint gradient in findings section 17 versus observed) to logs/tasks/3.1.md, and stop."
+    },
+    {
+      "id": "3.1a",
+      "phase": "3 scientific robustness",
+      "title": "CFD: +3 mm single-control-point perturbation (relaunch of the aborted task 3.1 run)",
+      "kind": "shell",
+      "model": null,
+      "effort": null,
+      "estimate": "10-30 min CFD",
+      "depends_on": [
+        "3.1"
+      ],
+      "launch_record": "logs/remote_topology_perturb_main_p3mm.json",
+      "command": "PRE_LAUNCH_HOOK=\"migration/apply_ffd_perturbation.py perturbations/topology_perturb_main_p3mm\" migration/launch_remote_control.sh topology_perturb_main_p3mm \"task 3.1 remesh CL-shift test: October 5 checkpoint with one main FFD control point (mainShape[10], ijk 6,0) moved +3 mm, fresh snappy mesh, mapped verified primary fields, baseline-only validation; adjoint-predicted dCL +0.00350\" PRIMAL_HISTORY_INTERVAL=1",
+      "accept_exit_codes": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "3.1b",
+      "phase": "3 scientific robustness",
+      "title": "CFD: mirror -3 mm perturbation (pair of task 3.1)",
+      "kind": "shell",
+      "model": null,
+      "effort": null,
+      "estimate": "10-30 min CFD",
+      "depends_on": [
+        "3.1a"
+      ],
+      "launch_record": "logs/remote_topology_perturb_main_m3mm.json",
+      "command": "PREFER_HOST=\"$(python3 -c 'import json; print(json.load(open(\"logs/remote_topology_perturb_main_p3mm.json\"))[\"remote_host\"])')\" PRE_LAUNCH_HOOK=\"migration/apply_ffd_perturbation.py perturbations/topology_perturb_main_m3mm\" migration/launch_remote_control.sh topology_perturb_main_m3mm \"task 3.1 mirror: October 5 checkpoint with one main FFD control point (mainShape[10], ijk 6,0) moved -3 mm, fresh snappy mesh, mapped verified primary fields, baseline-only validation; adjoint-predicted dCL -0.00350\" PRIMAL_HISTORY_INTERVAL=1",
+      "accept_exit_codes": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "3.1c",
+      "phase": "3 scientific robustness",
+      "title": "Analyze the ±3 mm perturbation pair (remesh CL shift, topology change, convergence)",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2 h",
+      "depends_on": [
+        "3.1b"
+      ],
+      "validate": "test -s logs/tasks/3.1c.md",
+      "prompt": "Task 3.1c: analyze the task 3.1 perturbation pair. Records: logs/remote_topology_perturb_main_p3mm.json (+3 mm, exit 0, validated) and logs/remote_topology_perturb_main_m3mm.json (-3 mm, exit 4 = policy rejection: the mapped strict high-lift solve hit the 4000-iteration cap with the residual stalled near 2.0e-7 against the 1e-7 target, continuity 1.3e-8; fairness and mesh gates passed; the fresh snappy mesh has 15,435 cells against 17,096 for the baseline and 17,097 for the +3 mm run). Facts already read from the hosts: -3 mm final CL 3.30011 at iteration 4000, still drifting about -1.7e-7 per iteration, last-25% window relative std 3.9e-5 and range 4.6e-4, final initial residuals p 7.7e-8, U 3.6e-8, nuTilda 2.0e-7 (nuTilda is the component above the 1e-7 target); +3 mm validated CL 3.3953805, probe CL 3.3656590, lift-slope margin 0.0297216, main/flap separation 0.00598/0.01584, adjoint passed. The CL shift is therefore about +0.0007 for +3 mm but about -0.095 for -3 mm, against adjoint predictions of +/-0.0035; verify these numbers from the evidence rather than trusting this summary. Fetch compact evidence for both runs from their hosts via the registry ssh args (python3 migration/solver_hosts.py ssh-args <host>): candidates/shape_baseline/{validation,strict,strict_block_1,primary,primary_capture,profile_regularity,mesh_provenance}.json, *.stops.jsonl, history/*.csv, mesh.log, cad/, FFD/, logs/resource_watchdog.json, logs/pipeline.log (tail), into logs/analysis/topology_perturbation_pair_20261008/ with a checksummed manifest; no volume fields. Report: (1) mesh topology change per sign (cell counts, hex/prism/poly counts, checkMesh failures, mesh digest) versus the baseline; (2) CL shift of the +3 mm run versus the adjoint prediction +0.00350 from findings section 17/19 and its probe margin, separation, capture and adjoint outcomes; (3) for the -3 mm run, the CL/CD/continuity/residual trajectories from history/*.csv: is CL flat while the residual plateaus (criterion artifact) or genuinely drifting (flow change)? quantify the last-25% CL std/slope against the native tolerances and the printed-tail diagnostic; (4) the angle-change detection: the record shows state_deg=0.0 from the template 0/U, forcing residual-only stopping on the mapped high-lift solve; assess whether reading the actual seed angle would have allowed a CL stop here and what that would risk, referencing findings 17-19; (5) whether a residual target of 1e-7 is attainable on this remeshed topology or whether the linear-solver floor moved (compare final p/U/nuTilda initial residuals). Produce a markdown table and PNG trajectories. Conclude on finding 9.3 (remesh CL shift of ~0.15-0.2 reported historically): is the shift for a 3 mm control-point move within the 0.002 gain tolerance, and is the asymmetric outcome a topology or a convergence effect? Append the next numbered section to docs/FINDINGS_AND_DECISIONS.md, update HANDOFF.md, and state explicitly that no lift gain or accuracy claim follows. Do not launch CFD; if a re-run with a different stopping rule or residual target is warranted, write the exact command for a new task instead."
+    },
+    {
+      "id": "3.2",
+      "phase": "3 scientific robustness",
+      "title": "Snappy refinement study at fixed geometry",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3 h + 30-60 min CFD",
+      "depends_on": [
+        "1.7"
+      ],
+      "validate": "grep -q MESH_REFINEMENT_LEVEL_OFFSET mesh/generate_mesh.sh",
+      "prompt": "Task 3.2: prepare a mesh-refinement study at the fixed October 5 geometry. Read mesh/generate_mesh.sh and the snappy recipe (mesh/ snappyHexMeshDict templates, blockMesh levels, layers) and add an env control MESH_REFINEMENT_LEVEL_OFFSET (default 0) that shifts the surface/region refinement levels by -1/0/+1 and scales layer settings consistently, documented in mesh/README or docs/MIGRATION.md. Add a local dry check that generates the three meshes inside the saved Docker image on jony3 WITHOUT solving (mesh generation only, using a fresh snapshot and `./launch.sh mesh` with the seed geometry), collects checkMesh statistics (cells, max non-orthogonality, skewness, aspect ratio, determinant/concavity failures) and a mesh preview per level into logs/analysis/refinement_meshes_<date>/. Mesh generation is allowed in this task; primal solves are not. Then prepare, but do not launch, the three residual-only baseline controls (labels refine_m1, refine_0, refine_p1) as commands in logs/tasks/3.2.md using migration/launch_remote_control.sh with MESH_REFINEMENT_LEVEL_OFFSET set, noting that a coarser/finer mesh changes the mapped seed and the mesh digest check must be bypassed deliberately (add an explicit AUDIT_ALLOW_SEED_MESH_MISMATCH=1 that records the mismatch instead of failing)."
+    },
+    {
+      "id": "3.3",
+      "phase": "3 scientific robustness",
+      "title": "Cold-start vs mapped-branch diagnostic on the current checkpoint",
+      "kind": "shell",
+      "model": null,
+      "effort": null,
+      "estimate": "10 min CFD on jony3",
+      "depends_on": [
+        "1.7"
+      ],
+      "launch_record": "logs/remote_cold_branch_diagnostic.json",
+      "command": "migration/launch_remote_control.sh cold_branch_diagnostic \"October 5 geometry with the generic cold-start diagnostic enabled alongside the mapped high-lift branch\" VALIDATION_RUN_COLD_DIAGNOSTIC=1 PRIMAL_HISTORY_INTERVAL=1",
+      "accept_exit_codes": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "4.1",
+      "phase": "4 engineering hardening",
+      "title": "Run registry and retention policy on jony3",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "medium",
+      "estimate": "2 h",
+      "depends_on": [
+        "0.1"
+      ],
+      "validate": "test -f migration/run_registry.py",
+      "prompt": "Task 4.1: add migration/run_registry.py that builds and updates /home/jony/dafoamRuns/index.json on jony3 over SSH (read-only inspection: snapshot directory, created time from the directory name, logs/source_snapshot.json experiment and commit, container exit state from logs/final_docker_inspect*.json or docker inspect if the container still exists, logs/resource_watchdog.json status, validated CL from the remesh_validation validation.json if present, du -s size, and whether compact evidence has been collected locally under logs/analysis/). Print a table. Add a `--retention-plan` mode that only proposes (never deletes) which large subdirectories (processor*, dRdWColoring_*, cold_start_seed, incoming_branch_source, branch_source) could be removed from finished snapshots while keeping case_state, CAD/FFD, reports and logs, with sizes. Record the existing snapshots (two baseline audits, the snappy control, the clstop pilot, and any newer ones). Unit-test the parsing with fixture JSON. Document in docs/MIGRATION.md. No deletion, no CFD."
+    },
+    {
+      "id": "4.2",
+      "phase": "4 engineering hardening",
+      "title": "Portable re-packaging of the current reference checkpoint",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "high",
+      "estimate": "2-3 h",
+      "depends_on": [
+        "1.7"
+      ],
+      "validate": "grep -q snappy_control_20261005 post/package_handoff.py",
+      "prompt": "Task 4.2: the active reference checkpoint exists only on jony3. Extend post/package_handoff.py (read docs/MIGRATION.md section 7 first) so a new bundle directory handoff_<date>/ can include a 'snappy_control_20261005' restart checkpoint built from the remote snapshot's shape_baseline (CAD, FFD, case_state polyMesh and 0, validation/strict/primary/adjoint reports, mesh.log, mesh_provenance.json), fetched over SSH into a staging directory, with sizes/SHA-256 in a new manifest, keeping the existing handoff/ untouched. Update post/restore_handoff.py to accept the new checkpoint name when that bundle is selected with --bundle. Verify round trip: restore into a temporary directory and check mesh digest 0bdba560ca08af6603c294d9053a730ef2c9825c2b6c4f2962aea799e760db2a and the field hashes in logs/analysis/snappy_control_20261005/restart_checkpoint.json. Do not replace handoff/; do not commit the new bundle (it is tens of MB) without the user's explicit OK, state its size in the note. No CFD."
+    },
+    {
+      "id": "4.3",
+      "phase": "4 engineering hardening",
+      "title": "Extract embedded Python from the bash workflows into tested modules",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "1-2 days; run only between campaigns",
+      "depends_on": [
+        "1.7",
+        "0.2"
+      ],
+      "prompt": "Task 4.3 (large refactor, behaviour-preserving): robust_validation_workflow.sh and iterative_joint_workflow.sh embed many python heredocs. Move each heredoc into a named function in post/workflow_steps.py (or a small package), called via `python -m` with explicit arguments, keeping exit codes and JSON outputs byte-identical. Work in small commits-worth of steps but do not commit. Build a regression harness: record the existing heredoc outputs for fixture inputs taken from logs/analysis/*/evidence (validation.json, strict.json, primary_capture.json, model_agreement.json, baseline_cache_decision.json) and assert equality after each extraction. Do not change any policy, threshold or report schema. Keep bash control flow intact; the proof of equivalence is the fixture harness plus bash -n and the full unit suite. Document the module map in README.md. No CFD; a later confirmation control (task 1.6-style) is required before the next campaign and must be noted in HANDOFF.md."
+    },
+    {
+      "id": "4.4",
+      "phase": "4 engineering hardening",
+      "title": "One-page current-state summary at the top of FINDINGS",
+      "kind": "agent",
+      "model": "haiku",
+      "effort": "medium",
+      "estimate": "1 h",
+      "depends_on": [
+        "1.7"
+      ],
+      "validate": "grep -q -i 'Current state in one page' docs/FINDINGS_AND_DECISIONS.md",
+      "prompt": "Task 4.4: docs/FINDINGS_AND_DECISIONS.md is over 800 lines. Insert, after the title, a 'Current state in one page' section of at most 45 lines: active reference (October 5 control, CL, AOA, mesh digest, location), current stopping policy and its validation status (sections 16-19), the three results that must not be mixed (from HANDOFF.md), the open scientific risks (mesh/branch consistency, y+, checkMesh determinant failures, topology-changing perturbations, no global-maximum claim), and the next step. Every number must be copied from the existing sections with the section number cited; do not introduce new claims. Fix any stale cross-references you find (e.g. 'sections 13-16' that should now include 17-19). Keep all existing content. Do not commit."
+    }
+  ],
+  "validation": {
+    "agent_or_decision": "logs/tasks/<id>.md exists, migration/check_project.sh passes, plus the task's optional 'validate' shell check",
+    "shell_commit": "scoped working tree is clean",
+    "shell_cfd": "remote resource_watchdog.json reports finished, exit 0, not OOM-killed; still running stops advance with exit 75",
+    "critical": "tasks on the critical path are preferred by 'advance' when several are ready",
+    "accept_exit_codes": "optional per CFD task; exit codes other than 0 listed here (e.g. 4 = policy rejection of the remeshed baseline) count as a completed diagnostic and set policy_rejected in the launch record"
+  }
+}

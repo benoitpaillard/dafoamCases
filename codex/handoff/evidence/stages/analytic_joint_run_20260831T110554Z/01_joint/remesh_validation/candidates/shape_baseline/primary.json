@@ -1,0 +1,18 @@
+{
+  "CL": 2.037906307812605,
+  "CD": 0.1309445315720339,
+  "aoa_deg": 10.0,
+  "optimization_stage": "joint",
+  "primal_mode": "strict",
+  "field_scenario": "high_lift",
+  "stall_probe_enabled": false,
+  "main_separation": 0.001397302250692368,
+  "flap_separation": 0.0068376832832070635,
+  "main_separation_limit": 0.3,
+  "flap_separation_limit": 0.3,
+  "optimizer_main_separation_limit": 0.3,
+  "optimizer_flap_separation_limit": 0.3,
+  "separation_tau_ref_pa": 1.0,
+  "separation_softplus_beta": 10.0,
+  "separation_measure_mode": "separatedAreaFraction"
+}

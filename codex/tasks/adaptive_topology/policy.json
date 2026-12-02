@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "proposed_until_T00",
+  "reference": {
+    "checkpoint": "snappy_control_20261005",
+    "cl": 3.394693148763606,
+    "aoa_deg": 14.822860841358523,
+    "mesh_digest": "0bdba560ca08af6603c294d9053a730ef2c9825c2b6c4f2962aea799e760db2a",
+    "fairness_root": "reference/analytic_cad",
+    "promote_historical_reference": false
+  },
+  "controller": {
+    "states": ["OPTIMIZE", "SUSPECT", "EXPLORE", "STABILIZE", "REBASE", "HOLD"],
+    "required_lift_gain": 0.002,
+    "gain_mismatch_trigger_abs": 0.002,
+    "stabilization_gain_discrepancy_target_abs": 0.0005,
+    "minimum_trust_utilization_for_expansion": 0.8,
+    "consecutive_unexplained_validation_failures_trigger": 2,
+    "max_recipes_per_recovery": 3,
+    "max_shortlisted_recipes": 2,
+    "max_mesh_builds_per_recovery": 24,
+    "max_paired_full_evaluations_per_recovery": 12,
+    "max_recovery_rounds_per_event": 2,
+    "max_recovery_events_per_campaign": 3,
+    "trust_expansion_during_recovery": false,
+    "recipe_selection_uses_absolute_cl_maximum": false,
+    "topology_change_alone_rejects_design": false,
+    "same_family_alone_proves_accuracy": false,
+    "note": "Full evaluation includes required scenarios/capture/adjoint as applicable; caps are totals across rounds, not per recipe. Budget exhaustion enters HOLD. Numerical targets need T00 interpretation and measured noise."
+  },
+  "numerics": {
+    "transition_primal_residual_target": 1e-7,
+    "production_iteration_cap": 4000,
+    "diagnostic_iteration_cap": 8000,
+    "gradient_relative_error_target": 0.01,
+    "gradient_relative_error_ceiling": 0.05,
+    "gradient_noise_to_signal_max": 0.1,
+    "gain_mesh_sensitivity_target_abs": 0.002,
+    "same_model_repeatability_target_abs": 0.0001,
+    "note": "Near-zero derivatives use absolute uncertainty, never a relative-error divide-by-zero. Diagnostic 8000 is explicitly recorded and must not silently change production. CL-only labels remain independent of residual/adjoint diagnostics."
+  },
+  "resources": {
+    "mpi_ranks_requested": 16,
+    "memory_cap_max_gib": 48,
+    "memory_cap_from_selected_host": true,
+    "swap_enabled": false,
+    "shared_memory_gib": 8,
+    "min_free_disk_gib": 20,
+    "min_free_inodes": 100000,
+    "max_snapshot_gib": 20,
+    "one_case_job_across_hosts": true,
+    "automatic_checkpoint_deletion": false
+  }
+}

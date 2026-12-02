@@ -1,0 +1,29 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "system";
+    object controlDict;
+}
+
+application DARhoSimpleFoam;
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime 4000;
+deltaT 1;
+writeControl timeStep;
+writeInterval 4000;
+purgeWrite 3;
+writeFormat ascii;
+writePrecision 12;
+writeCompression on;
+timeFormat general;
+timePrecision 12;
+runTimeModifiable true;
+
+DebugSwitches
+{
+    SolverPerformance 0;
+}

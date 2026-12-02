@@ -1,0 +1,17 @@
+[
+  {
+    "iteration": 3,
+    "optimizer_cl": 2.9687786011880153,
+    "optimizer_feasibility": "strict_feasible"
+  },
+  {
+    "iteration": 2,
+    "optimizer_cl": 2.831570944719788,
+    "optimizer_feasibility": "strict_feasible"
+  },
+  {
+    "iteration": 1,
+    "optimizer_cl": 2.778585050602924,
+    "optimizer_feasibility": "strict_feasible"
+  }
+]

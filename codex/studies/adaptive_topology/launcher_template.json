@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "name": "launcher-template",
+  "version": "1.0.0",
+  "role": "template",
+  "description": "Dry-run-only template documenting the study manifest contract (T06). It is never launched: role 'template' is refused by the launcher. Copy it for a real study and change role, cases, caps and evidence.",
+  "declared_case_count": 2,
+  "limits": {
+    "max_cases": 4
+  },
+  "policy": {
+    "path": "studies/adaptive_topology/policy_frozen.json",
+    "sha256": "252277096a58e19721ed118b22477071880354d755addf4cf4c00264ac02a7be"
+  },
+  "image": {
+    "tag": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh",
+    "id": "sha256:9ad739b9ae4c3b75528726ae22302f628b7f76121e83092dbd10cdca0f0c92eb"
+  },
+  "seed": {
+    "checkpoint": "snappy_control_20261005"
+  },
+  "checkpoints": {
+    "snappy_control_20261005": {
+      "source": "registry_seed",
+      "record": "logs/analysis/snappy_control_20261005/restart_checkpoint.json",
+      "record_sha256": "212f7d2dcc946fea7a2ef38222f0b01956da998ddd34a9c27aa52535f5277134"
+    },
+    "template_mesh": {
+      "source": "produced",
+      "produced_by": "mesh_only_example"
+    }
+  },
+  "recipe": null,
+  "pinned_files": {},
+  "resources": {
+    "ranks": 16,
+    "mpi_bind_to_cores": true,
+    "omp_threads": 1,
+    "memory_cap_gib": 48,
+    "min_memory_gib": 16,
+    "min_available_ram_gib": 32,
+    "swap": false,
+    "shm_gib": 8,
+    "min_free_disk_gib": 20,
+    "min_free_inodes": 100000,
+    "max_snapshot_gib": 20,
+    "max_study_gib": 20,
+    "job_budget_seconds": 21600,
+    "solver_budget_seconds": 19800,
+    "overhead_seconds": 1800,
+    "poll_seconds": 30
+  },
+  "retries": {
+    "max_attempts_per_case": 2
+  },
+  "per_solve_cap": {
+    "production": 4000,
+    "diagnostic": 8000
+  },
+  "stop_conditions": [
+    {
+      "id": "stop-if-mesh-fails",
+      "case": "mesh_only_example",
+      "status_in": [
+        "failed"
+      ],
+      "action": "stop"
+    }
+  ],
+  "phases": [
+    {
+      "name": "mesh",
+      "cases": [
+        "mesh_only_example"
+      ]
+    },
+    {
+      "name": "solve",
+      "cases": [
+        "primal_example"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "mesh_only_example",
+      "phase": "mesh",
+      "kind": "command",
+      "argv": [
+        "python3",
+        "mesh/placeholder_mesh_step.py",
+        "--out",
+        "checkpoints/template_mesh"
+      ],
+      "solver": false,
+      "wall_seconds": 3600,
+      "max_attempts": 1,
+      "outputs": [
+        "results/mesh_only_example.json"
+      ],
+      "produces_checkpoint": {
+        "name": "template_mesh",
+        "path": "checkpoints/template_mesh"
+      }
+    },
+    {
+      "id": "primal_example",
+      "phase": "solve",
+      "kind": "stage",
+      "stage": "primal",
+      "solver": true,
+      "iteration_cap": 4000,
+      "wall_seconds": 7200,
+      "max_attempts": 2,
+      "checkpoint": "template_mesh",
+      "depends_on": [
+        "mesh_only_example"
+      ],
+      "prepare": [
+        [
+          "python3",
+          "post/seed_primary_state.py",
+          "--state-dir",
+          "{checkpoint_dir}"
+        ]
+      ],
+      "env": {
+        "PRIMAL_STOP_POLICY": "residual"
+      },
+      "diagnostic_exit_codes": [
+        4
+      ],
+      "outputs": [
+        "results/primal_example.json"
+      ]
+    }
+  ],
+  "evidence_outputs": [
+    {
+      "path": "results/*.json",
+      "kind": "json",
+      "max_bytes": 200000
+    },
+    {
+      "path": "logs/pipeline.log",
+      "kind": "log_tail",
+      "max_bytes": 1000000,
+      "tail_lines": 200
+    }
+  ]
+}

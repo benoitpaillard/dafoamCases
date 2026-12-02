@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$case_dir"
+
+# Search and acceptance stay on one snappy branch. The body-fitted mesh is a
+# periodic diagnostic and never replaces the optimizer's converged fields.
+export DAFOAM_IMAGE="${DAFOAM_IMAGE:-dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh}"
+export N_PROCS="${N_PROCS:-16}"
+export MPI_BIND_TO_CORES="${MPI_BIND_TO_CORES:-1}"
+export MESH_BACKEND=snappy
+export EXPLORATION_MESH_BACKEND=snappy
+export VALIDATION_MESH_BACKEND=snappy
+export AUDIT_MESH_BACKEND=body_fitted_full_quad
+export AUDIT_MESH_INTERVAL="${AUDIT_MESH_INTERVAL:-4}"
+export JOINT_START_MODE=analytic
+
+# The earlier robust snappy lineage required roughly 16 cycles to reach CL=4.
+export JOINT_MAX_REMESH_CYCLES="${JOINT_MAX_REMESH_CYCLES:-20}"
+export REMESH_MAX_MAJOR="${REMESH_MAX_MAJOR:-3}"
+export MESH_VIOLATION_PATIENCE="${MESH_VIOLATION_PATIENCE:-1}"
+export VALIDATION_MAX_CANDIDATES="${VALIDATION_MAX_CANDIDATES:-8}"
+export VALIDATION_TWO_TIER_SCREENING=1
+export VALIDATION_SCREEN_STRICT_BLOCKS="${VALIDATION_SCREEN_STRICT_BLOCKS:-1}"
+export VALIDATION_STRICT_BLOCKS="${VALIDATION_STRICT_BLOCKS:-2}"
+export VALIDATION_FINALIST_COUNT="${VALIDATION_FINALIST_COUNT:-3}"
+export VALIDATION_BACKTRACK_STEPS="${VALIDATION_BACKTRACK_STEPS:-4}"
+export VALIDATION_RECOVERY_TARGETS="${VALIDATION_RECOVERY_TARGETS:-1}"
+export VALIDATION_RUN_COLD_DIAGNOSTIC=0
+export VALIDATION_ALLOW_FORCE_STABLE_STRICT=1
+
+export PROFILE_MAX_CURVATURE_VARIATION_RATIO="${PROFILE_MAX_CURVATURE_VARIATION_RATIO:-3.5}"
+export TRUST_MAIN_INITIAL="${TRUST_MAIN_INITIAL:-0.003}"
+export TRUST_FLAP_INITIAL="${TRUST_FLAP_INITIAL:-0.002}"
+export TRUST_AOA_INITIAL="${TRUST_AOA_INITIAL:-0.75}"
+export TRUST_ROTATION_INITIAL="${TRUST_ROTATION_INITIAL:-1.5}"
+export TRUST_TRANSLATION_INITIAL="${TRUST_TRANSLATION_INITIAL:-0.001}"
+export TRUST_MAIN_MAX="${TRUST_MAIN_MAX:-0.045}"
+export TRUST_FLAP_MAX="${TRUST_FLAP_MAX:-0.025}"
+
+exec ./launch.sh joint-remesh-fresh

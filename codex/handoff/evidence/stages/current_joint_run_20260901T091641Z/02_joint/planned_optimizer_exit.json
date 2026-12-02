@@ -1,0 +1,21 @@
+{
+  "planned": true,
+  "source": "lift_convergence",
+  "reason": "major_iteration_limit",
+  "latest_feasible": {
+    "key": "17",
+    "evaluation": 4,
+    "major_iteration": 2,
+    "lift": 3.4376274870050967,
+    "max_violation": 4.440892098500626e-16,
+    "mesh_violation": 0.0,
+    "time_s": 740.7574446201324
+  },
+  "checkpoint_status": "stop_requested",
+  "inputs": {
+    "lift_stop": "logs/lift_convergence_stop.json",
+    "lift_stop_error": null,
+    "watchdog_stop": "logs/optimizer_watchdog_stop.json",
+    "watchdog_stop_error": "[Errno 2] No such file or directory: 'logs/optimizer_watchdog_stop.json'"
+  }
+}

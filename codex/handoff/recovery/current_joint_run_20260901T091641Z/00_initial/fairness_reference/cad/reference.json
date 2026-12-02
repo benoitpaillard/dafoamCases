@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "analytic_cumulative_fairness_reference",
+  "main_profile": "NACA2412",
+  "main_chord_m": 0.8,
+  "flap_profile": "NACA2412",
+  "flap_chord_m": 0.32,
+  "flap_origin_m": [
+    0.76,
+    -0.04
+  ],
+  "flap_angle_deg": -15.0,
+  "main_sha256": "c3537a245937f70e7d4181ce09aa904c6d2823ddb80ebdd7fd1490b816dee717",
+  "flap_sha256": "3f89a9b0abbbcc2454f0d070d3fdffa9ac5dbf2fb098ce98197bf51c3dbf4800"
+}

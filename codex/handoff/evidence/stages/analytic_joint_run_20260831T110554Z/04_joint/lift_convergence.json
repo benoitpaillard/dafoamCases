@@ -1,0 +1,50 @@
+{
+  "status": "remesh_due",
+  "history": "OptView.hst",
+  "major_iterations": 3,
+  "feasible_accepted_points": 3,
+  "latest_major_is_feasible": true,
+  "latest_major": {
+    "key": "13",
+    "evaluation": 3,
+    "major_iteration": 2,
+    "lift": 2.9687786011880153,
+    "max_violation": 4.440892098500626e-16,
+    "mesh_violation": 0.0,
+    "time_s": 992.8330450057983
+  },
+  "latest_feasible": {
+    "key": "13",
+    "evaluation": 3,
+    "major_iteration": 2,
+    "lift": 2.9687786011880153,
+    "max_violation": 4.440892098500626e-16,
+    "mesh_violation": 0.0,
+    "time_s": 992.8330450057983
+  },
+  "mesh_violation_streak": 0,
+  "objective_range": null,
+  "best_improvement": null,
+  "stable_window_streak": 0,
+  "thresholds": {
+    "window": 5,
+    "range_tol": 0.0001,
+    "improvement_tol": 0.0001,
+    "feasibility_tol": 0.0001,
+    "required_windows": 2,
+    "min_major": 20,
+    "remesh_max_major": 3,
+    "remesh_lift_gain": 0.0,
+    "reference_lift": 2.703800963935784,
+    "mesh_constraint": "high_lift.aero_post.nonOrtho",
+    "mesh_violation_patience": 1,
+    "mesh_violation_relative_limit": 0.02
+  },
+  "stop_reason": "major_iteration_limit",
+  "remesh_due": true,
+  "should_stop": true,
+  "checked_at": "2026-08-31T13:22:00+0000",
+  "optimizer_termination": "Remesh checkpoint",
+  "optimizer_termination_raw": "Suboptimal point",
+  "planned_checkpoint": true
+}

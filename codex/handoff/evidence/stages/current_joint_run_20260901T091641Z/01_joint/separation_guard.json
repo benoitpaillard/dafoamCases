@@ -1,0 +1,9 @@
+{
+  "policy": "fixed separated-area guard; strict primal and adjoint restartability authoritative",
+  "guard_tightened": false,
+  "validation_mismatch": false,
+  "current_main_limit": 0.3,
+  "current_flap_limit": 0.3,
+  "next_main_limit": 0.3,
+  "next_flap_limit": 0.3
+}

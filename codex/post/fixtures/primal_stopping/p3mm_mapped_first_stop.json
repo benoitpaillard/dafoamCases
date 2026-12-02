@@ -1,0 +1,34 @@
+{
+  "description": "Real-data regression for the T03 transition rule: first native CL stop of the +3 mm mapped strict high-lift solve (findings section 21 item 4). The seed was mapFields onto a fresh snappy mesh at the unchanged operating angle; accepting this stop as a warm same-angle solve would have reported CL 3.6e-3 above the residual-converged value.",
+  "source": {
+    "run": "topology_perturb_main_p3mm (task 3.1a, jony4, exact image sha256:9ad739b9...)",
+    "history_csv": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/history/strict_block_1.csv",
+    "history_csv_sha256": "87862d69ab9d317eb7f240ec9501d7f1163fc5dc3dfb81bbc048eac87476a3d2",
+    "stops_jsonl": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/strict_block_1.stops.jsonl",
+    "stops_jsonl_sha256": "9306c870858b7e9531823c7e927a8385a9bc47f4f53a5738c2bd8df06509a12c",
+    "rows": "history row 'high_lift,198' carrying the stop statistics and the first stops.jsonl record"
+  },
+  "operating_angle_deg": 14.822860841358523,
+  "first_stop": {
+    "iteration": 198,
+    "CL": 3.39894075924,
+    "relative_std": 1.68415220052e-05,
+    "relative_slope_per_iteration": 7.06719029611e-08,
+    "continuity": 6.59735885486e-06,
+    "p_initial_residual": 4.32139999156e-05
+  },
+  "recorded_outcome": {
+    "invocations": 14,
+    "cumulative_iterations": 2508,
+    "criterion": "residual",
+    "validated_CL": 3.3953805141113733,
+    "historical_state_deg": 0.0,
+    "historical_state_angle_source": "template 0/U.gz inletValue (accidental)"
+  },
+  "residual_converged_stop": {
+    "iteration": 101.0,
+    "minimal_residual": 7.82686616017e-08,
+    "continuity_error": 4.14941136993e-09,
+    "CL": 3.3953805141113733
+  }
+}

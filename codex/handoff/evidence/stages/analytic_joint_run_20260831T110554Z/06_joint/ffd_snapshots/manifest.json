@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "history": "/work/OptView.hst",
+  "geometry_base": "/work",
+  "snapshots": [
+    {
+      "evaluation": 0,
+      "optimizer_iteration": 0,
+      "major": false,
+      "failed": false,
+      "cl": 3.3946838600130125,
+      "plot3d": "evaluation_00000.xyz",
+      "tecplot": "evaluation_00000.dat"
+    },
+    {
+      "evaluation": 1,
+      "optimizer_iteration": 1,
+      "major": false,
+      "failed": false,
+      "cl": 3.269770220254358,
+      "plot3d": "evaluation_00001.xyz",
+      "tecplot": "evaluation_00001.dat"
+    },
+    {
+      "evaluation": 2,
+      "optimizer_iteration": 2,
+      "major": true,
+      "failed": false,
+      "cl": 3.4177957926669116,
+      "plot3d": "evaluation_00002.xyz",
+      "tecplot": "evaluation_00002.dat"
+    },
+    {
+      "evaluation": 3,
+      "optimizer_iteration": 3,
+      "major": true,
+      "failed": false,
+      "cl": 3.49770538478988,
+      "plot3d": "evaluation_00003.xyz",
+      "tecplot": "evaluation_00003.dat"
+    },
+    {
+      "evaluation": 4,
+      "optimizer_iteration": 4,
+      "major": true,
+      "failed": false,
+      "cl": 3.6291800298705787,
+      "plot3d": "evaluation_00004.xyz",
+      "tecplot": "evaluation_00004.dat"
+    },
+    {
+      "evaluation": 5,
+      "optimizer_iteration": 5,
+      "major": false,
+      "failed": true,
+      "cl": NaN,
+      "plot3d": "evaluation_00005.xyz",
+      "tecplot": "evaluation_00005.dat"
+    },
+    {
+      "evaluation": 6,
+      "optimizer_iteration": 6,
+      "major": false,
+      "failed": true,
+      "cl": NaN,
+      "plot3d": "evaluation_00006.xyz",
+      "tecplot": "evaluation_00006.dat"
+    },
+    {
+      "evaluation": 7,
+      "optimizer_iteration": 7,
+      "major": false,
+      "failed": true,
+      "cl": NaN,
+      "plot3d": "evaluation_00007.xyz",
+      "tecplot": "evaluation_00007.dat"
+    },
+    {
+      "evaluation": 8,
+      "optimizer_iteration": 8,
+      "major": false,
+      "failed": true,
+      "cl": NaN,
+      "plot3d": "evaluation_00008.xyz",
+      "tecplot": "evaluation_00008.dat"
+    }
+  ]
+}

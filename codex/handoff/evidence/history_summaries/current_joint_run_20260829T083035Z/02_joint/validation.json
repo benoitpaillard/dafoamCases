@@ -1,0 +1,133 @@
+{
+  "candidate_iteration": "base",
+  "optimizer_cl": 2.7200715267335656,
+  "cold_start": {
+    "samples_printed": 79,
+    "last_cl": 2.65950831334,
+    "last_window_std": 0.00199767392609,
+    "last_window_slope": 7.50310481434e-06,
+    "criteria_satisfied": true,
+    "reached_end_time": true,
+    "CL": 2.124580758991783,
+    "CD": 0.2309784237544314,
+    "aoa_deg": 12.929687499999996,
+    "optimization_stage": "joint",
+    "primal_mode": "cold",
+    "field_scenario": "high_lift",
+    "stall_probe_enabled": true,
+    "stall_probe_aoa_deg": 11.929687499999996,
+    "stall_probe_CL": 2.6595083133433794,
+    "lift_slope_margin": -0.5349275543515963,
+    "lift_slope_margin_limit": 0.0,
+    "stall_probe_delta_deg": 1.0,
+    "main_separation": 0.4154303192627019,
+    "flap_separation": 7.28925280645921e-05,
+    "main_separation_limit": 0.3,
+    "flap_separation_limit": 0.3,
+    "optimizer_main_separation_limit": 0.3,
+    "optimizer_flap_separation_limit": 0.3,
+    "separation_tau_ref_pa": 1.0,
+    "separation_softplus_beta": 10.0,
+    "separation_measure_mode": "separatedAreaFraction"
+  },
+  "strict_residual": {
+    "CL": 2.7200810573970915,
+    "CD": 0.20904146416125097,
+    "aoa_deg": 12.929687499999996,
+    "optimization_stage": "joint",
+    "primal_mode": "strict",
+    "field_scenario": "high_lift",
+    "stall_probe_enabled": true,
+    "stall_probe_aoa_deg": 11.929687499999996,
+    "stall_probe_CL": 2.667019149540539,
+    "lift_slope_margin": 0.053061907856552626,
+    "lift_slope_margin_limit": 0.0,
+    "stall_probe_delta_deg": 1.0,
+    "main_separation": 0.0006518388298907647,
+    "flap_separation": 0.0078715644945286,
+    "main_separation_limit": 0.3,
+    "flap_separation_limit": 0.3,
+    "optimizer_main_separation_limit": 0.3,
+    "optimizer_flap_separation_limit": 0.3,
+    "separation_tau_ref_pa": 1.0,
+    "separation_softplus_beta": 10.0,
+    "separation_measure_mode": "separatedAreaFraction",
+    "criteria_satisfied": true,
+    "minimal_residual": 9.99593420609e-08
+  },
+  "cold_force_stable": true,
+  "strict_converged": true,
+  "cold_strict_cl_delta": 0.5955002984053084,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": 0.4154303192627019,
+      "strict": 0.0006518388298907647,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    },
+    "flap": {
+      "cold": 7.28925280645921e-05,
+      "strict": 0.0078715644945286,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": 0.053061907856552626,
+    "limit": 0.0,
+    "available": true,
+    "satisfied": true
+  },
+  "stall_slope_satisfied": true,
+  "validated": true,
+  "validated_cl": 2.7200810573970915,
+  "adjoint_required": true,
+  "adjoint_succeeded": true,
+  "restartable": true,
+  "branch_seed": {
+    "requested": true,
+    "succeeded": true,
+    "method": "mapFields/cellPointInterpolate"
+  },
+  "cold_diagnostic": {
+    "authoritative": false,
+    "non_vetoing": true,
+    "exit_status": 0,
+    "bounded": false,
+    "force_stable": true,
+    "blocks_completed": 1
+  },
+  "field_state": {
+    "authoritative_scenario": "high_lift",
+    "case_state": "case_state",
+    "high_lift_state": "scenario_states/high_lift",
+    "stall_probe_state": "scenario_states/stall_probe",
+    "capture_validation": "primary_capture.json"
+  },
+  "primary_capture": {
+    "schema_version": 1,
+    "scenario": "high_lift",
+    "validated": true,
+    "checks": {
+      "finite": true,
+      "primary_only_model": true,
+      "primary_result_scenario": true,
+      "cl_reproduced": true,
+      "result_aoa_matches": true,
+      "field_aoa_matches": true
+    },
+    "expected_cl": 2.7200810573970915,
+    "captured_cl": 2.7199741964150475,
+    "cl_delta": -0.0001068609820440436,
+    "cl_tolerance": 0.002,
+    "expected_aoa_deg": 12.929687499999996,
+    "captured_result_aoa_deg": 12.929687499999996,
+    "captured_field_aoa_deg": 12.929687499999188,
+    "angle_tolerance_deg": 0.001
+  },
+  "selected_candidate_dir": "stages/current_joint_run_20260829T083035Z/02_joint/remesh_validation/candidates/shape_baseline"
+}

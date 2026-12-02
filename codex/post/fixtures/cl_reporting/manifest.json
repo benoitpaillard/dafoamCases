@@ -1,0 +1,199 @@
+{
+ "cases": {
+  "cold_capped_summary": {
+   "bytes": 1357,
+   "file": "cold_capped_summary.json.gz",
+   "kind": "summary_only",
+   "sha256": "2bcf30c6200b86d35500f0aa190e6c87491e747c1bdedd549eba7516e8e04979",
+   "sources": [
+    {
+     "bytes": 6629,
+     "path": "logs/analysis/project_review_20261009/cold_branch_evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/cold_validation.json",
+     "sha256": "340072eef220e804c3302aacf89f9f1d341c1bf0d3440d0e3670cebb06826f0f"
+    }
+   ]
+  },
+  "m3mm_capped": {
+   "bytes": 23074,
+   "file": "m3mm_capped.json.gz",
+   "kind": "dense",
+   "sha256": "2e8568741a7ca5075f3294dcb73ccd0246dc9f36c8326993093702e396818b5c",
+   "sources": [
+    {
+     "bytes": 606737,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/candidate/history/strict_block_1.csv",
+     "sha256": "d2adbebf7480ac43066d95071632aa0fac730a96d9e40d2ab26dcbf5a1e447ca"
+    },
+    {
+     "bytes": 1322,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/candidate/strict_block_1.stops.jsonl",
+     "sha256": "4b056bfa662141a6cd336945c9e0bb61cda62343203f3abc96a2a1422f1cbffa"
+    },
+    {
+     "bytes": 714,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_m3mm/logs/primal_stopping_policy.json",
+     "sha256": "5f126bf4a86eef2f38e7bee49752b6bdd41c39438e5b97b03d9dcf3a2664cf69"
+    }
+   ]
+  },
+  "oct7_pilot": {
+   "bytes": 1346,
+   "file": "oct7_pilot.json.gz",
+   "kind": "sparse",
+   "sha256": "d1cbd8217dcbfabea5b7e4531d7b9d185be337e4808edddb991fea99b60ce04b",
+   "sources": [
+    {
+     "bytes": 42713,
+     "path": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict_block_1.log",
+     "sha256": "69317f4b363cc334318cb793236ec2dea51aa738f0768639b0679b6a6a0c788c"
+    },
+    {
+     "bytes": 59089,
+     "path": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary.log",
+     "sha256": "3a9d9d29eeb1d9a6f09bee56d759f694dc24b7b588b29a8b4464f50c770de6fa"
+    },
+    {
+     "bytes": 45152,
+     "path": "logs/analysis/snappy_clstop_pilot_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/adjoint.log",
+     "sha256": "259e66b2c5999ec22575753986851bb9b06928cbde440e79520abd1446e216fb"
+    }
+   ]
+  },
+  "oct7_residual_control": {
+   "bytes": 61268,
+   "file": "oct7_residual_control.json.gz",
+   "kind": "dense",
+   "sha256": "2760cdbe992c4bd255d786be00f65f4a0763f12893c96ba7689171cddafefa4b",
+   "sources": [
+    {
+     "bytes": 476519,
+     "path": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/history/strict_block_1.csv",
+     "sha256": "4399e1f837a6b787d19529c22ad65baf45fc86f01085afac4672f71a1707100c"
+    },
+    {
+     "bytes": 4017982,
+     "path": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict_block_1.log",
+     "sha256": "5d47ddb1c423413162c1053358ce737825f6231377fc5dffc91786c9e826deea"
+    },
+    {
+     "bytes": 440976,
+     "path": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/history/primary.csv",
+     "sha256": "ced43ae882cbced40678bf1dcde0dd59b9e353ea7865711736cfff4bb8eb95e5"
+    },
+    {
+     "bytes": 3757834,
+     "path": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary.log",
+     "sha256": "bdfe99abd7abe3dae3a979ba4a97f3e5af8b283f194c3cd0458cb47f09a62318"
+    },
+    {
+     "bytes": 489570,
+     "path": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/history/adjoint.csv",
+     "sha256": "e8bbd47dbb5075b16dc40e96505d705deb92a7540b81320f9b4ff8e623103660"
+    },
+    {
+     "bytes": 4225138,
+     "path": "logs/analysis/residual_history_control_20261007/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/adjoint.log",
+     "sha256": "681835e07df308859f49d0c828c9f7a97c5512d8970ecdd1c8e02fe55c4b7974"
+    }
+   ]
+  },
+  "p3mm_mapped": {
+   "bytes": 63167,
+   "file": "p3mm_mapped.json.gz",
+   "kind": "dense",
+   "sha256": "d68d1099ac7453548cef497d19edf14c24b0855098a1fff81de2c1f4a1b55e9a",
+   "sources": [
+    {
+     "bytes": 807316,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/history/strict_block_1.csv",
+     "sha256": "87862d69ab9d317eb7f240ec9501d7f1163fc5dc3dfb81bbc048eac87476a3d2"
+    },
+    {
+     "bytes": 4321,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/strict_block_1.stops.jsonl",
+     "sha256": "9306c870858b7e9531823c7e927a8385a9bc47f4f53a5738c2bd8df06509a12c"
+    },
+    {
+     "bytes": 464948,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/history/primary.csv",
+     "sha256": "4f4ce9178b5ea3fe381a61f49cf9ca9a32d0153cf9c1fd1ad90e3ea7ca3acbd3"
+    },
+    {
+     "bytes": 1315,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/primary.stops.jsonl",
+     "sha256": "7b37801d227264058ca24ecb1b5b07b287750beeffa0b7e06835003a83ea526b"
+    },
+    {
+     "bytes": 448221,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/history/adjoint.csv",
+     "sha256": "4a1967f76a0c0be2cf50d95e25f6859457fd928bff19bf37f05bbdcc5c9e58e4"
+    },
+    {
+     "bytes": 3401,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/candidate/adjoint.stops.jsonl",
+     "sha256": "f8f13bc1d60ae872903ea1658e9e047c911d8d725564099eae150e812f179d54"
+    },
+    {
+     "bytes": 729,
+     "path": "logs/analysis/topology_perturbation_pair_20261008/evidence/topology_perturb_main_p3mm/logs/primal_stopping_policy.json",
+     "sha256": "473a5eca896cee6d2560d80b77cde0bd829b1d0c4e1394f51c993399b68c9e28"
+    }
+   ]
+  },
+  "t01_confirmation": {
+   "bytes": 60026,
+   "file": "t01_confirmation.json.gz",
+   "kind": "dense",
+   "sha256": "651c4c217dc45d0c9ef0c44a35af043f6aa5c4f1a3ae33c1dcc7729f3efd9e6a",
+   "sources": [
+    {
+     "bytes": 628444,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/history/strict_block_1.csv",
+     "sha256": "b3b6de4d0b65714d02137b677433f30baa55bf7b1b7b6b3c2fb4daefe4c79272"
+    },
+    {
+     "bytes": 4349947,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict_block_1.log",
+     "sha256": "607edba165730d188214c9da770c60618986862e43f4be4bdcb80618969b8900"
+    },
+    {
+     "bytes": 4035,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/strict_block_1.stops.jsonl",
+     "sha256": "0d8661aa1dbe0e3a8b8397933c2ab430a7c38fa07b84321ffce46767f92b737d"
+    },
+    {
+     "bytes": 572998,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/history/primary.csv",
+     "sha256": "e4f6e9a75a524c9a6dac6411f8763cd5d9e75528b0e46df836c61c825f1ee779"
+    },
+    {
+     "bytes": 3980823,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary.log",
+     "sha256": "4efd43918215982ab166791f96412a878316df5bbc27d092945bddf10fcf108d"
+    },
+    {
+     "bytes": 1600,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/primary.stops.jsonl",
+     "sha256": "acd729657b17a308f8ff6a0505ebc96d5a3f1f9365183ab0f65b25de8b029aad"
+    },
+    {
+     "bytes": 447663,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/history/adjoint.csv",
+     "sha256": "26afa16a490dc49749c09a3bee4af55bc5a3bf830c547d5ad1842730bc2b4165"
+    },
+    {
+     "bytes": 3183082,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/adjoint.log",
+     "sha256": "920c9476d4618458386c63b7ebdd0fd2dabbb13e9c968e71307cfd5a11cdbaa6"
+    },
+    {
+     "bytes": 3398,
+     "path": "logs/analysis/adaptive_topology/control/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/adjoint.stops.jsonl",
+     "sha256": "2b584c236ad163781799e2e0ad35357142580d6bf5e836564f3679b5a99c4128"
+    }
+   ]
+  }
+ },
+ "generator": "post/cl_reporting_replay.py freeze",
+ "schema_version": 1
+}

@@ -1,0 +1,8 @@
+Exec   : blockMesh
+Exec   : surfaceFeatureExtract
+Exec   : snappyHexMesh -overwrite
+Exec   : extrudeMesh
+Exec   : transformPoints -scale (1 1 0.1)
+Exec   : createPatch -overwrite
+Exec   : renumberMesh -overwrite
+Exec   : checkMesh -allGeometry -allTopology

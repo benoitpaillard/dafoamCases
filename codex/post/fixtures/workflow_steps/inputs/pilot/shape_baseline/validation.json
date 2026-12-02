@@ -1,0 +1,260 @@
+{
+  "candidate_iteration": "base",
+  "optimizer_cl": 3.394693148763606,
+  "cold_start": {
+    "samples_printed": 0,
+    "last_cl": null,
+    "last_window_std": null,
+    "last_window_slope": null,
+    "criteria_satisfied": false,
+    "reached_end_time": false
+  },
+  "strict_residual": {
+    "CL": 3.3947191939295447,
+    "CD": 0.2998546468651915,
+    "aoa_deg": 14.822860841358523,
+    "optimization_stage": "joint",
+    "primal_mode": "strict",
+    "primal_stopping": {
+      "schema_version": 1,
+      "name": "residual_or_cl",
+      "cl_enabled": true,
+      "min_iterations": 100,
+      "end_time": 4000.0,
+      "std_tolerance": 0.0001,
+      "slope_tolerance_per_iteration": 1e-06,
+      "window_fraction": 0.25,
+      "minimum_window_samples": 8,
+      "normalization": "abs(mean(CL))",
+      "residual_tolerance": 1e-07,
+      "cold_start": false
+    },
+    "field_scenario": "high_lift",
+    "stall_probe_enabled": true,
+    "stall_probe_aoa_deg": 13.822860841358523,
+    "stall_probe_CL": 3.3397285838658135,
+    "lift_slope_margin": 0.05499061006373118,
+    "lift_slope_margin_limit": 0.0,
+    "stall_probe_delta_deg": 1.0,
+    "main_separation": 0.005821565294324742,
+    "flap_separation": 0.014626435382677713,
+    "main_separation_limit": 0.3,
+    "flap_separation_limit": 0.3,
+    "optimizer_main_separation_limit": 0.3,
+    "optimizer_flap_separation_limit": 0.3,
+    "separation_tau_ref_pa": 1.0,
+    "separation_softplus_beta": 10.0,
+    "separation_measure_mode": "separatedAreaFraction",
+    "scenario_convergence_bases": [
+      "cl_only",
+      "cl_only"
+    ],
+    "criteria_satisfied": true,
+    "minimal_residual": null,
+    "convergence_basis": "cl_only",
+    "force_stability": {
+      "satisfied": false,
+      "required_scenarios": 2,
+      "window": 8,
+      "relative_range_limit": 0.0005,
+      "relative_slope_limit": 0.0001,
+      "continuity_limit": 1e-06,
+      "field_residual_limit": 1e-05,
+      "scenarios": []
+    }
+  },
+  "cold_force_stable": false,
+  "strict_converged": true,
+  "cold_strict_cl_delta": null,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": null,
+      "strict": 0.005821565294324742,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    },
+    "flap": {
+      "cold": null,
+      "strict": 0.014626435382677713,
+      "limit": 0.3,
+      "available": true,
+      "satisfied": true
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": 0.05499061006373118,
+    "limit": 0.0,
+    "available": true,
+    "satisfied": true
+  },
+  "stall_slope_satisfied": true,
+  "validated": true,
+  "validated_cl": 3.3947191939295447,
+  "cl_only_convergence": {
+    "schema_version": 1,
+    "converged": true,
+    "convergence_basis": "cl_only",
+    "criterion": "cl_only",
+    "required_scenarios": 2,
+    "window": 8,
+    "relative_range_limit": 0.0005,
+    "relative_slope_limit": 0.0001,
+    "slope_units": "per printed sample",
+    "normalization": "max(1, abs(mean(CL)))",
+    "native_stopping_policy": {
+      "schema_version": 1,
+      "name": "residual_or_cl",
+      "cl_enabled": true,
+      "min_iterations": 100,
+      "end_time": 4000.0,
+      "std_tolerance": 0.0001,
+      "slope_tolerance_per_iteration": 1e-06,
+      "window_fraction": 0.25,
+      "minimum_window_samples": 8,
+      "normalization": "abs(mean(CL))",
+      "residual_tolerance": 1e-07,
+      "cold_start": false
+    },
+    "checks": {
+      "CL": {
+        "required": true,
+        "status": "passed"
+      },
+      "residual": {
+        "required": false,
+        "status": "not_converged",
+        "limit": 1e-07
+      },
+      "continuity": {
+        "required": false,
+        "status": "failed",
+        "limit": 1e-06
+      },
+      "adjoint": {
+        "required": false,
+        "status": "passed"
+      }
+    },
+    "scenarios": [
+      {
+        "samples_available": 3,
+        "finite_tail": true,
+        "tail_iterations": [
+          1.0,
+          100.0,
+          101.0
+        ],
+        "CL_stable": true,
+        "printed_CL_tail_stable": false,
+        "native_CL_stopping": {
+          "method": "native_cl_std_slope",
+          "relative_std": 2.05027555984e-05,
+          "relative_slope_per_iteration": 3.86932604923e-07,
+          "iteration": 101.0,
+          "window_fraction": 0.25,
+          "normalization": "abs(mean(CL))"
+        },
+        "runtime_stop_accepted": true,
+        "metrics": null,
+        "residual_status": "not_converged",
+        "minimal_residual": null,
+        "continuity_status": "failed",
+        "continuity_error": 5.5480094046e-06,
+        "primal_failure_marker": false
+      },
+      {
+        "samples_available": 4,
+        "finite_tail": true,
+        "tail_iterations": [
+          1.0,
+          100.0,
+          200.0,
+          289.0
+        ],
+        "CL_stable": true,
+        "printed_CL_tail_stable": false,
+        "native_CL_stopping": {
+          "method": "native_cl_std_slope",
+          "relative_std": 9.31510427546e-05,
+          "relative_slope_per_iteration": 7.41729762782e-07,
+          "iteration": 289.0,
+          "window_fraction": 0.25,
+          "normalization": "abs(mean(CL))"
+        },
+        "runtime_stop_accepted": true,
+        "metrics": null,
+        "residual_status": "not_converged",
+        "minimal_residual": null,
+        "continuity_status": "failed",
+        "continuity_error": 7.10208377247e-05,
+        "primal_failure_marker": false
+      }
+    ],
+    "scope": "CL convergence only; flow/adjoint validation is reported separately",
+    "summary": "CL-only converged; residual: not_converged (not required for CL convergence); continuity: failed (not required for CL convergence); adjoint: passed (not required for CL convergence)"
+  },
+  "validation_tier": "full",
+  "mesh_provenance": {
+    "schema_version": 1,
+    "mesh_backend": "snappy",
+    "evidence": [
+      "mesh.log: snappyHexMesh"
+    ],
+    "reason": "proven cached mesh backend",
+    "mesh_digest": "0bdba560ca08af6603c294d9053a730ef2c9825c2b6c4f2962aea799e760db2a"
+  },
+  "mesh_backend": "snappy",
+  "adjoint_scope": "high_lift.aero_post.CL objective",
+  "restartable": true,
+  "adjoint_required": true,
+  "adjoint_succeeded": true,
+  "adjoint_status": "passed",
+  "adjoint_restart_verified": true,
+  "branch_seed": {
+    "requested": true,
+    "succeeded": true,
+    "method": "mapFields/cellPointInterpolate"
+  },
+  "cold_diagnostic": {
+    "enabled": false,
+    "authoritative": false,
+    "non_vetoing": true,
+    "exit_status": 0,
+    "bounded": true,
+    "force_stable": false,
+    "blocks_completed": 0
+  },
+  "field_state": {
+    "authoritative_scenario": "high_lift",
+    "case_state": "case_state",
+    "high_lift_state": "scenario_states/high_lift",
+    "stall_probe_state": "scenario_states/stall_probe",
+    "capture_validation": "primary_capture.json"
+  },
+  "primary_capture": {
+    "schema_version": 1,
+    "scenario": "high_lift",
+    "validated": true,
+    "checks": {
+      "finite": true,
+      "primary_only_model": true,
+      "primary_result_scenario": true,
+      "cl_reproduced": true,
+      "result_aoa_matches": true,
+      "field_aoa_matches": true
+    },
+    "expected_cl": 3.3947191939295447,
+    "captured_cl": 3.3939877258466726,
+    "cl_delta": -0.0007314680828720554,
+    "cl_tolerance": 0.002,
+    "expected_aoa_deg": 14.822860841358523,
+    "captured_result_aoa_deg": 14.822860841358523,
+    "captured_field_aoa_deg": 14.822860841307394,
+    "angle_tolerance_deg": 0.001,
+    "mpi_exit_status": 0,
+    "recovered_after_nonzero_exit": false
+  }
+}

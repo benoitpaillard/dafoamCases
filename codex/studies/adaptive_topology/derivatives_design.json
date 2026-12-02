@@ -1,0 +1,1000 @@
+{
+  "acceptance": {
+    "activity": "A constraint component is active when its optimizer-scaled slack |scaler| x (bound - value) <= 0.05 at the base point (provisional, recorded); a component at its bound with an identically zero adjoint row (e.g. a zero intersection perimeter) is an inactive indicator.",
+    "clear_disagreement": "status 'fail' at a level with a truncation estimate, at every available level, a meaningful sign mismatch, or a near-zero disagreement (adjoint meaningful, FD slope within noise of zero)",
+    "coverage_factor_k": 2,
+    "decision_owner": "T09 independently recomputes and decides the scientific gate; this design only fixes the experiment, its data and the stop rule.",
+    "deterministic_interpretation": "T07 freeze for geometric/mesh-quality responses only (round-off noise): remainders entirely below the floor mean exact linearity and pass the Taylor test; |g.d| and |D| both below the floor is 'consistent_zero'. Not applied to CFD responses.",
+    "fd_estimate": "D(h) = [R(x + h d) - R(x - h d)] / (2 h), h in the DV's physical unit, d a unit direction; with actual applied increments h+ and h-: D = [R(h+) - R(h-)] / (h+ - h-)",
+    "fd_noise": "u_noise(h) = sqrt(2) * u_R / (2 h)",
+    "fd_truncation": "e_trunc(h) = (4/3) * |D(h) - D(h/2)|",
+    "meaningful_rule": "Relative error e_rel = |g_adj . d - D| / |D| is evaluated only for a meaningful signal. Verified if e_rel + k*u_D/|D| <= 0.05 (ceiling) and the Taylor test below passes; 'above target' is reported when e_rel > 0.01. Fails if e_rel - k*u_D/|D| > 0.05. Otherwise inconclusive.",
+    "meaningful_signal": "|g_adj . d| * 2h >= 10 * sqrt(2) * u_R, i.e. noise-to-signal of the central difference <= gradient_noise_to_signal_max (0.1)",
+    "near_zero_rule": "Below the meaningful-signal threshold no relative error is formed (no division by a near-zero slope). Compare absolutely: |g_adj . d - D| <= k*u_D is 'consistent within noise, unresolved' and does NOT count as a verified derivative; |g_adj . d - D| > k*u_D is a disagreement (fail), including the case where the adjoint predicts a meaningful slope and the FD slope is near zero. An unresolved component that matters for an active constraint needs a larger step within the linear range, or it stays inconclusive.",
+    "noise_to_signal_max": 0.1,
+    "relative_error_ceiling": 0.05,
+    "relative_error_target": 0.01,
+    "requirements": {
+      "monitored": "reported only",
+      "verified": "status must be 'verified'",
+      "verified_or_exact_zero": "every component verified or consistent_zero (deterministic)",
+      "verified_or_inactive_consistent": "verified; or an inactive component that is 'consistent_unresolved' (policy near-zero rule) or 'inconclusive' with |g.d - D| <= k u_D at every level (no disagreement within the uncertainty). An active component must verify. Statuses are unchanged; this is a T07 proposal T09 may tighten."
+    },
+    "source": "policy_frozen.json derivative_verification (unchanged numbers)",
+    "taylor": {
+      "minimum_resolved_step_sizes": 2,
+      "noise_floor": "3 sqrt(2) u_R; points below it are excluded from the slope fit",
+      "order_band": [
+        1.5,
+        2.5
+      ],
+      "remainder": "r(h) = |R(x + h d) - R(x) - h g_adj . d|",
+      "unresolved": "fewer than two resolved step sizes: Taylor test not passed (CFD responses)"
+    },
+    "u_D": "sqrt(u_noise^2 + e_trunc^2)",
+    "verification_levels": "Levels whose truncation estimate e_trunc(h) = (4/3)|D(h) - D(h/2)| exists (the two larger steps) can verify; the smallest pair has noise only and can support or contradict but not verify."
+  },
+  "budget": {
+    "adjoint_task_primal_evaluations": 1,
+    "adjoint_tasks": 1,
+    "count": "base 1 + noise cases 2 x 2 legs + 7 directions x 3 levels x 2 signs",
+    "design_evaluations": 47,
+    "job_wall_cap_seconds": 21600,
+    "max_attempts_per_case": 1,
+    "max_design_evaluations": 48,
+    "scenario_primals_per_evaluation": 2,
+    "timing_basis": "T01/task 1.6: ~10,900 primal iterations plus an adjoint in 183-246 s at 16 ranks (<=0.018 s/iteration); October 5 strict solve 1245 iterations in ~14.5 s on jony3. Two 8000-iteration solves ~190-290 s.",
+    "wall_seconds": {
+      "adjoint": 1200,
+      "evaluation": 330,
+      "gate": 180,
+      "noise": 600
+    }
+  },
+  "c1": {
+    "fraction": 0.78125,
+    "major1_delta": {
+      "flapRotation": [
+        0.0625
+      ],
+      "flapShape": [
+        0.00031361931732929414,
+        0.0003989570686686603,
+        0.0004166666666666667,
+        0.0004166666666666667,
+        0.0004166666666666667,
+        0.0004166666666666667,
+        -4.5728510507832e-05,
+        0.0004166666666666667,
+        0.0004166666666666667,
+        0.0004166666666666667
+      ],
+      "flapTranslation": [
+        6.513961585369756e-05,
+        -0.000125
+      ],
+      "mainShape": [
+        -0.000625,
+        0.000625,
+        0.0004259385861414493,
+        0.000625,
+        0.0005483827706027531,
+        0.000625,
+        0.0005005482520706587,
+        0.000625,
+        0.0005936028436744938,
+        0.0005250449716590073,
+        0.000625,
+        0.000625,
+        -0.000625,
+        -0.00021450140460279468
+      ],
+      "patchV": [
+        0.0,
+        0.06250000000000089
+      ]
+    },
+    "source": {
+      "check": "base AOA 14.822860841358523 + 0.78125 x 0.0625 = 14.871688966358523 (selected_design.json)",
+      "history": "logs/analysis/joint_continuation_c1_20261008/evidence/stages/current_joint_run_20261008T165324Z/01_joint/OptView.hst",
+      "history_sha256": "e68f7956c02c5848a2ffa5fa7664b4617c54ff751d1341d7fd3f530063d7f340",
+      "optimizer_settings_sha256": "3666a0f2e284611a55d6bcf28d03a3314a7e82b2ba93de8bc40868c946780c95",
+      "records": {
+        "base": "0",
+        "major1": "7 (iter 4, isMajor)"
+      },
+      "selected_design": "interpolation_4_0.78125 (export/selected_design.json sha256 f083a3a824c7769f85b397478bddf61b2fe4f635608b172dfd3764d392418088)"
+    },
+    "trust_radii": {
+      "flapRotation": 1.5,
+      "flapShape": 0.002,
+      "flapTranslation": 0.001,
+      "mainShape": 0.003,
+      "patchV": 0.75
+    }
+  },
+  "commands": {
+    "analyze": "python3 post/topology/derivatives.py analyze --collected logs/analysis/adaptive_topology/<label>/collected/<utc> --output logs/analysis/adaptive_topology/derivatives/t07_tool_assessment.json",
+    "collect": "python3 migration/launch_topology_study.py --collect logs/remote_<label>.json",
+    "dry_run": "python3 migration/launch_topology_study.py --study studies/adaptive_topology/derivatives.json --label <label> --record logs/remote_<label>.json --dry-run",
+    "launch_T08": "python3 migration/launch_topology_study.py --study studies/adaptive_topology/derivatives.json --label {label} --record {record}",
+    "note": "The T07 analyzer output is an aid; T09 recomputes independently and writes logs/analysis/adaptive_topology/derivatives/summary.json (the go/no-go gate).",
+    "regenerate": [
+      "python3 post/topology/derivatives.py build-design",
+      "python3 post/topology/derivatives.py build-manifest"
+    ],
+    "resume": "python3 migration/launch_topology_study.py --resume-record logs/remote_<label>.json --study studies/adaptive_topology/derivatives.json"
+  },
+  "design_variables": {
+    "flapRotation": {
+      "active": [
+        0
+      ],
+      "size": 1,
+      "trust_radius_initial": 1.5,
+      "unit": "deg"
+    },
+    "flapShape": {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "size": 10,
+      "trust_radius_initial": 0.002,
+      "unit": "m (FFD control-point displacement)"
+    },
+    "flapTranslation": {
+      "active": [
+        0,
+        1
+      ],
+      "size": 2,
+      "trust_radius_initial": 0.001,
+      "unit": "m"
+    },
+    "mainShape": {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "size": 14,
+      "trust_radius_initial": 0.003,
+      "unit": "m (FFD control-point displacement)"
+    },
+    "patchV": {
+      "active": [
+        1
+      ],
+      "size": 2,
+      "trust_radius_initial": 0.75,
+      "unit": "deg (index 1; index 0 is the fixed velocity)"
+    }
+  },
+  "directions": [
+    {
+      "components": {
+        "mainShape": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "h_unit": "m",
+      "id": "main10",
+      "label": "mainShape[10]: FFD (6,0,*) lower face near the main TE",
+      "phase": "main10",
+      "planned_cl_slope": 1.16638868,
+      "rationale": "Prescribed first direction (plan T07, findings 21/23): +/-0.75, 1.5, 3 mm, smallest pair first.",
+      "signal_plan": [
+        {
+          "h": 0.00075,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.02424943908703049,
+          "predicted_cl_central_difference": 0.0017495830200000002
+        },
+        {
+          "h": 0.0015,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.012124719543515246,
+          "predicted_cl_central_difference": 0.0034991660400000004
+        },
+        {
+          "h": 0.003,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.006062359771757623,
+          "predicted_cl_central_difference": 0.006998332080000001
+        }
+      ],
+      "steps": [
+        0.00075,
+        0.0015,
+        0.003
+      ]
+    },
+    {
+      "components": {
+        "flapShape": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "h_unit": "m",
+      "id": "flap5",
+      "label": "flapShape[5]: FFD (3,1,*) flap upper face, aft-middle",
+      "phase": "flap5",
+      "planned_cl_slope": 1.50812795,
+      "rationale": "Interior flap coordinate with the largest October 5 dCL (1.508 1/m); 1/4, 1/2, 1 x the 2 mm flap trust radius.",
+      "signal_plan": [
+        {
+          "h": 0.0005,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.028131835147802185,
+          "predicted_cl_central_difference": 0.00150812795
+        },
+        {
+          "h": 0.001,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.014065917573901092,
+          "predicted_cl_central_difference": 0.0030162559
+        },
+        {
+          "h": 0.002,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.007032958786950546,
+          "predicted_cl_central_difference": 0.0060325118
+        }
+      ],
+      "steps": [
+        0.0005,
+        0.001,
+        0.002
+      ]
+    },
+    {
+      "components": {
+        "patchV": [
+          0.0,
+          1.0
+        ]
+      },
+      "h_unit": "deg",
+      "id": "aoa",
+      "label": "angle of attack patchV[1]",
+      "phase": "aoa",
+      "planned_cl_slope": 0.01289891,
+      "rationale": "dCL/dAOA 0.0129/deg against a 0.029 one-degree secant implies curvature ~-0.032/deg^2 and a lift maximum ~0.4 deg above the operating point; steps stay on the rising side.",
+      "signal_plan": [
+        {
+          "h": 0.0625,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.026313173358798757,
+          "predicted_cl_central_difference": 0.00161236375
+        },
+        {
+          "h": 0.125,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.013156586679399378,
+          "predicted_cl_central_difference": 0.0032247275
+        },
+        {
+          "h": 0.25,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.006578293339699689,
+          "predicted_cl_central_difference": 0.006449455
+        }
+      ],
+      "steps": [
+        0.0625,
+        0.125,
+        0.25
+      ]
+    },
+    {
+      "components": {
+        "flapRotation": [
+          1.0
+        ]
+      },
+      "h_unit": "deg",
+      "id": "flap_rotation",
+      "label": "flapRotation (positive = flap down)",
+      "phase": "flap-rotation",
+      "planned_cl_slope": 0.03219143,
+      "rationale": "dCL 0.032/deg; 0.5 deg moves the flap TE ~2.7 mm, a moderate IDWarp deformation.",
+      "signal_plan": [
+        {
+          "h": 0.125,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.005271764177135698,
+          "predicted_cl_central_difference": 0.0080478575
+        },
+        {
+          "h": 0.25,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.002635882088567849,
+          "predicted_cl_central_difference": 0.016095715
+        },
+        {
+          "h": 0.5,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.0013179410442839244,
+          "predicted_cl_central_difference": 0.03219143
+        }
+      ],
+      "steps": [
+        0.125,
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "components": {
+        "flapTranslation": [
+          1.0,
+          0.0
+        ]
+      },
+      "h_unit": "m",
+      "id": "flap_tx",
+      "label": "flapTranslation x",
+      "phase": "flap-tx",
+      "planned_cl_slope": 0.65448782,
+      "rationale": "Weakest planned slope (0.654 1/m): the smallest pair still gives a central difference 1.5x the meaningful-signal threshold.",
+      "signal_plan": [
+        {
+          "h": 0.0005,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.06482382952702291,
+          "predicted_cl_central_difference": 0.00065448782
+        },
+        {
+          "h": 0.001,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.032411914763511455,
+          "predicted_cl_central_difference": 0.00130897564
+        },
+        {
+          "h": 0.002,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.016205957381755728,
+          "predicted_cl_central_difference": 0.00261795128
+        }
+      ],
+      "steps": [
+        0.0005,
+        0.001,
+        0.002
+      ]
+    },
+    {
+      "components": {
+        "flapTranslation": [
+          0.0,
+          1.0
+        ]
+      },
+      "h_unit": "m",
+      "id": "flap_ty",
+      "label": "flapTranslation y",
+      "phase": "flap-ty",
+      "planned_cl_slope": -6.59437183,
+      "rationale": "Strong slope (-6.59 1/m) and slot-clearance coupling; 1/4, 1/2, 1 x the 1 mm trust radius.",
+      "signal_plan": [
+        {
+          "h": 0.00025,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.012867459695912492,
+          "predicted_cl_central_difference": 0.003297185915
+        },
+        {
+          "h": 0.0005,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.006433729847956246,
+          "predicted_cl_central_difference": 0.00659437183
+        },
+        {
+          "h": 0.001,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.003216864923978123,
+          "predicted_cl_central_difference": 0.01318874366
+        }
+      ],
+      "steps": [
+        0.00025,
+        0.0005,
+        0.001
+      ]
+    },
+    {
+      "components": {
+        "flapRotation": [
+          0.3
+        ],
+        "flapShape": [
+          0.0015053727231806118,
+          0.001914993929609569,
+          0.002,
+          0.002,
+          0.002,
+          0.002,
+          -0.00021949685043759357,
+          0.002,
+          0.002,
+          0.002
+        ],
+        "flapTranslation": [
+          0.00031267015609774825,
+          -0.0006
+        ],
+        "mainShape": [
+          -0.0029999999999999996,
+          0.0029999999999999996,
+          0.002044505213478956,
+          0.0029999999999999996,
+          0.002632237298893215,
+          0.0029999999999999996,
+          0.0024026316099391614,
+          0.0029999999999999996,
+          0.00284929364963757,
+          0.002520215863963235,
+          0.0029999999999999996,
+          0.0029999999999999996,
+          -0.0029999999999999996,
+          -0.0010296067420934142
+        ],
+        "patchV": [
+          0.0,
+          0.3000000000000042
+        ]
+      },
+      "h_unit": "dimensionless trust utilisation",
+      "id": "c1",
+      "label": "c1 step, normalised to unit trust utilisation",
+      "phase": "c1",
+      "physical_step_at_h1": {
+        "flapRotation": [
+          0.048828125
+        ],
+        "flapShape": [
+          0.00024501509166351105,
+          0.00031168520989739083,
+          0.00032552083333333337,
+          0.00032552083333333337,
+          0.00032552083333333337,
+          0.00032552083333333337,
+          -3.572539883424375e-05,
+          0.00032552083333333337,
+          0.00032552083333333337,
+          0.00032552083333333337
+        ],
+        "flapTranslation": [
+          5.089032488570122e-05,
+          -9.765625e-05
+        ],
+        "mainShape": [
+          -0.00048828125,
+          0.00048828125,
+          0.00033276452042300725,
+          0.00048828125,
+          0.00042842403953340086,
+          0.00048828125,
+          0.0003910533219302021,
+          0.00048828125,
+          0.0004637522216206983,
+          0.00041019138410859944,
+          0.00048828125,
+          0.00048828125,
+          -0.00048828125,
+          -0.00016757922234593333
+        ],
+        "patchV": [
+          0.0,
+          0.048828125000000694
+        ]
+      },
+      "planned_cl_slope": 0.06160594040560555,
+      "rationale": "d = v / max_i(|v_i|/r_i) with v = 0.78125 x the c1 major-1 step (the validated candidate); |v|_T = 0.162760416667, so h = 0.16 is 0.983 x the validated c1 step.",
+      "signal_plan": [
+        {
+          "h": 0.04,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.008608424486312292,
+          "predicted_cl_central_difference": 0.004928475232448444
+        },
+        {
+          "h": 0.08,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.004304212243156146,
+          "predicted_cl_central_difference": 0.009856950464896888
+        },
+        {
+          "h": 0.16,
+          "meaningful": true,
+          "meaningful_threshold": 0.00042426406871192855,
+          "noise_to_signal": 0.002152106121578073,
+          "predicted_cl_central_difference": 0.019713900929793776
+        }
+      ],
+      "steps": [
+        0.04,
+        0.08,
+        0.16
+      ],
+      "trust_norm_of_c1_step": 0.16276041666666669
+    }
+  ],
+  "frozen_by": {
+    "attempt_id": "20261110T135628Z_66d988",
+    "date": "2026-11-10",
+    "plan_id": "adaptive_topology_20261009",
+    "task_id": "T07"
+  },
+  "image": {
+    "id": "sha256:9ad739b9ae4c3b75528726ae22302f628b7f76121e83092dbd10cdca0f0c92eb",
+    "tag": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh"
+  },
+  "mesh_mode": {
+    "connectivity_check": "constant/polyMesh directory digest and connectivity hash equal the checkpoint before and after each solve",
+    "description": "The verified October 5 polyMesh is restored in a fresh workdir for every case. pyGeo moves the design surfaces and IDWarp deforms the volume coordinates in memory; faces, owner, neighbour, boundary and the on-disk points never change. No snappyHexMesh, blockMesh or mapFields runs anywhere in this study.",
+    "farfield_protection": "The printed domain bounding box of every deformed mesh must equal the reference box (farfield and both symmetry planes); design-surface motion must stay in-plane (|dz| <= 1e-12 m); the 'Boundary openness' and volume checks must pass.",
+    "fresh_remesh": false,
+    "kind": "fixed_connectivity_idwarp",
+    "mesh_quality_gates": {
+      "MESH_NONORTHO_MAX": 74.0,
+      "MESH_SKEWNESS_MAX": 7.5,
+      "checkMeshThreshold": {
+        "maxAspectRatio": 5000.0,
+        "maxNonOrth": 75.0,
+        "maxSkewness": 8.0
+      },
+      "rule": "DAFoam checkMesh on every deformed mesh before every solve must print 'Mesh OK.' with unchanged thresholds; the optimizer KS limits are recorded (a violation flags but does not invalidate a converged solve)."
+    },
+    "seed": "Each design evaluation is a fresh process from the verified October 5 primary seed (0/ and polyMesh, checked against the checkpoint record). +h and -h therefore start from identical states; the stall probe follows the high-lift solve in the same fixed order."
+  },
+  "name": "fixed-connectivity-derivatives",
+  "noise": {
+    "branch_suspect": "measured range > 10 x prior is reported for review; u_R still follows the policy",
+    "deterministic_floor": "geometric and mesh-quality responses: u_R = 1e-10 x max(1, |R|) (round-off allowance)",
+    "identical_start_checks": [
+      "noise legs 1 repeat main10-h3p/h3m from the same seed",
+      "adjoint-task primal repeats base"
+    ],
+    "identical_start_limit": 0.0001,
+    "noise_set": [
+      "base (from the seed)",
+      "noise-main10-h3p leg 2: x0 restarted from the +3 mm state",
+      "noise-main10-h3m leg 2: x0 restarted from the -3 mm state"
+    ],
+    "per_solve_noise": "u_R = max(prior, measured range of the residual-converged noise set); a smaller measurement never loosens a prior (policy)."
+  },
+  "policy": {
+    "path": "studies/adaptive_topology/policy_frozen.json",
+    "policy_version": "1.0.0",
+    "sha256": "252277096a58e19721ed118b22477071880354d755addf4cf4c00264ac02a7be"
+  },
+  "purpose": "Independent scaled directional finite-difference and Taylor checks of the adjoint objective and critical constraint derivatives on fixed connectivity. Not a lift result, not a mesh-recipe test and not a replacement for snappy validation.",
+  "reference": {
+    "aoa_deg": 14.822860841358523,
+    "case_files": {
+      "FFD/twoElementFFD.xyz": {
+        "sha256": "d50205651d6133c694cb4d3bed85a6565ed3ffdb76dc30ff9ae7ee8b2f4db408",
+        "source": "handoff/restart/latest_snappy/candidate/FFD/twoElementFFD.xyz"
+      },
+      "cad/flap.dat": {
+        "sha256": "4df233ce834b4e581d6844eb4d8d6ac9bdadc25af2703dcabb7afeb49d157251",
+        "source": "handoff/restart/latest_snappy/candidate/cad/flap.dat"
+      },
+      "cad/geometry.json": {
+        "sha256": "3d306bfd355e56647aee1f8dd08b009b08946a7c452857fa9af0ff44dd7724c4",
+        "source": "handoff/restart/latest_snappy/candidate/cad/geometry.json"
+      },
+      "cad/main.dat": {
+        "sha256": "e2ece26b86a926413a3556a34e091b629ddb8b961936bd43b2786ad7dbff8bbf",
+        "source": "handoff/restart/latest_snappy/candidate/cad/main.dat"
+      }
+    },
+    "checkpoint": "snappy_control_20261005",
+    "domain_bounding_box_m": [
+      [
+        -8.0,
+        -6.0,
+        0.0
+      ],
+      [
+        12.0,
+        6.0,
+        0.1
+      ]
+    ],
+    "mesh_cells": 17096,
+    "mesh_digest": "0bdba560ca08af6603c294d9053a730ef2c9825c2b6c4f2962aea799e760db2a",
+    "record": "logs/analysis/snappy_control_20261005/restart_checkpoint.json",
+    "record_sha256": "212f7d2dcc946fea7a2ef38222f0b01956da998ddd34a9c27aa52535f5277134",
+    "t01_strict_cl": 3.3946932049038594,
+    "validated_cl": 3.394693148763606
+  },
+  "reference_cl_adjoint": {
+    "gradient": {
+      "flapRotation": [
+        0.03219143
+      ],
+      "flapShape": [
+        0.28137139,
+        0.35767434,
+        0.42277238,
+        1.27501928,
+        0.69737817,
+        1.50812795,
+        -0.04269504,
+        0.56671107,
+        1.96074581,
+        0.8387101
+      ],
+      "flapTranslation": [
+        0.65448782,
+        -6.59437183
+      ],
+      "mainShape": [
+        -0.71534038,
+        0.91041293,
+        0.17017919,
+        0.97267058,
+        0.21909323,
+        1.12040409,
+        0.20025232,
+        0.67151477,
+        0.2372021,
+        0.21007512,
+        1.16638868,
+        1.14351065,
+        -1.82030548,
+        -0.08552451
+      ],
+      "patchV": [
+        0.01289891
+      ]
+    },
+    "source": {
+      "line": "('high_lift.aero_post.CL', <dv>): array(...) printed by compute_validation_adjoint",
+      "paths": [
+        "handoff_20261009/restart/snappy_control_20261005/candidate/adjoint.log",
+        "logs/analysis/snappy_control_20261005/evidence/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/adjoint.log"
+      ],
+      "sha256": "87398cc9e80e3159f4c2d060e08b9d8cd291e610838d50cb819636ae9503ddb0",
+      "units": "dCL per DV unit: 1/deg for patchV[1] and flapRotation, 1/m otherwise"
+    }
+  },
+  "responses": [
+    {
+      "bound": null,
+      "id": "cl",
+      "kind": "cfd",
+      "name": "high_lift.aero_post.CL",
+      "noise_prior": 3e-05,
+      "noise_prior_source": "policy u_CL_path",
+      "requirement": "verified",
+      "role": "objective",
+      "stop_on_clear_disagreement": true,
+      "unit": "CL"
+    },
+    {
+      "bound": {
+        "lower": 0.0,
+        "scaler": 10.0
+      },
+      "id": "stall_margin",
+      "kind": "cfd",
+      "name": "stall_margin.value",
+      "noise_prior": 4.2426406871192855e-05,
+      "noise_prior_source": "difference of two independently converged CL values, sqrt(2) u_CL_path",
+      "requirement": "verified_or_inactive_consistent",
+      "role": "stall-probe lift-slope margin",
+      "stop_on_clear_disagreement": true,
+      "unit": "CL"
+    },
+    {
+      "bound": {
+        "scaler": 3.3333333333333335,
+        "upper": 0.3
+      },
+      "id": "main_separation",
+      "kind": "cfd",
+      "name": "high_lift.aero_post.mainSeparation",
+      "noise_prior": null,
+      "noise_prior_source": "measured by the noise cases",
+      "requirement": "verified_or_inactive_consistent",
+      "role": "custom separation (main)",
+      "stop_on_clear_disagreement": false,
+      "unit": "area fraction"
+    },
+    {
+      "bound": {
+        "scaler": 3.3333333333333335,
+        "upper": 0.3
+      },
+      "id": "flap_separation",
+      "kind": "cfd",
+      "name": "high_lift.aero_post.flapSeparation",
+      "noise_prior": null,
+      "noise_prior_source": "measured by the noise cases",
+      "requirement": "verified_or_inactive_consistent",
+      "role": "custom separation (flap)",
+      "stop_on_clear_disagreement": false,
+      "unit": "area fraction"
+    },
+    {
+      "bound": {
+        "scaler": 40.0,
+        "upper": 0.028406
+      },
+      "id": "slot_ks",
+      "kind": "geometric",
+      "name": "geometry.slotGeoGrad_KS",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "slot clearance (GeoGrad KS)",
+      "stop_on_clear_disagreement": false,
+      "unit": "KS distance metric"
+    },
+    {
+      "bound": {
+        "scaler": 10.0,
+        "upper": 0.0
+      },
+      "id": "slot_perimeter",
+      "kind": "geometric",
+      "name": "geometry.slotGeoGrad_perim",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "slot intersection perimeter",
+      "stop_on_clear_disagreement": false,
+      "unit": "m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "geometry_mainthickness",
+      "kind": "geometric",
+      "name": "geometry.mainThickness",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 50,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "geometry_flapthickness",
+      "kind": "geometric",
+      "name": "geometry.flapThickness",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 36,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "geometry_mainvolume",
+      "kind": "geometric",
+      "name": "geometry.mainVolume",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 1,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "geometry_flapvolume",
+      "kind": "geometric",
+      "name": "geometry.flapVolume",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 1,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "geometry_maincumulativefairness",
+      "kind": "geometric",
+      "name": "geometry.mainCumulativeFairness",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 2,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "geometry_flapcumulativefairness",
+      "kind": "geometric",
+      "name": "geometry.flapCumulativeFairness",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 2,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "main_fairness_lower_second_difference",
+      "kind": "geometric",
+      "name": "main_fairness.lower_second_difference",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 6,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "main_fairness_upper_second_difference",
+      "kind": "geometric",
+      "name": "main_fairness.upper_second_difference",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 6,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "flap_fairness_lower_second_difference",
+      "kind": "geometric",
+      "name": "flap_fairness.lower_second_difference",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 4,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": "driver metadata (cumulative bounds)",
+      "id": "flap_fairness_upper_second_difference",
+      "kind": "geometric",
+      "name": "flap_fairness.upper_second_difference",
+      "noise_prior": null,
+      "requirement": "verified_or_exact_zero",
+      "role": "geometric constraint",
+      "size": 4,
+      "stop_on_clear_disagreement": false,
+      "unit": "ratio or m"
+    },
+    {
+      "bound": {
+        "upper": 7.5
+      },
+      "id": "skewness",
+      "kind": "mesh_quality",
+      "name": "high_lift.aero_post.skewness",
+      "noise_prior": null,
+      "requirement": "monitored",
+      "role": "deformed-mesh quality KS (optimizer constraint)",
+      "stop_on_clear_disagreement": false,
+      "unit": "KS metric"
+    },
+    {
+      "bound": {
+        "upper": 74.0
+      },
+      "id": "nonortho",
+      "kind": "mesh_quality",
+      "name": "high_lift.aero_post.nonOrtho",
+      "noise_prior": null,
+      "requirement": "monitored",
+      "role": "deformed-mesh quality KS (optimizer constraint)",
+      "stop_on_clear_disagreement": false,
+      "unit": "KS metric"
+    }
+  ],
+  "schema_version": 1,
+  "solver": {
+    "base_design_variables": "patchV=[50, BASELINE_AOA]; flapRotation, flapTranslation, mainShape, flapShape = 0 (the checkpoint geometry)",
+    "cap_kind": "diagnostic",
+    "cap_rationale": "Recorded diagnostic cap (policy numerics.diagnostic_iteration_cap) so residual-only derivative evidence is not truncated by the production optimizer budget. system/controlDict and every production default stay at 4000.",
+    "env": {
+      "BASELINE_AOA": "14.822860841358523",
+      "ENABLE_SEPARATION_CONSTRAINT": "1",
+      "ENABLE_STALL_SLOPE_CONSTRAINT": "1",
+      "FLAP_SHAPE_BOUND": "0.002",
+      "LOCAL_AOA_TRUST_DEG": "0.75",
+      "LOCAL_FLAP_ROTATION_TRUST_DEG": "1.5",
+      "LOCAL_FLAP_TRANSLATION_TRUST_M": "0.001",
+      "MAIN_SHAPE_BOUND": "0.003",
+      "MESH_NONORTHO_MAX": "74.0",
+      "MESH_SKEWNESS_MAX": "7.5",
+      "OPT_STAGE": "joint",
+      "PRIMAL_HISTORY_INTERVAL": "20",
+      "PRIMAL_MODE": "strict",
+      "PRIMAL_STOP_POLICY": "residual",
+      "PROFILE_FAIRNESS_REFERENCE_DIR": "reference/analytic_cad",
+      "SEPARATION_MEASURE_MODE": "separatedAreaFraction",
+      "STALL_PROBE_DELTA_DEG": "1.0",
+      "WRITE_DEFORMED_FFDS": "0"
+    },
+    "iteration_cap": 8000,
+    "production_cap_unchanged": 4000,
+    "ranks": 16,
+    "residual_tolerance": 1e-07,
+    "scenario_primals_per_evaluation": 2,
+    "stop_policy": "residual",
+    "task": "runScript.py -task derivative_point | derivative_totals (via workflow.sh run_mpi)"
+  },
+  "status": "frozen_T07",
+  "stop_rules": [
+    "base or adjoint rejected/failed: stop (no comparison possible)",
+    "a phase gate exits 4: stop later phases; completed phases are retained",
+    "gate exits 4 on clear disagreement of a stop_on_clear_disagreement response (CL, stall margin) or when every evaluation of the phase was rejected (systematic failure)",
+    "any failed (infrastructure) case stops the study (T06 driver); rejected evaluations are data gaps"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,52 @@
+{
+  "generator": "two_continuous_body_fitted_ogrids_v1",
+  "topology": {
+    "structured_zones": 2,
+    "structured_zone_names": [
+      "main_ogrid",
+      "flap_ogrid"
+    ],
+    "periodic_circumferential": true,
+    "conformal_outer_core_interface": true,
+    "outer_core": "unstructured_quadrilateral",
+    "overset": false,
+    "ami": false
+  },
+  "radial_cells": 22,
+  "radial_growth_ratio": 1.22,
+  "configured_radial_growth_ratio": 1.22,
+  "outer_offset_m": 0.012,
+  "requested_outer_offset_m": 0.012,
+  "outer_offset_adapted": false,
+  "outer_ring_clearance_m": 0.008826212909523528,
+  "minimum_first_cell_height_m": {
+    "main": 3.366594970816023e-05,
+    "flap": 3.3665949708105645e-05
+  },
+  "wall_intervals": {
+    "main": 281,
+    "flap": 181
+  },
+  "structured_quad_cells": {
+    "main": 6182,
+    "flap": 3982
+  },
+  "core_geometry": {
+    "interface_point_counts": {
+      "main": 281,
+      "flap": 181
+    },
+    "interface_curve_counts": {
+      "main": 281,
+      "flap": 181
+    },
+    "outer_curve_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "full_quad_core": true,
+    "interface_subdivision": 2
+  }
+}

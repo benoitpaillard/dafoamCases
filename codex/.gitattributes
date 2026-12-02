@@ -1,0 +1,7 @@
+# Preserve original machine-generated scientific records byte-for-byte.
+handoff/** -whitespace
+# Keep solver dumps/field arrays from overwhelming source-code reviews.
+handoff/**/*.log -diff
+handoff/**/opt_Uno.txt -diff
+handoff/**/case_state/** -diff
+handoff/**/*.hst -diff

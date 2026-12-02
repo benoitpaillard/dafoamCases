@@ -1,0 +1,5 @@
+cycle,validated_cl,improvement,main_separation,flap_separation,main_bound_m,flap_bound_m,aoa_max_deg,flap_max_deg,envelope_expanded,selected_iteration,optimizer_main_separation_limit,optimizer_flap_separation_limit,guard_tightened,validation_mismatch,trust_aoa_deg,trust_rotation_deg,trust_translation_m,trust_decision,model_agreement_ratio,fairness_limited,max_fairness_ratio,fairness_rejections
+1,4.08329715059,nan,0.012619701563909125,0.058356045364576906,0.003,0.002,22,50,0,base,0.3,0.3,0,1,0.75,1.5,0.001,shrink,0.0,0,3.2705064992927197,0
+2,4.08329714998,-6.115072892498574e-10,0.01261970158551432,0.05835604517638717,0.0015,0.001,22,50,0,base,0.3,0.3,0,1,0.375,0.75,0.0005,shrink,-0.0,0,3.2705064992927197,0
+3,4.08329714998,-4.263256414560601e-14,0.01261970158551733,0.0583560451764693,0.00075,0.0005,22,50,0,base,0.3,0.3,0,1,0.1875,0.375,0.00025,shrink,-0.0,0,3.2705064992927197,0
+4,4.08329714998,-1.0658141036401503e-13,0.012619701585515451,0.05835604517634722,0.000375,0.00025,22,50,0,base,0.3,0.3,0,1,0.125,0.25,0.000125,shrink,-0.0,0,3.2705064992927197,0

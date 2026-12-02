@@ -1,0 +1,78 @@
+{
+  "candidate_iteration": "interpolation_5_0.125",
+  "optimizer_cl": 3.4048767391762844,
+  "cold_start": {
+    "samples_printed": 0,
+    "last_cl": null,
+    "last_window_std": null,
+    "last_window_slope": null,
+    "criteria_satisfied": false,
+    "reached_end_time": false
+  },
+  "strict_residual": {
+    "criteria_satisfied": false,
+    "minimal_residual": null,
+    "convergence_basis": null,
+    "force_stability": {
+      "satisfied": false,
+      "required_scenarios": 2,
+      "window": 8,
+      "relative_range_limit": 0.0005,
+      "relative_slope_limit": 0.0001,
+      "continuity_limit": 1e-06,
+      "field_residual_limit": 1e-05,
+      "scenarios": [
+        {
+          "samples": 8,
+          "last_cl": 3.22861047072,
+          "relative_range": 0.0016376643062493872,
+          "relative_slope_per_sample": 0.0002323173163762348,
+          "reached_end_time": true,
+          "continuity_error": 4.7863864319e-07,
+          "field_initial_residuals": {
+            "U0": 7.77670306569e-07,
+            "U1": 9.18358433028e-07,
+            "he": 1.53556536799e-06,
+            "p": 1.15499322541e-06,
+            "nuTilda": 1.08336038704e-05
+          },
+          "satisfied": false
+        }
+      ]
+    }
+  },
+  "cold_force_stable": false,
+  "strict_converged": false,
+  "cold_strict_cl_delta": null,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    },
+    "flap": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": null,
+    "limit": null,
+    "available": false,
+    "satisfied": true
+  },
+  "stall_slope_satisfied": true,
+  "validated": false,
+  "validated_cl": null,
+  "validation_tier": "screening",
+  "screening_passed": false,
+  "screening_cl": null,
+  "restartable": false
+}

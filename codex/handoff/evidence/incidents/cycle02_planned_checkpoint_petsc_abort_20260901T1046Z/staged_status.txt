@@ -1,0 +1,1 @@
+failed during cycle 2/12: jointly optimizing shape, AOA, flap angle, and translation (exit code 59)

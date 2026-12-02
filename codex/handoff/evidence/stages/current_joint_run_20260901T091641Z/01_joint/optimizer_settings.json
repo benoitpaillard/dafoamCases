@@ -1,0 +1,49 @@
+{
+  "uno_primal_tolerance": 0.0001,
+  "uno_dual_tolerance": 0.01,
+  "uno_loose_primal_tolerance": 0.0005,
+  "uno_loose_dual_tolerance": 0.03,
+  "max_iterations": 60,
+  "user_terminate_signal": "SIGUSR1",
+  "physical_main_separation_limit": 0.3,
+  "physical_flap_separation_limit": 0.3,
+  "optimizer_main_separation_limit": 0.3,
+  "optimizer_flap_separation_limit": 0.3,
+  "separation_measure_mode": "separatedAreaFraction",
+  "stall_slope_constraint": true,
+  "stall_probe_delta_deg": 1.0,
+  "design_variable_scalers": {
+    "aoa": 0.2,
+    "flap_rotation": 0.2,
+    "flap_translation": 100.0,
+    "main_shape": 20.0,
+    "flap_shape": 30.0
+  },
+  "ffd_fairness": {
+    "second_difference_fraction": 0.5,
+    "main_limit_m": 0.0015,
+    "flap_limit_m": 0.001
+  },
+  "cumulative_curvature_fairness": {
+    "constraint_names": [
+      "geometry.mainCumulativeFairness",
+      "geometry.flapCumulativeFairness"
+    ],
+    "component_order": [
+      "suction",
+      "pressure"
+    ],
+    "maximum_ratio": 3.5,
+    "reference_directory": "stages/current_joint_run_20260901T091641Z/00_initial/fairness_reference/cad",
+    "edge_exclusion": 0.05,
+    "smoothing_points": 7,
+    "absolute_smoothing": 1e-06
+  },
+  "local_trust_window": {
+    "aoa_deg": 0.75,
+    "flap_rotation_deg": 1.5,
+    "flap_translation_m": 0.001,
+    "main_shape_m": 0.003,
+    "flap_shape_m": 0.002
+  }
+}

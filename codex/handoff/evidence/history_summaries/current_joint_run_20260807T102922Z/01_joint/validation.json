@@ -1,0 +1,64 @@
+{
+  "candidate_iteration": "3",
+  "optimizer_cl": 2.75977411278,
+  "cold_start": {
+    "samples_printed": 24,
+    "last_cl": 2.77045158006,
+    "last_window_std": 0.00163129468806,
+    "last_window_slope": 9.99236427957e-06,
+    "criteria_satisfied": true,
+    "reached_end_time": false,
+    "CL": 2.770451580055905,
+    "CD": 0.2167257372367466,
+    "aoa_deg": 12.072201156516506,
+    "optimization_stage": "joint",
+    "primal_mode": "cold",
+    "main_separation": 0.018272779279573003,
+    "flap_separation": 0.00674515921402098,
+    "main_separation_limit": 0.02,
+    "flap_separation_limit": 0.02,
+    "optimizer_main_separation_limit": 0.019,
+    "optimizer_flap_separation_limit": 0.019,
+    "separation_tau_ref_pa": 1.0,
+    "separation_softplus_beta": 10.0
+  },
+  "strict_residual": {
+    "CL": 2.7733487498531417,
+    "CD": 0.21655063210649672,
+    "aoa_deg": 12.072201156516506,
+    "optimization_stage": "joint",
+    "primal_mode": "strict",
+    "main_separation": 0.018303618648708376,
+    "flap_separation": 0.007087121002876844,
+    "main_separation_limit": 0.02,
+    "flap_separation_limit": 0.02,
+    "optimizer_main_separation_limit": 0.019,
+    "optimizer_flap_separation_limit": 0.019,
+    "separation_tau_ref_pa": 1.0,
+    "separation_softplus_beta": 10.0,
+    "criteria_satisfied": true,
+    "minimal_residual": 9.95634417365e-08
+  },
+  "cold_strict_cl_delta": 0.002897169797236643,
+  "cold_strict_cl_consistent": true,
+  "separation_checks": {
+    "main": {
+      "cold": 0.018272779279573003,
+      "strict": 0.018303618648708376,
+      "limit": 0.02,
+      "available": true,
+      "satisfied": true
+    },
+    "flap": {
+      "cold": 0.00674515921402098,
+      "strict": 0.007087121002876844,
+      "limit": 0.02,
+      "available": true,
+      "satisfied": true
+    }
+  },
+  "separation_satisfied": true,
+  "validated": true,
+  "validated_cl": 2.7733487498531417,
+  "selected_candidate_dir": "stages/current_joint_run_20260807T102922Z/01_joint/remesh_validation/candidates/iteration_3"
+}

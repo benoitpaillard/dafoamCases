@@ -1,0 +1,16 @@
+{
+  "history": "/work/stages/analytic_joint_run_20260831T110554Z/04_joint/OptView.hst",
+  "selected_iteration": 3,
+  "selected_major": true,
+  "interpolation_fraction": 1.0,
+  "lift_coefficient": 2.9687786011880153,
+  "aoa_deg": 13.075503729010668,
+  "flap_angle_deg": -24.284438720683013,
+  "flap_origin_m": [
+    0.7654864780905758,
+    -0.042939461239000734
+  ],
+  "main_shape_max_mm": 10.125000000000002,
+  "flap_shape_max_mm": 6.750000000000001,
+  "applied_to_case": true
+}

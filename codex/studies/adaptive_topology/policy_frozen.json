@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "policy_version": "1.0.0",
+  "status": "frozen_T00",
+  "frozen_at": "2026-10-09",
+  "frozen_by": {"task_id": "T00", "attempt_id": "20261009T191642Z_50363b", "plan_id": "adaptive_topology_20261009"},
+  "source_policy": {
+    "path": "tasks/adaptive_topology/policy.json",
+    "sha256": "1007d6a3398dee4f4b45fb95358ba8135d44606a6223e36eb447cce55186f55b",
+    "status_at_freeze": "proposed_until_T00"
+  },
+  "source_code_at_freeze": {
+    "git_head": "723b5ce28db1a645507db0850b1057d6e8e68824",
+    "runScript.py": "bff91c90e98c750df2250375459288ce9d82bfea8635ecb2ef855ce3f55eb0c1",
+    "launch.sh": "c6d358fb01187717aff8ad91c5322baf5a19b9243c7b6f4b790b2182ef33c18e",
+    "system/controlDict": "c8d70cdbbbd2865d68a162d399cd7d3e5fe5a05e2a4d5254248d0c3497585342",
+    "post/primal_stopping.py": "811b99dabbcc9c36ddf81dbb8ab352b7b94e87be4d844e333a37a66519acd112",
+    "post/model_agreement.py": "24de5ba72635137b008c79712a61bf5106b83e0a9e75127fcf074c6568c1a7f6",
+    "iterative_joint_workflow.sh": "646bedb9869d26a1040253dd0fba74c3c705117b33527d7c3342643e7c4fd278",
+    "robust_validation_workflow.sh": "62714658d3cc34086c4c4f81865397edc2d05f076326da9bd7a98103c752ca0d",
+    "note": "Working-tree hashes at freeze (several files are modified relative to HEAD). Full scoped inventory: logs/analysis/adaptive_topology/preflight.json:git."
+  },
+  "freeze_rules": [
+    "Numeric values are copied unchanged from the source policy; nothing is loosened. Where T00 adds uncertainty treatment, it can only make a pass harder or turn a borderline case into 'inconclusive'.",
+    "A change to any value or interpretation below requires a new policy_version, a stated reason recorded before the affected batch runs, and invalidation of the scientific qualifications that used the old version. Never revise after seeing an attractive candidate.",
+    "Values marked provisional_engineering_choice are hypotheses to test, not physical facts or established tolerances.",
+    "An inconclusive outcome never counts as a pass. It returns HOLD or blocks the task's gate."
+  ],
+  "units_and_conventions": {
+    "CL": "dimensionless sectional lift coefficient; reference area 0.1 m2 (1 m chord x 0.1 m span), 50 m/s, 101325 Pa, 288.15 K (findings section 1)",
+    "lift_gain": "absolute difference in CL (dimensionless), never a percentage",
+    "aoa": "degrees, patchV[1]",
+    "flapRotation": "degrees, positive rotates the flap downward (local increment after rebase)",
+    "flapTranslation": "metres, [x, y] local increment; cumulative bounds apply to the absolute displacement from the reference origin",
+    "mainShape_flapShape": "metres, FFD control-point displacement",
+    "dCL_dDV": "CL per DV unit: 1/m for shape and translation, 1/deg for aoa and flapRotation",
+    "residual": "dimensionless OpenFOAM normalised initial residual (maximum over solved fields) as tested by the native DAFoam criterion",
+    "iterations": "primal solver iterations (pseudo-time steps), counted cumulatively over all invocations of one guarded solve",
+    "trust_radius": "physical units of the variable group (m or deg); never optimizer-scaled units"
+  },
+  "reference": {
+    "checkpoint": "snappy_control_20261005",
+    "record": "logs/analysis/snappy_control_20261005/restart_checkpoint.json",
+    "record_sha256": "212f7d2dcc946fea7a2ef38222f0b01956da998ddd34a9c27aa52535f5277134",
+    "cl": {"value": 3.394693148763606, "unit": "dimensionless"},
+    "aoa_deg": {"value": 14.822860841358523, "unit": "deg"},
+    "mesh_digest": "0bdba560ca08af6603c294d9053a730ef2c9825c2b6c4f2962aea799e760db2a",
+    "mesh_cells": 17096,
+    "mesh_family_fingerprint_2d_wall_faces": {"main": 417, "flap": 99, "family": "A"},
+    "solver_image": {"tag": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh",
+                     "id": "sha256:9ad739b9ae4c3b75528726ae22302f628b7f76121e83092dbd10cdca0f0c92eb",
+                     "record": "handoff/environment.json"},
+    "mesher": "snappyHexMesh (exploration and validation)",
+    "initialization_branch": "mapped primary high_lift fields (cellPointInterpolate); cold start is a non-vetoing diagnostic",
+    "fairness_root": "reference/analytic_cad",
+    "promote_historical_reference": false,
+    "c1_candidate": {"cl": 3.4043072579828424, "gain_vs_reference": 0.0096141, "role": "test geometry; not promoted",
+                     "record": "logs/analysis/joint_continuation_c1_20261008/candidate_checkpoint.json"}
+  },
+  "uncertainty_model": {
+    "coverage_factor_k": {"value": 2, "unit": "dimensionless",
+                          "interpretation": "Expanded uncertainty U = k*u. Engineering coverage; the noise is not shown to be Gaussian."},
+    "three_way_classification": "For a limit L on a quantity x with expanded uncertainty U: an upper limit (x <= L) passes only if x + U <= L, fails if x - U > L, otherwise inconclusive. A lower limit (x >= L) passes only if x - U >= L, fails if x + U < L, otherwise inconclusive.",
+    "measured_noise": {
+      "u_CL_path": {
+        "value": 3.0e-5, "unit": "CL",
+        "meaning": "Spread of residual-converged CL at the same angle, mesh and geometry when the solve starts from a different state (strict 3.39469315, adjoint 3.39468386, recapture 3.39466342). Used as the per-solve standard uncertainty for fixed-mesh residual-converged CL.",
+        "provenance": "docs/FINDINGS_AND_DECISIONS.md section 18; logs/analysis/primal_stopping_calibration_20261007/",
+        "limitations": "Three samples, one geometry, one mesh. It is a conservative engineering estimate, not a standard deviation. T02 and T08 must re-measure it; a larger measured value replaces it (version bump) and a smaller one does not loosen any limit."
+      },
+      "identical_start_repeatability": {
+        "value": 2.4e-10, "unit": "CL",
+        "meaning": "Same seed, image, host and policy (residual control vs October 5).",
+        "provenance": "findings section 18; task 1.6 rule (a)+(c) reproduced October 5 within 5.6e-8 (section 19); jony4 mapped baseline in task 3.3 equals task 1.6 to all reported digits (section 23)."
+      },
+      "same_angle_cl_stop_error": {
+        "value": 2.1e-4, "unit": "CL",
+        "meaning": "Worst stress-test error of a native CL stop on a same-angle warm solve (plain replay 1.3e-5 to 6e-5).",
+        "applies_to": "CL-only labelled warm solves. Not used in derivative experiments, which are residual-only."
+      },
+      "primary_recapture_delta": {
+        "values": {"oct5": -2.97e-5, "task_1_6": -2.69e-5, "p3mm": -2.34e-4, "c1_selected": -3.33e-4}, "unit": "CL",
+        "meaning": "Capture differences grow on remeshed geometries; production tolerance 2e-3, confirmation limit 1e-4 (unchanged-geometry only)."
+      },
+      "fresh_mesh_in_family_uncertainty": {
+        "value": null, "unit": "CL", "status": "unmeasured",
+        "meaning": "Scatter of paired fresh-mesh gains within one snappy family. The +3 mm run deviates -2.8e-3 from the linear prediction, but that number confounds remeshing, nonlinearity and linearisation error; fixed-connectivity derivatives (T07-T09) must separate them.",
+        "rule": "Until T14/T15 measure it for a recipe, a paired fresh-mesh gain has no defensible uncertainty beyond solver path noise, and any gate that depends on it is inconclusive."
+      }
+    },
+    "paired_gain": {
+      "definition": "gain_j = CL(candidate, recipe j) - CL(base, recipe j), both residual-converged on the same recipe, image, branch and policy",
+      "u_gain": "sqrt(u_CL(candidate)^2 + u_CL(base)^2); with u_CL_path this is 4.2e-5 on a fixed mesh. On fresh meshes add the measured in-family recipe scatter in quadrature.",
+      "model_offset": "CL(base, new recipe) - CL(base, old recipe) is a numerical model offset, never a geometric improvement"
+    }
+  },
+  "derivative_verification": {
+    "method": "Central finite differences on fixed connectivity (IDWarp-deformed reference mesh), restoring the same verified starting state for every +/- solve, residual-only stopping, actual applied physical DV increments recorded.",
+    "fd_estimate": "D(h) = [R(x + h d) - R(x - h d)] / (2 h), h in the DV's physical unit, d a unit direction",
+    "fd_noise": {"formula": "u_noise(h) = sqrt(2) * u_R / (2 h)", "unit": "response per DV unit",
+                 "note": "u_R is the per-solve uncertainty of response R (u_CL_path for CL; to be measured for probe margin, separation and constraints)"},
+    "fd_truncation": {"formula": "e_trunc(h) = (4/3) * |D(h) - D(h/2)|",
+                      "note": "Richardson estimate for a second-order scheme; requires the halved-step pair"},
+    "u_D": "sqrt(u_noise^2 + e_trunc^2)",
+    "meaningful_signal": {
+      "definition": "|g_adj . d| * 2h >= 10 * sqrt(2) * u_R, i.e. noise-to-signal of the central difference <= gradient_noise_to_signal_max (0.1)",
+      "example": "CL, u_CL = 3e-5: the central difference must exceed 4.2e-4. mainShape[10] (dCL/dDV = 1.166 1/m) gives 1.75e-3 at h = 0.75 mm."
+    },
+    "meaningful_component_rule": "Relative error e_rel = |g_adj . d - D| / |D| is evaluated only for a meaningful signal. Verified if e_rel + k*u_D/|D| <= 0.05 (ceiling) and the Taylor test below passes; 'above target' is reported when e_rel > 0.01. Fails if e_rel - k*u_D/|D| > 0.05. Otherwise inconclusive.",
+    "near_zero_component_rule": "Below the meaningful-signal threshold no relative error is formed (no division by a near-zero slope). Compare absolutely: |g_adj . d - D| <= k*u_D is 'consistent within noise, unresolved' and does NOT count as a verified derivative; |g_adj . d - D| > k*u_D is a disagreement (fail), including the case where the adjoint predicts a meaningful slope and the FD slope is near zero. An unresolved component that matters for an active constraint needs a larger step within the linear range, or it stays inconclusive.",
+    "taylor_test": {
+      "remainder": "r(h) = |R(x + h d) - R(x) - h g_adj . d|",
+      "expectation": "r decreases approximately as h^2 until noise dominates; points with r < 3*sqrt(2)*u_R are noise-dominated and excluded from the slope fit",
+      "provisional_order_band": [1.5, 2.5],
+      "status": "provisional_engineering_choice; T07 freezes the step ladder (start at +/-0.75, +/-1.5, +/-3 mm for mainShape[10], smallest pair first) before the batch"
+    },
+    "not_independent_verification": "A converged adjoint linear solve, finite gradients, or agreement between two adjoint runs (task 1.6: relative L2 1.6e-3) is not independent derivative verification.",
+    "scope_required_by_plan": ["CL objective", "stall-probe lift-slope margin", "custom separation response (main, flap)", "slot clearance", "active geometric constraints"],
+    "directions": ["mainShape[10] first", "then a flap-shape direction, aoa, flapRotation, flapTranslation x and y, and the c1 step"]
+  },
+  "controller": {
+    "states": ["OPTIMIZE", "SUSPECT", "EXPLORE", "STABILIZE", "REBASE", "HOLD"],
+    "required_lift_gain": {
+      "value": 0.002, "unit": "CL (absolute)", "status": "retained_existing",
+      "provenance": "JOINT_LIFT_TOLERANCE / VALIDATION_RECOVERY_GAIN default 0.002 (launch.sh); findings sections 10 and 20",
+      "interpretation": "Existing workflow acceptance is unchanged: point estimate of the actual fresh-mesh gain (target-mesh baseline) >= 0.002. For adaptive-plan claims (T15, T21, T24, T27, T33) a gain is 'resolved' only if gain - k*u_gain >= 0.002; a point pass with a lower bound below 0.002 is reported 'point pass, unresolved' and cannot qualify a gate."
+    },
+    "gain_mismatch_trigger_abs": {
+      "value": 0.002, "unit": "CL (absolute)", "status": "retained_from_proposal",
+      "definition": "|actual paired gain - predicted gain|, predicted = optimizer CL - exploration base CL, actual = fresh-mesh CL - target-mesh base CL",
+      "interpretation": "Conservative trigger for SUSPECT: fires when the point value + k*u >= 0.002 (cannot exclude reaching the limit). A trigger starts investigation; it is not by itself a rejection."
+    },
+    "stabilization_gain_discrepancy_target_abs": {
+      "value": 0.0005, "unit": "CL (absolute)", "status": "provisional_engineering_choice",
+      "definition": "d_j = |gain_j(paired fresh-mesh, recipe j) - gain_fixed(fixed connectivity, optimization mesh)| for the same geometric step",
+      "pass_rule": "d_j + k*u_d <= 0.0005 with u_d = sqrt(u_gain_j^2 + u_gain_fixed^2); fail if d_j - k*u_d > 0.0005; otherwise inconclusive (HOLD). Requires a meaningful predicted gain, |gain_fixed| >= 10*u_gain_fixed.",
+      "resolvability": "With u_CL_path the band k*u_d is about 1.2e-4. If the measured recipe scatter makes k*u_d >= 0.0005, the target is unresolvable on that recipe: report it and seek a scope decision; do not loosen the target.",
+      "rationale": "Four times below the 0.002 gain rule and about 12x the fixed-mesh path noise; untested on fresh meshes."
+    },
+    "minimum_trust_utilization_for_expansion": {
+      "value": 0.8, "unit": "dimensionless", "status": "provisional_engineering_choice",
+      "definition": "utilization = max_i |step_i| / radius_i over every individual DV component (each FFD coefficient against its group radius, aoa, flapRotation, each translation component), using the actually selected (possibly interpolated) point relative to the cycle start, in physical units",
+      "current_radii_initial": {"main_shape_m": 0.003, "flap_shape_m": 0.002, "aoa_deg": 0.75, "flap_rotation_deg": 1.5, "flap_translation_m": 0.001},
+      "radii_provenance": "launch.sh TRUST_*_INITIAL defaults (min/max/shrink 0.5/expand 1.5/expand ratio 0.75 unchanged)",
+      "expansion_rule": "Expansion requires all of: utilization >= 0.8; agreement ratio >= existing TRUST_EXPAND_RATIO 0.75 from a meaningful predicted gain; no mesh-family change or failed comparable trial in the accepted step's neighbourhood; candidate acceptance decided separately. Otherwise keep or shrink.",
+      "replay_c1": "Selected interpolation_4_0.78125 used about 0.49 mm of the 3 mm main window (utilization about 0.16): expansion disallowed, candidate retained.",
+      "rationale": "Proposed engineering choice to stop expansion from an interior step; T16 must test it on c1 and a genuine boundary step."
+    },
+    "consecutive_unexplained_validation_failures_trigger": {"value": 2, "unit": "count", "status": "retained_from_proposal"},
+    "budgets": {
+      "max_recipes_per_recovery": {"value": 3, "unit": "recipes"},
+      "max_shortlisted_recipes": {"value": 2, "unit": "recipes"},
+      "max_mesh_builds_per_recovery": {"value": 24, "unit": "mesh generations"},
+      "max_paired_full_evaluations_per_recovery": {"value": 12, "unit": "paired base+candidate evaluations including required scenarios, capture and adjoint"},
+      "max_recovery_rounds_per_event": {"value": 2, "unit": "rounds"},
+      "max_recovery_events_per_campaign": {"value": 3, "unit": "events"},
+      "interpretation": "Caps are totals across rounds per recovery event, not per recipe. Exhaustion enters HOLD with all trials retained. No study may silently exceed its declared case count."
+    },
+    "trust_expansion_during_recovery": false,
+    "recipe_selection_uses_absolute_cl_maximum": false,
+    "topology_change_alone_rejects_design": false,
+    "same_family_alone_proves_accuracy": false
+  },
+  "numerics": {
+    "transition_primal_residual_target": {
+      "value": 1e-7, "unit": "normalised residual", "status": "retained_existing",
+      "interpretation": "Required for every transition solve: angle change, scenario switch, geometry or mesh change, remap/restoration, or unknown state (mesh changed => residual required, findings 21.4). The native CL stop is allowed only for a verified unchanged warm solve (rule (a)+(c), findings 18)."
+    },
+    "production_iteration_cap": {
+      "value": 4000, "unit": "cumulative primal iterations per guarded solve", "status": "retained_existing",
+      "provenance": "system/controlDict endTime 4000",
+      "interpretation": "Hard budget over all invocations. A solve whose cumulative count exceeds 4000 (e.g. the synthetic 3900 + 500) is budget-ineligible even if it reaches the residual; physical convergence is reported separately (T03 implements). Never raised to hide topology or model error."
+    },
+    "diagnostic_iteration_cap": {
+      "value": 8000, "unit": "cumulative primal iterations", "status": "retained_existing_diagnostic_only",
+      "interpretation": "Only for explicitly declared diagnostic studies (refinement controls refine_m1/0/p1, user decision). Recorded in the study manifest; never changes production."
+    },
+    "gradient_relative_error_target": {"value": 0.01, "unit": "dimensionless", "status": "provisional_engineering_choice", "applies": "meaningful signals only"},
+    "gradient_relative_error_ceiling": {"value": 0.05, "unit": "dimensionless", "status": "provisional_engineering_choice", "applies": "meaningful signals only; gate value"},
+    "gradient_noise_to_signal_max": {"value": 0.1, "unit": "dimensionless", "status": "provisional_engineering_choice", "definition": "sqrt(2)*u_R / |R(x+hd) - R(x-hd)|"},
+    "gain_mesh_sensitivity_target_abs": {
+      "value": 0.002, "unit": "CL (absolute)", "status": "provisional_engineering_choice",
+      "definition": "|gain(fine) - gain(medium)| for the same base/candidate pair and recipe family, plus a positive gain on every declared mesh",
+      "interpretation": "Three-way classification with k*u. The -1/0/+1 meshes are not a uniform-ratio family on the flap (findings 22): no Richardson/GCI claim."
+    },
+    "same_model_repeatability_target_abs": {
+      "value": 1e-4, "unit": "CL (absolute)", "status": "provisional_engineering_choice",
+      "definition": "|CL(repeat) - CL(reference)| for the same image, mesh, seed and policy",
+      "measured": "5.6e-8 (task 1.6), 2.4e-10 (task 1.2)"
+    },
+    "confirmation_control_limits": {
+      "probe_cl_abs": 1e-3, "recapture_delta_abs": 1e-4, "lift_slope_margin_abs": 2e-3, "unit": "CL",
+      "provenance": "task 1.7, logs/analysis/clstop_confirmation_20261008/analysis.json:acceptance_limits", "status": "retained_existing"
+    },
+    "cl_only_label": "Independent of residual, continuity and adjoint outcomes (findings 15/16). T05 may introduce an iteration-based window with an explicit method version; old reports are not reinterpreted."
+  },
+  "immutable_constraints": {
+    "note": "Retained unchanged. Cumulative values are measured against reference/analytic_cad and carried through every rebase; never reset.",
+    "thickness_ratio_cumulative": {"min": 0.60, "max": 1.80, "unit": "ratio to analytic reference at sampled stations (50 main, 36 flap)", "source": "runScript.py THICKNESS_RATIO_MIN/MAX"},
+    "volume_ratio_cumulative": {"min": 0.70, "max": 1.60, "unit": "ratio to analytic reference", "source": "runScript.py VOLUME_RATIO_MIN/MAX"},
+    "curvature_variation_ratio_cap": {"value": 3.5, "unit": "ratio to reference/analytic_cad", "source": "PROFILE_MAX_CURVATURE_VARIATION_RATIO"},
+    "ffd_second_difference_fraction": {"value": 0.5, "unit": "fraction of the shape bound", "source": "FFD_SECOND_DIFFERENCE_FRACTION"},
+    "profile_max_turn_deg": {"value": 5.0, "unit": "deg", "source": "PROFILE_MAX_TURN_DEG"},
+    "slot_clearance_m": {"value": 0.008, "unit": "m", "source": "runScript.py MIN_SLOT_CLEARANCE; GeoGrad KS distance plus zero intersection perimeter"},
+    "trailing_edge_thickness": {"main_m": 0.002016, "flap_m": 0.0008064, "unit": "m (0.252% chord)", "source": "findings section 3"},
+    "separation_area_fraction_cap": {"main": 0.30, "flap": 0.30, "unit": "dimensionless area fraction", "mode": "separatedAreaFraction, tau_ref 1 Pa, beta 10"},
+    "stall_guard": {"rule": "CL(alpha) - CL(alpha - 1 deg) >= 0", "probe_delta_deg": 1.0, "note": "two-point rising-lift guard, not a CLmax locator"},
+    "primary_capture": {"cl_tolerance": 0.002, "angle_tolerance_deg": 0.001, "unit": "CL / deg"},
+    "envelopes": {"aoa_deg": [0.0, 22.0], "aoa_hard_max_deg": 28.0, "flap_deflection_deg": [0.0, 50.0], "flap_deflection_hard_max_deg": 70.0,
+                  "flap_translation_cumulative_m": {"x": [-0.015, 0.015], "y": [-0.015, 0.005]},
+                  "ffd_shape_bound_m": {"main": 0.045, "flap": 0.025}},
+    "immutable_paths": ["reference/analytic_cad", "handoff/", "handoff_20261009/"]
+  },
+  "resources": {
+    "mpi_ranks_requested": {"value": 16, "unit": "ranks"},
+    "memory_cap_max_gib": {"value": 48, "unit": "GiB"},
+    "memory_cap_from_selected_host": true,
+    "swap_enabled": false,
+    "shared_memory_gib": {"value": 8, "unit": "GiB"},
+    "min_free_disk_gib": {"value": 20, "unit": "GiB", "note": "policy floor; migration/hosts.json applies a stricter 32 GiB host-selection default, which stays in force"},
+    "min_free_inodes": {"value": 100000, "unit": "inodes", "note": "hosts.json selection default 200000 stays in force"},
+    "max_snapshot_gib": {"value": 20, "unit": "GiB"},
+    "one_case_job_across_hosts": true,
+    "automatic_checkpoint_deletion": false
+  },
+  "interpretation_changes_vs_proposal": [
+    "Added explicit units for every threshold; no numeric value changed.",
+    "Added the k=2 three-way pass/fail/inconclusive rule; it can only tighten a decision.",
+    "required_lift_gain: existing point-estimate acceptance unchanged; adaptive gates additionally need a resolved lower bound.",
+    "production_iteration_cap: defined as a hard cumulative budget; bounded overshoot is budget-ineligible (closes the 3900+500 gap in specification; T03 implements).",
+    "Trust utilization uses individual DV components in physical units; expansion also needs the existing 0.75 agreement ratio and no family change.",
+    "u_CL_path = 3e-5 adopted as the initial noise estimate pending T02/T08 re-measurement; fresh-mesh recipe scatter is unmeasured, so dependent gates are inconclusive until measured.",
+    "No broadening of scope: mesher, solver image, physics, fairness and stall limits are unchanged."
+  ]
+}

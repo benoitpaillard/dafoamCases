@@ -1,0 +1,12 @@
+{
+  "fallback_cl": 3.3944291783007774,
+  "required_gain": 0.002,
+  "primary_target": 5,
+  "recovery_triggered": true,
+  "best_after_primary": 3.3944291783007774,
+  "best_after_recovery": 3.3944291783007774,
+  "backtrack_targets": [
+    5,
+    2
+  ]
+}

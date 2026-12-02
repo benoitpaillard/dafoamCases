@@ -1,0 +1,26 @@
+{
+  "generator": "two_continuous_body_fitted_ogrids_v1",
+  "structured_zones": 2,
+  "circumferential_refinement": 2,
+  "interface_node_matches": {
+    "main": 562,
+    "flap": 362
+  },
+  "wall_edges": {
+    "main": 562,
+    "flap": 362
+  },
+  "structured_quad_cells": {
+    "main": 12364,
+    "flap": 7964
+  },
+  "minimum_structured_cell_area_m2": 1.0154968879683146e-08,
+  "outer_core_cells": {
+    "triangles": 0,
+    "quadrilaterals": 21380
+  },
+  "total_2d_cells": 41708,
+  "conformal": true,
+  "overset": false,
+  "ami": false
+}

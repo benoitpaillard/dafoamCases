@@ -1,0 +1,242 @@
+{
+  "reference_chord_m": 1.0,
+  "final_span_m": 0.1,
+  "operating_aoa_deg": 14.822860841358523,
+  "main": {
+    "profile": "NACA2412",
+    "chord_m": 0.8,
+    "origin_m": [
+      0.0,
+      0.0
+    ],
+    "angle_deg": 0.0,
+    "trailing_edge_thickness_m": 0.0019382952739990002
+  },
+  "flap": {
+    "profile": "NACA2412",
+    "chord_m": 0.32,
+    "origin_m": [
+      0.7679806435815372,
+      -0.044213634208559796
+    ],
+    "angle_deg": -26.667535744097187,
+    "reference_origin_m": [
+      0.76,
+      -0.04
+    ],
+    "reference_angle_deg": -15.0,
+    "trailing_edge_thickness_m": 0.0008063991690598123
+  },
+  "trailing_edge_regularized": true,
+  "ffd_envelope": {
+    "profile_padding_ratio": 0.02,
+    "main_local_bounds_m": [
+      -0.035,
+      0.835,
+      -0.105,
+      0.1168467149676
+    ],
+    "flap_local_bounds_m": [
+      -0.03,
+      0.35,
+      -0.06,
+      0.06
+    ],
+    "main_min_clearance_m": 0.016,
+    "flap_min_clearance_m": 0.009641023325882327,
+    "all_profile_points_embedded": true
+  },
+  "baseline_nearest_vertex_distance_m": 0.03252827083688245,
+  "geometry_source": "preserved_profiles",
+  "shape_reference": {
+    "main_thickness_ratio": [
+      1.377553290470187,
+      1.3439521068771247,
+      1.3088425073926655,
+      1.2721576763696718,
+      1.234063189598288,
+      1.1953247665959188,
+      1.1579009141018706,
+      1.1242000122037048,
+      1.0951462292386094,
+      1.0713728545194414,
+      1.0532299542826926,
+      1.0404531928850733,
+      1.0319658054237142,
+      1.02657316470582,
+      1.0231180733447947,
+      1.020509913431783,
+      1.017866969104016,
+      1.0145075637979748,
+      1.010008422866698,
+      1.0043022453005757,
+      0.9982608268460755,
+      0.9926467393626007,
+      0.9877170086586291,
+      0.9834860695793599,
+      0.9798818008570399,
+      1.3775532904701877,
+      1.343952106877125,
+      1.3088425073926655,
+      1.2721576763696707,
+      1.2340631895982892,
+      1.1953247665959177,
+      1.157900914101871,
+      1.1242000122037064,
+      1.0951462292386083,
+      1.0713728545194405,
+      1.053229954282694,
+      1.0404531928850724,
+      1.0319658054237142,
+      1.0265731647058196,
+      1.0231180733447955,
+      1.0205099134317832,
+      1.0178669691040159,
+      1.0145075637979741,
+      1.0100084228666966,
+      1.0043022453005777,
+      0.9982608268460782,
+      0.9926467393626012,
+      0.9877170086586288,
+      0.983486069579359,
+      0.9798818008570467
+    ],
+    "main_volume_ratio": [
+      1.1079101443071073
+    ],
+    "flap_thickness_ratio": [
+      0.9265923839113186,
+      0.9217863347597991,
+      0.9172820127257596,
+      1.0112106555563618,
+      1.0241517737561021,
+      1.018251851481084,
+      1.0145851449501124,
+      1.011732026091066,
+      1.0090962022236984,
+      1.006194241432066,
+      1.0025326854681198,
+      0.9977616427797005,
+      0.9916405885074491,
+      0.9837345588545453,
+      0.9739783748154176,
+      0.9626030185261629,
+      0.949906280501592,
+      0.9361608958116693,
+      1.076976048182921,
+      1.059746845579165,
+      1.0450046627347693,
+      1.0330570896356597,
+      1.0241517737560843,
+      1.0182518514810825,
+      1.0145851449501073,
+      1.0117320260910794,
+      1.0090962022237007,
+      1.0061942414320666,
+      1.0025326854681,
+      0.9977616427797079,
+      0.991640588507465,
+      0.9837345588545395,
+      0.9739783748154123,
+      0.9626030185261362,
+      0.9499062805016127,
+      0.9361608958116362
+    ],
+    "flap_volume_ratio": [
+      1.01382603345015
+    ]
+  },
+  "optimization_lineage": [
+    {
+      "history": "/work/stages/analytic_joint_run_20260831T110554Z/01_joint/OptView.hst",
+      "exported_utc": "2026-08-31T11:27:42.697677+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 2.214720940684032
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260831T110554Z/02_joint/OptView.hst",
+      "exported_utc": "2026-08-31T12:02:56.609827+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 2.4827080462567963
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260831T110554Z/03_joint/OptView.hst",
+      "exported_utc": "2026-08-31T12:43:25.820087+00:00",
+      "history_iteration": 4,
+      "major_iteration": true,
+      "lift_coefficient": 2.687120967521558
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260831T110554Z/04_joint/OptView.hst",
+      "exported_utc": "2026-08-31T13:22:12.371081+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 2.9687786011880153
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260831T110554Z/05_joint/OptView.hst",
+      "exported_utc": "2026-08-31T14:32:11.055483+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 3.3197589288405567
+    },
+    {
+      "history": null,
+      "exported_utc": "2026-10-08T19:23:06.750621+00:00",
+      "controlled_perturbation": "mainShape[10]=+0.003 m"
+    }
+  ],
+  "controlled_perturbation": {
+    "kind": "single_control_point_ffd_perturbation",
+    "design_variable": "mainShape",
+    "index": 10,
+    "delta_m": 0.003,
+    "moved_control_points": [
+      {
+        "global_index": 21,
+        "ijk": [
+          6,
+          0,
+          0
+        ],
+        "xyz_m": [
+          0.7107142857143,
+          -0.105,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "global_index": 33,
+        "ijk": [
+          6,
+          0,
+          1
+        ],
+        "xyz_m": [
+          0.7107142857143,
+          -0.105,
+          0.1
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "base_digests": {
+      "cad/main.dat": "e2ece26b86a926413a3556a34e091b629ddb8b961936bd43b2786ad7dbff8bbf",
+      "cad/flap.dat": "4df233ce834b4e581d6844eb4d8d6ac9bdadc25af2703dcabb7afeb49d157251",
+      "cad/geometry.json": "3d306bfd355e56647aee1f8dd08b009b08946a7c452857fa9af0ff44dd7724c4",
+      "FFD/twoElementFFD.xyz": "d50205651d6133c694cb4d3bed85a6565ed3ffdb76dc30ff9ae7ee8b2f4db408"
+    },
+    "created_utc": "2026-10-08T19:23:06.750621+00:00"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "candidate_iteration": "9",
+  "optimizer_cl": 2.91345669099,
+  "cold_start": {
+    "samples_printed": 27,
+    "last_cl": 2.87928347809,
+    "last_window_std": 0.00190761801649,
+    "last_window_slope": 9.98250880346e-06,
+    "criteria_satisfied": true,
+    "reached_end_time": false,
+    "CL": 2.8792834780927947,
+    "CD": 0.23815803376062838,
+    "aoa_deg": 13.043774444736426,
+    "optimization_stage": "joint",
+    "primal_mode": "cold"
+  },
+  "strict_residual": {
+    "CL": 2.8820713035702425,
+    "CD": 0.2379904263084498,
+    "aoa_deg": 13.043774444736426,
+    "optimization_stage": "joint",
+    "primal_mode": "strict",
+    "criteria_satisfied": true,
+    "minimal_residual": 9.99888761784e-08
+  },
+  "cold_strict_cl_delta": 0.002787825477447825,
+  "cold_strict_cl_consistent": true,
+  "validated": true,
+  "validated_cl": 2.8820713035702425,
+  "selected_candidate_dir": "stages/joint_run_20260805T171003Z/02_joint/remesh_validation/candidates/iteration_9"
+}

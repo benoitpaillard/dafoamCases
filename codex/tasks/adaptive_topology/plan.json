@@ -1,0 +1,1259 @@
+{
+  "schema_version": 1,
+  "id": "adaptive_topology_20261009",
+  "created": "2026-10-09",
+  "objective": "Stable bounded multielement lift optimization with adaptive snappy topology exploration/stabilization and validated local gains.",
+  "state_directory": "logs/tasks/adaptive_topology",
+  "execution": "Sequential, one task per invocation. Long jobs launch detached and return; following analysis gates scientific acceptance.",
+  "models": {
+    "provider": "Claude Code (existing installed CLI)",
+    "selection": "opus/sonnet aliases; exact model IDs can be passed with --model; assignments are recommendations, account availability is checked by the actual CLI at launch.",
+    "effort": "high for specified implementation/analysis; xhigh for coupled numerical/controller design and independent audits."
+  },
+  "tasks": [
+    {
+      "id": "T00",
+      "phase": "0 Establish reference",
+      "title": "Freeze inputs, policy interpretation and evidence inventory",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "1\u20132 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/preflight.json",
+        "studies/adaptive_topology/policy_frozen.json",
+        "logs/analysis/snappy_control_20261005/restart_checkpoint.json"
+      ],
+      "acceptance": [
+        {
+          "id": "reference_integrity",
+          "description": "Both bundles and c1 evidence hashes pass; active and archived state are distinguished."
+        },
+        {
+          "id": "policy_frozen",
+          "description": "Policy units, uncertainty treatment, budgets and immutable constraints recorded without silently weakening thresholds."
+        },
+        {
+          "id": "inputs_available",
+          "description": "Every next-stage required source is present or has a verified retrieval path; unresolved required inputs block."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T00.md"
+    },
+    {
+      "id": "T01",
+      "phase": "0 Establish reference",
+      "title": "Launch the required workflow-refactor confirmation",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; ~5\u201315 min CFD",
+      "wall_cap_hours": 2,
+      "command": [
+        "bash",
+        "migration/launch_remote_control.sh",
+        "{label}",
+        "adaptive topology T01: unchanged October 5 snappy baseline after workflow_steps refactor",
+        "PRIMAL_HISTORY_INTERVAL=1"
+      ],
+      "requires_files": [
+        "migration/launch_remote_control.sh",
+        "logs/analysis/snappy_control_20261005/restart_checkpoint.json"
+      ],
+      "accept_exit_codes": [
+        0
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Confirmed matching baseline job finishes exit 0, no OOM; T02 independently compares scientific outputs."
+        }
+      ],
+      "depends_on": [
+        "T00"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T02",
+      "phase": "0 Establish reference",
+      "title": "Analyze the refactor confirmation and qualify the control",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "1\u20132 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/control/summary.json"
+      ],
+      "acceptance": [
+        {
+          "id": "baseline_reproduced",
+          "description": "Validated CL/geometry/mesh and required reports reproduce the declared control."
+        },
+        {
+          "id": "guards_pass",
+          "description": "Probe, capture, stopping guards and objective adjoint meet existing confirmation limits."
+        },
+        {
+          "id": "evidence_verified",
+          "description": "Raw evidence and independent calculations are checksummed; limitations reported."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T01"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T02.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/control/summary.json"
+    },
+    {
+      "id": "T03",
+      "phase": "1 Correct acceptance contracts",
+      "title": "Track transition solves and enforce iteration-budget semantics",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "post/primal_stopping.py",
+        "post/test_primal_stopping.py",
+        "logs/analysis/adaptive_topology/stopping_contract.json"
+      ],
+      "acceptance": [
+        {
+          "id": "transition_state",
+          "description": "Same-angle remap/deformation cannot be accepted as an unchanged warm solve; unchanged warm regression still passes."
+        },
+        {
+          "id": "budget_contract",
+          "description": "The 3900+500 case and exact/failed boundary cases match documented budget semantics."
+        },
+        {
+          "id": "report_compatibility",
+          "description": "Historical/CL-only reporting and MPI collective behaviour remain covered."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T02"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T03.md"
+    },
+    {
+      "id": "T04",
+      "phase": "1 Correct acceptance contracts",
+      "title": "Add model identity, topology fingerprints and cache qualification",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "high",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "post/topology/identity.py",
+        "post/test_topology_identity.py",
+        "post/validation_recovery.py"
+      ],
+      "acceptance": [
+        {
+          "id": "identity_complete",
+          "description": "Relevant source/recipe/mesh/state/policy identities are explicit and tested."
+        },
+        {
+          "id": "cache_invalidation",
+          "description": "Offset-0 recipe and policy changes invalidate certificates while preserving usable seed distinction."
+        },
+        {
+          "id": "fingerprint_limitations",
+          "description": "A/B/C/D detection, tiny coordinate drift and equal-count different connectivity are tested without treating a family as accuracy proof."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T03"
+      ],
+      "model_rationale": "Implementation against a detailed interface and explicit regression cases.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T04.md"
+    },
+    {
+      "id": "T05",
+      "phase": "1 Correct acceptance contracts",
+      "title": "Make CL-only diagnostics independent of print cadence",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "high",
+      "estimate": "2\u20134 h agent",
+      "expected_files": [
+        "post/analyze_cl_convergence.py",
+        "post/test_cl_convergence.py",
+        "logs/analysis/adaptive_topology/cl_reporting/summary.json"
+      ],
+      "acceptance": [
+        {
+          "id": "cadence_test",
+          "description": "Equivalent adequately sampled histories give consistent labels; sparse coverage is explicit."
+        },
+        {
+          "id": "transient_cases",
+          "description": "Known pilot/cold/drift cases are reported honestly under the new window."
+        },
+        {
+          "id": "label_independence",
+          "description": "Bad or missing residual/adjoint diagnostics do not independently veto stable-CL labels."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T04"
+      ],
+      "model_rationale": "Implementation against a detailed interface and explicit regression cases.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T05.md"
+    },
+    {
+      "id": "T06",
+      "phase": "2 Reproducible studies",
+      "title": "Build bounded study launch, resume and collection tooling",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "high",
+      "estimate": "4\u20136 h agent",
+      "expected_files": [
+        "migration/launch_topology_study.py",
+        "migration/topology/study.py",
+        "post/test_topology_study.py"
+      ],
+      "acceptance": [
+        {
+          "id": "launcher_contract",
+          "description": "CLI, local launch record and remote monitor match the runner protocol."
+        },
+        {
+          "id": "resume_integrity",
+          "description": "Input hashes, per-case atomic progress and launch reconciliation prevent unsafe reuse/duplicates."
+        },
+        {
+          "id": "resource_failure_tests",
+          "description": "Resource caps and infrastructure failures preserve checkpoints and fail closed."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T05"
+      ],
+      "model_rationale": "Implementation against a detailed interface and explicit regression cases.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T06.md"
+    },
+    {
+      "id": "T07",
+      "phase": "2 Reproducible studies",
+      "title": "Prepare scaled fixed-connectivity derivative experiments",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "4\u20136 h agent",
+      "expected_files": [
+        "post/topology/derivatives.py",
+        "post/test_topology_derivatives.py",
+        "studies/adaptive_topology/derivatives.json"
+      ],
+      "acceptance": [
+        {
+          "id": "fixed_connectivity",
+          "description": "Study holds connectivity and restores equivalent seeds; mesh quality gates remain active."
+        },
+        {
+          "id": "scaled_directions",
+          "description": "All DV groups/critical responses have dimensional steps and staged noise/Taylor checks."
+        },
+        {
+          "id": "bounded_reproducible",
+          "description": "Dry-run manifest and tests establish <=48 designs, recorded cap, restart and collection."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T06"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T07.md"
+    },
+    {
+      "id": "T08",
+      "phase": "2 Reproducible studies",
+      "title": "Launch fixed-connectivity derivative study",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 6 h CFD",
+      "wall_cap_hours": 6,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/derivatives.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/derivatives.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T07"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T09",
+      "phase": "2 Reproducible studies",
+      "title": "Independently assess derivative accuracy",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "2\u20134 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/derivatives/summary.json"
+      ],
+      "acceptance": [
+        {
+          "id": "independent_derivatives",
+          "description": "Critical objective/constraint directions pass independent finite-difference/Taylor and signal/noise checks."
+        },
+        {
+          "id": "state_and_mesh",
+          "description": "All comparisons retain declared connectivity/seed/branch and numerical settings."
+        },
+        {
+          "id": "go_no_go",
+          "description": "Explicit evidence-backed gate; missing or inconclusive mandatory directions block."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T08"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T09.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/derivatives/summary.json"
+    },
+    {
+      "id": "T10",
+      "phase": "3 Explore mesh recipes",
+      "title": "Implement a small deterministic snappy recipe library",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "mesh/recipes/registry.json",
+        "post/topology/recipes.py",
+        "post/test_topology_recipes.py",
+        "studies/adaptive_topology/topology_meshes.json"
+      ],
+      "acceptance": [
+        {
+          "id": "reference_unchanged",
+          "description": "Reference recipe remains byte-identical and selectable; defaults do not switch."
+        },
+        {
+          "id": "bounded_alternatives",
+          "description": "At most three controlled recipes cover <=24 builds with preserved CAD/features/layers."
+        },
+        {
+          "id": "recipe_provenance",
+          "description": "Renderer, snapshot and cache tests bind effective recipe to every generated mesh."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T09"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T10.md"
+    },
+    {
+      "id": "T11",
+      "phase": "3 Explore mesh recipes",
+      "title": "Launch mesh-only topology perturbation sweep",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 2 h meshing",
+      "wall_cap_hours": 2,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/topology_meshes.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/topology_meshes.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T10"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T12",
+      "phase": "3 Explore mesh recipes",
+      "title": "Analyze mesh stability and shortlist recipes",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2\u20133 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/topology_meshes/summary.json",
+        "studies/adaptive_topology/mesh_shortlist.json"
+      ],
+      "acceptance": [
+        {
+          "id": "quality_and_resolution",
+          "description": "Local mesh/layer/CAD conformity and raw quality evidence are independently assessed."
+        },
+        {
+          "id": "shortlist",
+          "description": "At most two defensible recipes chosen without aerodynamic-score selection; original data retained."
+        },
+        {
+          "id": "go_no_go",
+          "description": "A viable bounded paired study exists or the task explicitly blocks."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T11"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T12.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/topology_meshes/summary.json"
+    },
+    {
+      "id": "T13",
+      "phase": "3 Explore mesh recipes",
+      "title": "Prepare paired baseline/candidate evaluations",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "post/topology/paired_gain.py",
+        "post/test_topology_paired_gain.py",
+        "studies/adaptive_topology/paired_gain.json"
+      ],
+      "acceptance": [
+        {
+          "id": "matched_pairs",
+          "description": "Every comparison pairs base and candidate under identical declared recipe/branch/policy."
+        },
+        {
+          "id": "gain_uncertainty",
+          "description": "Model offsets, noise, missing pairs and sign disagreements cannot manufacture gains."
+        },
+        {
+          "id": "bounded_study",
+          "description": "<=12 evaluations and six-hour limits, explicit checkpoint/adjoint/collection plan."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T12"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T13.md"
+    },
+    {
+      "id": "T14",
+      "phase": "3 Explore mesh recipes",
+      "title": "Launch paired mesh-recipe CFD study",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 6 h CFD",
+      "wall_cap_hours": 6,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/paired_gain.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/paired_gain.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T13"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T15",
+      "phase": "3 Explore mesh recipes",
+      "title": "Choose a locally reliable working mesh policy",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "3\u20134 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/paired_gain/summary.json",
+        "studies/adaptive_topology/stabilization_policy.json"
+      ],
+      "acceptance": [
+        {
+          "id": "paired_gain_reliable",
+          "description": "Required comparable pairs meet frozen uncertainty/discrepancy criteria or block."
+        },
+        {
+          "id": "recipe_justified",
+          "description": "Working recipe selected by resolution and stability, with all rejected evidence preserved."
+        },
+        {
+          "id": "local_scope",
+          "description": "Validity neighbourhood, transition triggers and historical-reference distinction are explicit."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T14"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T15.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/paired_gain/summary.json"
+    },
+    {
+      "id": "T16",
+      "phase": "4 Adaptive recovery controller",
+      "title": "Implement the pure recovery and trust controller",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "4\u20136 h agent",
+      "expected_files": [
+        "post/topology/controller.py",
+        "post/test_topology_controller.py",
+        "logs/analysis/adaptive_topology/controller_replay.json"
+      ],
+      "acceptance": [
+        {
+          "id": "state_machine",
+          "description": "Transitions, diagnosis, no-progress handling and total budgets are deterministic and tested."
+        },
+        {
+          "id": "c1_regression",
+          "description": "c1 expansion is suppressed; known cliffs enter recovery without discarding accepted evidence."
+        },
+        {
+          "id": "trust_separation",
+          "description": "Candidate acceptance and trust expansion are distinct, including meaningful prediction/utilization/noise checks."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T15"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T16.md"
+    },
+    {
+      "id": "T17",
+      "phase": "4 Adaptive recovery controller",
+      "title": "Integrate transactional recovery into the workflows",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "5\u20138 h agent",
+      "expected_files": [
+        "post/topology/rebase.py",
+        "post/test_topology_rebase.py",
+        "iterative_joint_workflow.sh",
+        "robust_validation_workflow.sh"
+      ],
+      "acceptance": [
+        {
+          "id": "transactional_rebase",
+          "description": "Every failure point preserves/restores the preceding valid primary checkpoint and cumulative fairness."
+        },
+        {
+          "id": "workflow_contract",
+          "description": "Opt-in adaptive path uses the pure controller and persisted event budgets; original baseline path remains supported."
+        },
+        {
+          "id": "new_seed_identity",
+          "description": "Validated working checkpoints can resume without resetting engineering limits or confusing recipe offsets with gains."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T16"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T17.md"
+    },
+    {
+      "id": "T18",
+      "phase": "4 Adaptive recovery controller",
+      "title": "Exercise workflow failures, interruption and restart locally",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "high",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "post/test_topology_workflow.py",
+        "logs/analysis/adaptive_topology/integration_tests.json"
+      ],
+      "acceptance": [
+        {
+          "id": "real_wiring",
+          "description": "Tests exercise workflow adapters and report plumbing, not just copies of pure functions."
+        },
+        {
+          "id": "restart_failures",
+          "description": "Interruption/adjoint/state/cap/timeout failures cannot promote invalid fields or reset fairness."
+        },
+        {
+          "id": "compatibility",
+          "description": "Planned stops, legacy baseline path and intentionally versioned reports retain required behavior."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T17"
+      ],
+      "model_rationale": "Implementation against a detailed interface and explicit regression cases.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T18.md"
+    },
+    {
+      "id": "T19",
+      "phase": "4 Adaptive recovery controller",
+      "title": "Independently review implementation and prepare the pilot",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/prepilot_review.json",
+        "studies/adaptive_topology/pilot.json"
+      ],
+      "acceptance": [
+        {
+          "id": "independent_review",
+          "description": "No unresolved critical correctness, rollback, provenance or resource defects."
+        },
+        {
+          "id": "pilot_frozen",
+          "description": "Baseline, real cliff recovery and one bounded cycle have explicit success/failure metrics and budgets."
+        },
+        {
+          "id": "dry_run",
+          "description": "Launcher dry-run/seed checks pass without starting a solver."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T18"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T19.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/prepilot_review.json"
+    },
+    {
+      "id": "T20",
+      "phase": "5 Demonstrate recovery",
+      "title": "Launch baseline, topology-recovery challenge and one-cycle pilot",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 12 h CFD",
+      "wall_cap_hours": 12,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/pilot.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/pilot.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T19"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T21",
+      "phase": "5 Demonstrate recovery",
+      "title": "Analyze the adaptive pilot and decide continuation readiness",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3\u20134 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/pilot/summary.json",
+        "studies/adaptive_topology/pilot_ready.json"
+      ],
+      "acceptance": [
+        {
+          "id": "recovery_demonstrated",
+          "description": "The real challenge recovered to a qualified numerical model/checkpoint, not only a synthetic replay."
+        },
+        {
+          "id": "checkpoint_valid",
+          "description": "Primary/adjoint/fairness/paired-gain evidence independently passes; no unqualified promotion."
+        },
+        {
+          "id": "go_no_go",
+          "description": "A named working seed is eligible for repeated operation or this task blocks."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T20"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T21.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/pilot/summary.json"
+    },
+    {
+      "id": "T22",
+      "phase": "5 Demonstrate recovery",
+      "title": "Prepare repeated cycles and an interrupted/resumed comparison",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2\u20134 h agent",
+      "expected_files": [
+        "studies/adaptive_topology/restart_cycles.json",
+        "post/test_topology_restart_study.py"
+      ],
+      "acceptance": [
+        {
+          "id": "comparison_isolated",
+          "description": "Only identified study-owned validation is interrupted; uninterrupted/resumed cases have matching inputs."
+        },
+        {
+          "id": "three_cycles",
+          "description": "Three bounded cycles, recovery/event budget and fairness/seed lineage are explicit."
+        },
+        {
+          "id": "resume_tested",
+          "description": "Dry-run and negative tests prove the resume source is verified and interrupted evidence retained."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T21"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T22.md"
+    },
+    {
+      "id": "T23",
+      "phase": "5 Demonstrate recovery",
+      "title": "Launch repeated cycles and the restart comparison",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 12 h CFD",
+      "wall_cap_hours": 12,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/restart_cycles.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/restart_cycles.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T22"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T24",
+      "phase": "5 Demonstrate recovery",
+      "title": "Verify repeated optimization and restart equivalence",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3\u20134 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/restart_cycles/summary.json",
+        "studies/adaptive_topology/campaign_ready.json"
+      ],
+      "acceptance": [
+        {
+          "id": "repeated_operation",
+          "description": "Three required cycles completed with qualified acceptance and stable cumulative constraints."
+        },
+        {
+          "id": "restart_equivalence",
+          "description": "Interrupted/resumed comparison reproduces acceptance and CL within measured declared tolerance."
+        },
+        {
+          "id": "gain_accounting",
+          "description": "Every reported improvement uses a common numerical model or explicitly re-evaluated anchor."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T23"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T24.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/restart_cycles/summary.json"
+    },
+    {
+      "id": "T25",
+      "phase": "6 Validate the lift measurement",
+      "title": "Prepare paired base/best mesh-sensitivity study",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2\u20134 h agent",
+      "expected_files": [
+        "studies/adaptive_topology/paired_refinement.json"
+      ],
+      "acceptance": [
+        {
+          "id": "paired_refinement",
+          "description": "Both baseline and best have matched settings at all three levels, <=6 evaluations."
+        },
+        {
+          "id": "wall_mesh_checks",
+          "description": "Actual main/flap refinement, wall treatment and spatial flow diagnostics are in the manifest."
+        },
+        {
+          "id": "honest_gate",
+          "description": "Gain robustness and uncertainty are explicit without unjustified extrapolation."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T24"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T25.md"
+    },
+    {
+      "id": "T26",
+      "phase": "6 Validate the lift measurement",
+      "title": "Launch paired base/best refinement study",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 6 h CFD",
+      "wall_cap_hours": 6,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/paired_refinement.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/paired_refinement.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T25"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T27",
+      "phase": "6 Validate the lift measurement",
+      "title": "Assess mesh sensitivity of the actual lift improvement",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "3\u20134 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/paired_refinement/summary.json",
+        "studies/adaptive_topology/comparison_policy.json"
+      ],
+      "acceptance": [
+        {
+          "id": "gain_robustness",
+          "description": "Improvement survives credible paired resolutions within the declared uncertainty/sensitivity limits."
+        },
+        {
+          "id": "physics_diagnostics",
+          "description": "Wall/slot/wake/pressure/separation differences are checked and limitations explicit."
+        },
+        {
+          "id": "comparison_policy",
+          "description": "A common final comparison recipe is defined, or the gate blocks."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T26"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T27.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/paired_refinement/summary.json"
+    },
+    {
+      "id": "T28",
+      "phase": "6 Validate the lift measurement",
+      "title": "Prepare branch and incidence-continuation diagnostics",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2\u20134 h agent",
+      "expected_files": [
+        "studies/adaptive_topology/branch_sweep.json"
+      ],
+      "acceptance": [
+        {
+          "id": "branch_design",
+          "description": "Mapped/cold/continuation starts and up/down angle comparisons share numerical model and geometry."
+        },
+        {
+          "id": "bounded_sweep",
+          "description": "<=24 cases, saved per-angle checkpoints and explicit residual/resource caps."
+        },
+        {
+          "id": "unsteady_contingency",
+          "description": "Ambiguous steady behavior cannot be labeled validated CLmax; required follow-up is explicit."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T27"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T28.md"
+    },
+    {
+      "id": "T29",
+      "phase": "6 Validate the lift measurement",
+      "title": "Launch branch and angle-continuation study",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 12 h CFD",
+      "wall_cap_hours": 12,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/branch_sweep.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/branch_sweep.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T28"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T30",
+      "phase": "6 Validate the lift measurement",
+      "title": "Assess branch dependence and the usable lift envelope",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/branch_sweep/summary.json",
+        "studies/adaptive_topology/branch_policy.json"
+      ],
+      "acceptance": [
+        {
+          "id": "branch_evidence",
+          "description": "Converged branches and unfinished transients are distinguished using raw histories and state diagnostics."
+        },
+        {
+          "id": "usable_envelope",
+          "description": "A branch-qualified operating envelope and slope uncertainty are supported by evidence."
+        },
+        {
+          "id": "go_no_go",
+          "description": "Multistart has a defensible common policy or this gate blocks pending additional validation."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T29"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T30.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/branch_sweep/summary.json"
+    },
+    {
+      "id": "T31",
+      "phase": "7 Bounded lift maximization",
+      "title": "Prepare multiple starts under the verified adaptive policy",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "high",
+      "estimate": "2\u20134 h agent",
+      "expected_files": [
+        "studies/adaptive_topology/multistart.json"
+      ],
+      "acceptance": [
+        {
+          "id": "starts_qualified",
+          "description": "<=3 justified feasible starts with declared branch initialization and invariant fairness."
+        },
+        {
+          "id": "campaign_bounded",
+          "description": "<=3 cycles/start, <=3 majors/cycle, total recovery/time/storage caps and restart are explicit."
+        },
+        {
+          "id": "common_final_comparison",
+          "description": "Final candidates and original anchor share the qualified mesh/branch acceptance policy."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T30"
+      ],
+      "model_rationale": "Scientific interpretation or changes with significant numerical consequences.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T31.md"
+    },
+    {
+      "id": "T32",
+      "phase": "7 Bounded lift maximization",
+      "title": "Launch bounded adaptive multistart optimization",
+      "kind": "job",
+      "model": null,
+      "effort": null,
+      "estimate": "Launch minutes; up to 12 h CFD",
+      "wall_cap_hours": 12,
+      "command": [
+        "python3",
+        "migration/launch_topology_study.py",
+        "--study",
+        "studies/adaptive_topology/multistart.json",
+        "--label",
+        "{label}",
+        "--record",
+        "{record}"
+      ],
+      "requires_files": [
+        "migration/launch_topology_study.py",
+        "studies/adaptive_topology/multistart.json"
+      ],
+      "accept_exit_codes": [
+        0,
+        4
+      ],
+      "acceptance": [
+        {
+          "id": "execution_complete",
+          "description": "Matching detached job monitor finished within recorded limits, permitted diagnostic exit, no OOM; following analysis owns scientific acceptance."
+        }
+      ],
+      "depends_on": [
+        "T31"
+      ],
+      "model_rationale": "Deterministic launch; no LLM needed."
+    },
+    {
+      "id": "T33",
+      "phase": "7 Bounded lift maximization",
+      "title": "Compare final designs and state the achieved optimum scope",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/multistart/summary.json",
+        "logs/analysis/adaptive_topology/best_design.json"
+      ],
+      "acceptance": [
+        {
+          "id": "all_starts_accounted",
+          "description": "Every planned start has a completed, interpretable result or completion blocks."
+        },
+        {
+          "id": "best_design_valid",
+          "description": "Best candidate's primary/adjoint/constraints/gain and common-model comparison independently pass."
+        },
+        {
+          "id": "claim_scope",
+          "description": "No global/physical maximum claim; uncertainty, stationarity/termination and total cost are explicit."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T32"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T33.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/multistart/summary.json"
+    },
+    {
+      "id": "T34",
+      "phase": "8 Package and hand off",
+      "title": "Package the validated optimizer workflow and restart capsule",
+      "kind": "agent",
+      "model": "sonnet",
+      "effort": "high",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/release_manifest.json",
+        "docs/ADAPTIVE_TOPOLOGY_USAGE.md"
+      ],
+      "acceptance": [
+        {
+          "id": "portable_checkpoint",
+          "description": "New bundle round-trips with exact primary/mesh/metadata/fairness identity."
+        },
+        {
+          "id": "package_scope",
+          "description": "No forbidden caches/credentials/large images or overwritten historical bundles; size reported."
+        },
+        {
+          "id": "handoff_complete",
+          "description": "Another session can run/resume/analyze from documented artifacts without conversation history."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T33"
+      ],
+      "model_rationale": "Implementation against a detailed interface and explicit regression cases.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T34.md"
+    },
+    {
+      "id": "T35",
+      "phase": "8 Package and hand off",
+      "title": "Independent final acceptance audit",
+      "kind": "agent",
+      "model": "opus",
+      "effort": "xhigh",
+      "estimate": "3\u20135 h agent",
+      "expected_files": [
+        "logs/analysis/adaptive_topology/final_acceptance.json"
+      ],
+      "acceptance": [
+        {
+          "id": "final_source_qualified",
+          "description": "Mandatory scientific evidence applies to the final source/image/policy; later changes are accounted for."
+        },
+        {
+          "id": "independent_acceptance",
+          "description": "Code, numerical gates and portable restart pass independent verification with no mandatory gaps."
+        },
+        {
+          "id": "honest_delivery",
+          "description": "Final matrix states achieved local optimization capability and remaining physical limitations accurately."
+        }
+      ],
+      "project_checks": true,
+      "depends_on": [
+        "T34"
+      ],
+      "model_rationale": "Coupled numerical reasoning, independent scientific audit or critical controller/state design.",
+      "prompt_file": "tasks/adaptive_topology/prompts/T35.md",
+      "scientific_gate": "logs/analysis/adaptive_topology/final_acceptance.json"
+    }
+  ]
+}

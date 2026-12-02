@@ -1,0 +1,1936 @@
+{
+  "generator": "two_continuous_body_fitted_ogrids_v1",
+  "topology": {
+    "structured_zones": 2,
+    "structured_zone_names": [
+      "main_ogrid",
+      "flap_ogrid"
+    ],
+    "periodic_circumferential": true,
+    "conformal_outer_core_interface": true,
+    "outer_core": "unstructured_quadrilateral",
+    "overset": false,
+    "ami": false
+  },
+  "radial_cells": 22,
+  "radial_growth_ratio": 1.22,
+  "configured_radial_growth_ratio": 1.22,
+  "outer_offset_m": 0.012,
+  "requested_outer_offset_m": 0.012,
+  "outer_offset_adapted": false,
+  "outer_ring_clearance_m": 0.008087884437724154,
+  "minimum_first_cell_height_m": {
+    "main": 3.3665949708159374e-05,
+    "flap": 3.366594970808655e-05
+  },
+  "wall_intervals": {
+    "main": 281,
+    "flap": 181
+  },
+  "structured_quad_cells": {
+    "main": 6182,
+    "flap": 3982
+  },
+  "core_geometry": {
+    "interface_point_counts": {
+      "main": 281,
+      "flap": 181
+    },
+    "interface_curve_counts": {
+      "main": 281,
+      "flap": 181
+    },
+    "outer_curve_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "full_quad_core": true,
+    "interface_subdivision": 2
+  }
+}
+Info    : Running 'gmsh /work/logs/body_fitted_mesh_current/body_fitted_core.geo -2 -nt 1 -format msh2 -o /work/logs/body_fitted_mesh_current/body_fitted_core.msh' [Gmsh 4.12.1, 1 node, max. 1 thread]
+Info    : Started on Sun Aug 30 18:29:47 2026
+Info    : Reading '/work/logs/body_fitted_mesh_current/body_fitted_core.geo'...
+Info    : Meshing 1D...
+Info    : [  0%] Meshing curve 1 (Line)
+Info    : [ 10%] Meshing curve 2 (Line)
+Info    : [ 10%] Meshing curve 3 (Line)
+Info    : [ 10%] Meshing curve 4 (Line)
+Info    : [ 10%] Meshing curve 5 (Line)
+Info    : [ 10%] Meshing curve 6 (Line)
+Info    : [ 10%] Meshing curve 7 (Line)
+Info    : [ 10%] Meshing curve 8 (Line)
+Info    : [ 10%] Meshing curve 9 (Line)
+Info    : [ 10%] Meshing curve 10 (Line)
+Info    : [ 10%] Meshing curve 11 (Line)
+Info    : [ 10%] Meshing curve 12 (Line)
+Info    : [ 10%] Meshing curve 13 (Line)
+Info    : [ 10%] Meshing curve 14 (Line)
+Info    : [ 10%] Meshing curve 15 (Line)
+Info    : [ 10%] Meshing curve 16 (Line)
+Info    : [ 10%] Meshing curve 17 (Line)
+Info    : [ 10%] Meshing curve 18 (Line)
+Info    : [ 10%] Meshing curve 19 (Line)
+Info    : [ 10%] Meshing curve 20 (Line)
+Info    : [ 10%] Meshing curve 21 (Line)
+Info    : [ 10%] Meshing curve 22 (Line)
+Info    : [ 10%] Meshing curve 23 (Line)
+Info    : [ 10%] Meshing curve 24 (Line)
+Info    : [ 10%] Meshing curve 25 (Line)
+Info    : [ 10%] Meshing curve 26 (Line)
+Info    : [ 10%] Meshing curve 27 (Line)
+Info    : [ 10%] Meshing curve 28 (Line)
+Info    : [ 10%] Meshing curve 29 (Line)
+Info    : [ 10%] Meshing curve 30 (Line)
+Info    : [ 10%] Meshing curve 31 (Line)
+Info    : [ 10%] Meshing curve 32 (Line)
+Info    : [ 10%] Meshing curve 33 (Line)
+Info    : [ 10%] Meshing curve 34 (Line)
+Info    : [ 10%] Meshing curve 35 (Line)
+Info    : [ 10%] Meshing curve 36 (Line)
+Info    : [ 10%] Meshing curve 37 (Line)
+Info    : [ 10%] Meshing curve 38 (Line)
+Info    : [ 10%] Meshing curve 39 (Line)
+Info    : [ 10%] Meshing curve 40 (Line)
+Info    : [ 10%] Meshing curve 41 (Line)
+Info    : [ 10%] Meshing curve 42 (Line)
+Info    : [ 10%] Meshing curve 43 (Line)
+Info    : [ 10%] Meshing curve 44 (Line)
+Info    : [ 10%] Meshing curve 45 (Line)
+Info    : [ 10%] Meshing curve 46 (Line)
+Info    : [ 10%] Meshing curve 47 (Line)
+Info    : [ 20%] Meshing curve 48 (Line)
+Info    : [ 20%] Meshing curve 49 (Line)
+Info    : [ 20%] Meshing curve 50 (Line)
+Info    : [ 20%] Meshing curve 51 (Line)
+Info    : [ 20%] Meshing curve 52 (Line)
+Info    : [ 20%] Meshing curve 53 (Line)
+Info    : [ 20%] Meshing curve 54 (Line)
+Info    : [ 20%] Meshing curve 55 (Line)
+Info    : [ 20%] Meshing curve 56 (Line)
+Info    : [ 20%] Meshing curve 57 (Line)
+Info    : [ 20%] Meshing curve 58 (Line)
+Info    : [ 20%] Meshing curve 59 (Line)
+Info    : [ 20%] Meshing curve 60 (Line)
+Info    : [ 20%] Meshing curve 61 (Line)
+Info    : [ 20%] Meshing curve 62 (Line)
+Info    : [ 20%] Meshing curve 63 (Line)
+Info    : [ 20%] Meshing curve 64 (Line)
+Info    : [ 20%] Meshing curve 65 (Line)
+Info    : [ 20%] Meshing curve 66 (Line)
+Info    : [ 20%] Meshing curve 67 (Line)
+Info    : [ 20%] Meshing curve 68 (Line)
+Info    : [ 20%] Meshing curve 69 (Line)
+Info    : [ 20%] Meshing curve 70 (Line)
+Info    : [ 20%] Meshing curve 71 (Line)
+Info    : [ 20%] Meshing curve 72 (Line)
+Info    : [ 20%] Meshing curve 73 (Line)
+Info    : [ 20%] Meshing curve 74 (Line)
+Info    : [ 20%] Meshing curve 75 (Line)
+Info    : [ 20%] Meshing curve 76 (Line)
+Info    : [ 20%] Meshing curve 77 (Line)
+Info    : [ 20%] Meshing curve 78 (Line)
+Info    : [ 20%] Meshing curve 79 (Line)
+Info    : [ 20%] Meshing curve 80 (Line)
+Info    : [ 20%] Meshing curve 81 (Line)
+Info    : [ 20%] Meshing curve 82 (Line)
+Info    : [ 20%] Meshing curve 83 (Line)
+Info    : [ 20%] Meshing curve 84 (Line)
+Info    : [ 20%] Meshing curve 85 (Line)
+Info    : [ 20%] Meshing curve 86 (Line)
+Info    : [ 20%] Meshing curve 87 (Line)
+Info    : [ 20%] Meshing curve 88 (Line)
+Info    : [ 20%] Meshing curve 89 (Line)
+Info    : [ 20%] Meshing curve 90 (Line)
+Info    : [ 20%] Meshing curve 91 (Line)
+Info    : [ 20%] Meshing curve 92 (Line)
+Info    : [ 20%] Meshing curve 93 (Line)
+Info    : [ 20%] Meshing curve 94 (Line)
+Info    : [ 30%] Meshing curve 95 (Line)
+Info    : [ 30%] Meshing curve 96 (Line)
+Info    : [ 30%] Meshing curve 97 (Line)
+Info    : [ 30%] Meshing curve 98 (Line)
+Info    : [ 30%] Meshing curve 99 (Line)
+Info    : [ 30%] Meshing curve 100 (Line)
+Info    : [ 30%] Meshing curve 101 (Line)
+Info    : [ 30%] Meshing curve 102 (Line)
+Info    : [ 30%] Meshing curve 103 (Line)
+Info    : [ 30%] Meshing curve 104 (Line)
+Info    : [ 30%] Meshing curve 105 (Line)
+Info    : [ 30%] Meshing curve 106 (Line)
+Info    : [ 30%] Meshing curve 107 (Line)
+Info    : [ 30%] Meshing curve 108 (Line)
+Info    : [ 30%] Meshing curve 109 (Line)
+Info    : [ 30%] Meshing curve 110 (Line)
+Info    : [ 30%] Meshing curve 111 (Line)
+Info    : [ 30%] Meshing curve 112 (Line)
+Info    : [ 30%] Meshing curve 113 (Line)
+Info    : [ 30%] Meshing curve 114 (Line)
+Info    : [ 30%] Meshing curve 115 (Line)
+Info    : [ 30%] Meshing curve 116 (Line)
+Info    : [ 30%] Meshing curve 117 (Line)
+Info    : [ 30%] Meshing curve 118 (Line)
+Info    : [ 30%] Meshing curve 119 (Line)
+Info    : [ 30%] Meshing curve 120 (Line)
+Info    : [ 30%] Meshing curve 121 (Line)
+Info    : [ 30%] Meshing curve 122 (Line)
+Info    : [ 30%] Meshing curve 123 (Line)
+Info    : [ 30%] Meshing curve 124 (Line)
+Info    : [ 30%] Meshing curve 125 (Line)
+Info    : [ 30%] Meshing curve 126 (Line)
+Info    : [ 30%] Meshing curve 127 (Line)
+Info    : [ 30%] Meshing curve 128 (Line)
+Info    : [ 30%] Meshing curve 129 (Line)
+Info    : [ 30%] Meshing curve 130 (Line)
+Info    : [ 30%] Meshing curve 131 (Line)
+Info    : [ 30%] Meshing curve 132 (Line)
+Info    : [ 30%] Meshing curve 133 (Line)
+Info    : [ 30%] Meshing curve 134 (Line)
+Info    : [ 30%] Meshing curve 135 (Line)
+Info    : [ 30%] Meshing curve 136 (Line)
+Info    : [ 30%] Meshing curve 137 (Line)
+Info    : [ 30%] Meshing curve 138 (Line)
+Info    : [ 30%] Meshing curve 139 (Line)
+Info    : [ 30%] Meshing curve 140 (Line)
+Info    : [ 40%] Meshing curve 141 (Line)
+Info    : [ 40%] Meshing curve 142 (Line)
+Info    : [ 40%] Meshing curve 143 (Line)
+Info    : [ 40%] Meshing curve 144 (Line)
+Info    : [ 40%] Meshing curve 145 (Line)
+Info    : [ 40%] Meshing curve 146 (Line)
+Info    : [ 40%] Meshing curve 147 (Line)
+Info    : [ 40%] Meshing curve 148 (Line)
+Info    : [ 40%] Meshing curve 149 (Line)
+Info    : [ 40%] Meshing curve 150 (Line)
+Info    : [ 40%] Meshing curve 151 (Line)
+Info    : [ 40%] Meshing curve 152 (Line)
+Info    : [ 40%] Meshing curve 153 (Line)
+Info    : [ 40%] Meshing curve 154 (Line)
+Info    : [ 40%] Meshing curve 155 (Line)
+Info    : [ 40%] Meshing curve 156 (Line)
+Info    : [ 40%] Meshing curve 157 (Line)
+Info    : [ 40%] Meshing curve 158 (Line)
+Info    : [ 40%] Meshing curve 159 (Line)
+Info    : [ 40%] Meshing curve 160 (Line)
+Info    : [ 40%] Meshing curve 161 (Line)
+Info    : [ 40%] Meshing curve 162 (Line)
+Info    : [ 40%] Meshing curve 163 (Line)
+Info    : [ 40%] Meshing curve 164 (Line)
+Info    : [ 40%] Meshing curve 165 (Line)
+Info    : [ 40%] Meshing curve 166 (Line)
+Info    : [ 40%] Meshing curve 167 (Line)
+Info    : [ 40%] Meshing curve 168 (Line)
+Info    : [ 40%] Meshing curve 169 (Line)
+Info    : [ 40%] Meshing curve 170 (Line)
+Info    : [ 40%] Meshing curve 171 (Line)
+Info    : [ 40%] Meshing curve 172 (Line)
+Info    : [ 40%] Meshing curve 173 (Line)
+Info    : [ 40%] Meshing curve 174 (Line)
+Info    : [ 40%] Meshing curve 175 (Line)
+Info    : [ 40%] Meshing curve 176 (Line)
+Info    : [ 40%] Meshing curve 177 (Line)
+Info    : [ 40%] Meshing curve 178 (Line)
+Info    : [ 40%] Meshing curve 179 (Line)
+Info    : [ 40%] Meshing curve 180 (Line)
+Info    : [ 40%] Meshing curve 181 (Line)
+Info    : [ 40%] Meshing curve 182 (Line)
+Info    : [ 40%] Meshing curve 183 (Line)
+Info    : [ 40%] Meshing curve 184 (Line)
+Info    : [ 40%] Meshing curve 185 (Line)
+Info    : [ 40%] Meshing curve 186 (Line)
+Info    : [ 40%] Meshing curve 187 (Line)
+Info    : [ 50%] Meshing curve 188 (Line)
+Info    : [ 50%] Meshing curve 189 (Line)
+Info    : [ 50%] Meshing curve 190 (Line)
+Info    : [ 50%] Meshing curve 191 (Line)
+Info    : [ 50%] Meshing curve 192 (Line)
+Info    : [ 50%] Meshing curve 193 (Line)
+Info    : [ 50%] Meshing curve 194 (Line)
+Info    : [ 50%] Meshing curve 195 (Line)
+Info    : [ 50%] Meshing curve 196 (Line)
+Info    : [ 50%] Meshing curve 197 (Line)
+Info    : [ 50%] Meshing curve 198 (Line)
+Info    : [ 50%] Meshing curve 199 (Line)
+Info    : [ 50%] Meshing curve 200 (Line)
+Info    : [ 50%] Meshing curve 201 (Line)
+Info    : [ 50%] Meshing curve 202 (Line)
+Info    : [ 50%] Meshing curve 203 (Line)
+Info    : [ 50%] Meshing curve 204 (Line)
+Info    : [ 50%] Meshing curve 205 (Line)
+Info    : [ 50%] Meshing curve 206 (Line)
+Info    : [ 50%] Meshing curve 207 (Line)
+Info    : [ 50%] Meshing curve 208 (Line)
+Info    : [ 50%] Meshing curve 209 (Line)
+Info    : [ 50%] Meshing curve 210 (Line)
+Info    : [ 50%] Meshing curve 211 (Line)
+Info    : [ 50%] Meshing curve 212 (Line)
+Info    : [ 50%] Meshing curve 213 (Line)
+Info    : [ 50%] Meshing curve 214 (Line)
+Info    : [ 50%] Meshing curve 215 (Line)
+Info    : [ 50%] Meshing curve 216 (Line)
+Info    : [ 50%] Meshing curve 217 (Line)
+Info    : [ 50%] Meshing curve 218 (Line)
+Info    : [ 50%] Meshing curve 219 (Line)
+Info    : [ 50%] Meshing curve 220 (Line)
+Info    : [ 50%] Meshing curve 221 (Line)
+Info    : [ 50%] Meshing curve 222 (Line)
+Info    : [ 50%] Meshing curve 223 (Line)
+Info    : [ 50%] Meshing curve 224 (Line)
+Info    : [ 50%] Meshing curve 225 (Line)
+Info    : [ 50%] Meshing curve 226 (Line)
+Info    : [ 50%] Meshing curve 227 (Line)
+Info    : [ 50%] Meshing curve 228 (Line)
+Info    : [ 50%] Meshing curve 229 (Line)
+Info    : [ 50%] Meshing curve 230 (Line)
+Info    : [ 50%] Meshing curve 231 (Line)
+Info    : [ 50%] Meshing curve 232 (Line)
+Info    : [ 50%] Meshing curve 233 (Line)
+Info    : [ 50%] Meshing curve 234 (Line)
+Info    : [ 60%] Meshing curve 235 (Line)
+Info    : [ 60%] Meshing curve 236 (Line)
+Info    : [ 60%] Meshing curve 237 (Line)
+Info    : [ 60%] Meshing curve 238 (Line)
+Info    : [ 60%] Meshing curve 239 (Line)
+Info    : [ 60%] Meshing curve 240 (Line)
+Info    : [ 60%] Meshing curve 241 (Line)
+Info    : [ 60%] Meshing curve 242 (Line)
+Info    : [ 60%] Meshing curve 243 (Line)
+Info    : [ 60%] Meshing curve 244 (Line)
+Info    : [ 60%] Meshing curve 245 (Line)
+Info    : [ 60%] Meshing curve 246 (Line)
+Info    : [ 60%] Meshing curve 247 (Line)
+Info    : [ 60%] Meshing curve 248 (Line)
+Info    : [ 60%] Meshing curve 249 (Line)
+Info    : [ 60%] Meshing curve 250 (Line)
+Info    : [ 60%] Meshing curve 251 (Line)
+Info    : [ 60%] Meshing curve 252 (Line)
+Info    : [ 60%] Meshing curve 253 (Line)
+Info    : [ 60%] Meshing curve 254 (Line)
+Info    : [ 60%] Meshing curve 255 (Line)
+Info    : [ 60%] Meshing curve 256 (Line)
+Info    : [ 60%] Meshing curve 257 (Line)
+Info    : [ 60%] Meshing curve 258 (Line)
+Info    : [ 60%] Meshing curve 259 (Line)
+Info    : [ 60%] Meshing curve 260 (Line)
+Info    : [ 60%] Meshing curve 261 (Line)
+Info    : [ 60%] Meshing curve 262 (Line)
+Info    : [ 60%] Meshing curve 263 (Line)
+Info    : [ 60%] Meshing curve 264 (Line)
+Info    : [ 60%] Meshing curve 265 (Line)
+Info    : [ 60%] Meshing curve 266 (Line)
+Info    : [ 60%] Meshing curve 267 (Line)
+Info    : [ 60%] Meshing curve 268 (Line)
+Info    : [ 60%] Meshing curve 269 (Line)
+Info    : [ 60%] Meshing curve 270 (Line)
+Info    : [ 60%] Meshing curve 271 (Line)
+Info    : [ 60%] Meshing curve 272 (Line)
+Info    : [ 60%] Meshing curve 273 (Line)
+Info    : [ 60%] Meshing curve 274 (Line)
+Info    : [ 60%] Meshing curve 275 (Line)
+Info    : [ 60%] Meshing curve 276 (Line)
+Info    : [ 60%] Meshing curve 277 (Line)
+Info    : [ 60%] Meshing curve 278 (Line)
+Info    : [ 60%] Meshing curve 279 (Line)
+Info    : [ 60%] Meshing curve 280 (Line)
+Info    : [ 70%] Meshing curve 281 (Line)
+Info    : [ 70%] Meshing curve 282 (Line)
+Info    : [ 70%] Meshing curve 283 (Line)
+Info    : [ 70%] Meshing curve 284 (Line)
+Info    : [ 70%] Meshing curve 285 (Line)
+Info    : [ 70%] Meshing curve 286 (Line)
+Info    : [ 70%] Meshing curve 287 (Line)
+Info    : [ 70%] Meshing curve 288 (Line)
+Info    : [ 70%] Meshing curve 289 (Line)
+Info    : [ 70%] Meshing curve 290 (Line)
+Info    : [ 70%] Meshing curve 291 (Line)
+Info    : [ 70%] Meshing curve 292 (Line)
+Info    : [ 70%] Meshing curve 293 (Line)
+Info    : [ 70%] Meshing curve 294 (Line)
+Info    : [ 70%] Meshing curve 295 (Line)
+Info    : [ 70%] Meshing curve 296 (Line)
+Info    : [ 70%] Meshing curve 297 (Line)
+Info    : [ 70%] Meshing curve 298 (Line)
+Info    : [ 70%] Meshing curve 299 (Line)
+Info    : [ 70%] Meshing curve 300 (Line)
+Info    : [ 70%] Meshing curve 301 (Line)
+Info    : [ 70%] Meshing curve 302 (Line)
+Info    : [ 70%] Meshing curve 303 (Line)
+Info    : [ 70%] Meshing curve 304 (Line)
+Info    : [ 70%] Meshing curve 305 (Line)
+Info    : [ 70%] Meshing curve 306 (Line)
+Info    : [ 70%] Meshing curve 307 (Line)
+Info    : [ 70%] Meshing curve 308 (Line)
+Info    : [ 70%] Meshing curve 309 (Line)
+Info    : [ 70%] Meshing curve 310 (Line)
+Info    : [ 70%] Meshing curve 311 (Line)
+Info    : [ 70%] Meshing curve 312 (Line)
+Info    : [ 70%] Meshing curve 313 (Line)
+Info    : [ 70%] Meshing curve 314 (Line)
+Info    : [ 70%] Meshing curve 315 (Line)
+Info    : [ 70%] Meshing curve 316 (Line)
+Info    : [ 70%] Meshing curve 317 (Line)
+Info    : [ 70%] Meshing curve 318 (Line)
+Info    : [ 70%] Meshing curve 319 (Line)
+Info    : [ 70%] Meshing curve 320 (Line)
+Info    : [ 70%] Meshing curve 321 (Line)
+Info    : [ 70%] Meshing curve 322 (Line)
+Info    : [ 70%] Meshing curve 323 (Line)
+Info    : [ 70%] Meshing curve 324 (Line)
+Info    : [ 70%] Meshing curve 325 (Line)
+Info    : [ 70%] Meshing curve 326 (Line)
+Info    : [ 70%] Meshing curve 327 (Line)
+Info    : [ 80%] Meshing curve 328 (Line)
+Info    : [ 80%] Meshing curve 329 (Line)
+Info    : [ 80%] Meshing curve 330 (Line)
+Info    : [ 80%] Meshing curve 331 (Line)
+Info    : [ 80%] Meshing curve 332 (Line)
+Info    : [ 80%] Meshing curve 333 (Line)
+Info    : [ 80%] Meshing curve 334 (Line)
+Info    : [ 80%] Meshing curve 335 (Line)
+Info    : [ 80%] Meshing curve 336 (Line)
+Info    : [ 80%] Meshing curve 337 (Line)
+Info    : [ 80%] Meshing curve 338 (Line)
+Info    : [ 80%] Meshing curve 339 (Line)
+Info    : [ 80%] Meshing curve 340 (Line)
+Info    : [ 80%] Meshing curve 341 (Line)
+Info    : [ 80%] Meshing curve 342 (Line)
+Info    : [ 80%] Meshing curve 343 (Line)
+Info    : [ 80%] Meshing curve 344 (Line)
+Info    : [ 80%] Meshing curve 345 (Line)
+Info    : [ 80%] Meshing curve 346 (Line)
+Info    : [ 80%] Meshing curve 347 (Line)
+Info    : [ 80%] Meshing curve 348 (Line)
+Info    : [ 80%] Meshing curve 349 (Line)
+Info    : [ 80%] Meshing curve 350 (Line)
+Info    : [ 80%] Meshing curve 351 (Line)
+Info    : [ 80%] Meshing curve 352 (Line)
+Info    : [ 80%] Meshing curve 353 (Line)
+Info    : [ 80%] Meshing curve 354 (Line)
+Info    : [ 80%] Meshing curve 355 (Line)
+Info    : [ 80%] Meshing curve 356 (Line)
+Info    : [ 80%] Meshing curve 357 (Line)
+Info    : [ 80%] Meshing curve 358 (Line)
+Info    : [ 80%] Meshing curve 359 (Line)
+Info    : [ 80%] Meshing curve 360 (Line)
+Info    : [ 80%] Meshing curve 361 (Line)
+Info    : [ 80%] Meshing curve 362 (Line)
+Info    : [ 80%] Meshing curve 363 (Line)
+Info    : [ 80%] Meshing curve 364 (Line)
+Info    : [ 80%] Meshing curve 365 (Line)
+Info    : [ 80%] Meshing curve 366 (Line)
+Info    : [ 80%] Meshing curve 367 (Line)
+Info    : [ 80%] Meshing curve 368 (Line)
+Info    : [ 80%] Meshing curve 369 (Line)
+Info    : [ 80%] Meshing curve 370 (Line)
+Info    : [ 80%] Meshing curve 371 (Line)
+Info    : [ 80%] Meshing curve 372 (Line)
+Info    : [ 80%] Meshing curve 373 (Line)
+Info    : [ 90%] Meshing curve 374 (Line)
+Info    : [ 90%] Meshing curve 375 (Line)
+Info    : [ 90%] Meshing curve 376 (Line)
+Info    : [ 90%] Meshing curve 377 (Line)
+Info    : [ 90%] Meshing curve 378 (Line)
+Info    : [ 90%] Meshing curve 379 (Line)
+Info    : [ 90%] Meshing curve 380 (Line)
+Info    : [ 90%] Meshing curve 381 (Line)
+Info    : [ 90%] Meshing curve 382 (Line)
+Info    : [ 90%] Meshing curve 383 (Line)
+Info    : [ 90%] Meshing curve 384 (Line)
+Info    : [ 90%] Meshing curve 385 (Line)
+Info    : [ 90%] Meshing curve 386 (Line)
+Info    : [ 90%] Meshing curve 387 (Line)
+Info    : [ 90%] Meshing curve 388 (Line)
+Info    : [ 90%] Meshing curve 389 (Line)
+Info    : [ 90%] Meshing curve 390 (Line)
+Info    : [ 90%] Meshing curve 391 (Line)
+Info    : [ 90%] Meshing curve 392 (Line)
+Info    : [ 90%] Meshing curve 393 (Line)
+Info    : [ 90%] Meshing curve 394 (Line)
+Info    : [ 90%] Meshing curve 395 (Line)
+Info    : [ 90%] Meshing curve 396 (Line)
+Info    : [ 90%] Meshing curve 397 (Line)
+Info    : [ 90%] Meshing curve 398 (Line)
+Info    : [ 90%] Meshing curve 399 (Line)
+Info    : [ 90%] Meshing curve 400 (Line)
+Info    : [ 90%] Meshing curve 401 (Line)
+Info    : [ 90%] Meshing curve 402 (Line)
+Info    : [ 90%] Meshing curve 403 (Line)
+Info    : [ 90%] Meshing curve 404 (Line)
+Info    : [ 90%] Meshing curve 405 (Line)
+Info    : [ 90%] Meshing curve 406 (Line)
+Info    : [ 90%] Meshing curve 407 (Line)
+Info    : [ 90%] Meshing curve 408 (Line)
+Info    : [ 90%] Meshing curve 409 (Line)
+Info    : [ 90%] Meshing curve 410 (Line)
+Info    : [ 90%] Meshing curve 411 (Line)
+Info    : [ 90%] Meshing curve 412 (Line)
+Info    : [ 90%] Meshing curve 413 (Line)
+Info    : [ 90%] Meshing curve 414 (Line)
+Info    : [ 90%] Meshing curve 415 (Line)
+Info    : [ 90%] Meshing curve 416 (Line)
+Info    : [ 90%] Meshing curve 417 (Line)
+Info    : [ 90%] Meshing curve 418 (Line)
+Info    : [ 90%] Meshing curve 419 (Line)
+Info    : [ 90%] Meshing curve 420 (Line)
+Info    : [100%] Meshing curve 421 (Line)
+Info    : [100%] Meshing curve 422 (Line)
+Info    : [100%] Meshing curve 423 (Line)
+Info    : [100%] Meshing curve 424 (Line)
+Info    : [100%] Meshing curve 425 (Line)
+Info    : [100%] Meshing curve 426 (Line)
+Info    : [100%] Meshing curve 427 (Line)
+Info    : [100%] Meshing curve 428 (Line)
+Info    : [100%] Meshing curve 429 (Line)
+Info    : [100%] Meshing curve 430 (Line)
+Info    : [100%] Meshing curve 431 (Line)
+Info    : [100%] Meshing curve 432 (Line)
+Info    : [100%] Meshing curve 433 (Line)
+Info    : [100%] Meshing curve 434 (Line)
+Info    : [100%] Meshing curve 435 (Line)
+Info    : [100%] Meshing curve 436 (Line)
+Info    : [100%] Meshing curve 437 (Line)
+Info    : [100%] Meshing curve 438 (Line)
+Info    : [100%] Meshing curve 439 (Line)
+Info    : [100%] Meshing curve 440 (Line)
+Info    : [100%] Meshing curve 441 (Line)
+Info    : [100%] Meshing curve 442 (Line)
+Info    : [100%] Meshing curve 443 (Line)
+Info    : [100%] Meshing curve 444 (Line)
+Info    : [100%] Meshing curve 445 (Line)
+Info    : [100%] Meshing curve 446 (Line)
+Info    : [100%] Meshing curve 447 (Line)
+Info    : [100%] Meshing curve 448 (Line)
+Info    : [100%] Meshing curve 449 (Line)
+Info    : [100%] Meshing curve 450 (Line)
+Info    : [100%] Meshing curve 451 (Line)
+Info    : [100%] Meshing curve 452 (Line)
+Info    : [100%] Meshing curve 453 (Line)
+Info    : [100%] Meshing curve 454 (Line)
+Info    : [100%] Meshing curve 455 (Line)
+Info    : [100%] Meshing curve 456 (Line)
+Info    : [100%] Meshing curve 457 (Line)
+Info    : [100%] Meshing curve 458 (Line)
+Info    : [100%] Meshing curve 459 (Line)
+Info    : [100%] Meshing curve 460 (Line)
+Info    : [100%] Meshing curve 461 (Line)
+Info    : [100%] Meshing curve 462 (Line)
+Info    : [100%] Meshing curve 463 (Line)
+Info    : [100%] Meshing curve 464 (Line)
+Info    : [100%] Meshing curve 465 (Line)
+Info    : [100%] Meshing curve 466 (Line)
+Info    : Done meshing 1D (Wall 0.0229205s, CPU 0.022699s)
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Frontal-Delaunay)
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Info    : Blossom: 16149 internal 516 closed
+Info    : Blossom recombination completed (Wall 0.340113s, CPU 0.337137s): 5291 quads, 66 triangles, 0 invalid quads, 0 quads with Q < 0.1, avg Q = 0.769828, min Q = 0.22647
+Info    : Blossom recombination completed (Wall 0.214325s, CPU 0.214338s): 21362 quads, 0 triangles, 0 invalid quads, 0 quads with Q < 0.1, avg Q = 0.847592, min Q = 0.281828
+Info    : Done meshing 2D (Wall 0.875832s, CPU 0.867038s)
+Info    : 21877 nodes 22860 elements
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :   462 warnings
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+Info    : Done reading '/work/logs/body_fitted_mesh_current/body_fitted_core.geo'
+Info    : Meshing 2D...
+Info    : Meshing surface 1 (Plane, Frontal-Delaunay)
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Warning : Full-quad recombination only compatible with transfinite meshes if those are performed first
+Info    : Blossom: 16149 internal 516 closed
+Info    : Blossom recombination completed (Wall 0.340537s, CPU 0.340558s): 5291 quads, 66 triangles, 0 invalid quads, 0 quads with Q < 0.1, avg Q = 0.769828, min Q = 0.22647
+Info    : Blossom recombination completed (Wall 0.220161s, CPU 0.220165s): 21362 quads, 0 triangles, 0 invalid quads, 0 quads with Q < 0.1, avg Q = 0.847592, min Q = 0.281828
+Info    : Done meshing 2D (Wall 0.883798s, CPU 0.881839s)
+Info    : 21877 nodes 22860 elements
+Warning : ------------------------------
+Warning : Mesh generation error summary
+Warning :   462 warnings
+Warning :     0 errors
+Warning : Check the full log for details
+Warning : ------------------------------
+Info    : Writing '/work/logs/body_fitted_mesh_current/body_fitted_core.msh'...
+Info    : Done writing '/work/logs/body_fitted_mesh_current/body_fitted_core.msh'
+Info    : Stopped on Sun Aug 30 18:29:49 2026 (From start: Wall 1.89382s, CPU 1.89776s)
+{
+  "generator": "two_continuous_body_fitted_ogrids_v1",
+  "structured_zones": 2,
+  "circumferential_refinement": 2,
+  "interface_node_matches": {
+    "main": 562,
+    "flap": 362
+  },
+  "wall_edges": {
+    "main": 562,
+    "flap": 362
+  },
+  "structured_quad_cells": {
+    "main": 12364,
+    "flap": 7964
+  },
+  "minimum_structured_cell_area_m2": 9.87890920456369e-09,
+  "outer_core_cells": {
+    "triangles": 0,
+    "quadrilaterals": 21362
+  },
+  "total_2d_cells": 41690,
+  "conformal": true,
+  "overset": false,
+  "ami": false
+}
+{
+  "source_2d_nodes": 42205,
+  "extruded_nodes": 84410,
+  "prisms": 0,
+  "hexahedra": 41690,
+  "total_volume_cells": 41690,
+  "inout_faces": 108,
+  "main_faces": 562,
+  "flap_faces": 362
+}
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2506                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _615aae61d7-20250627 OPENFOAM=2506 version=v2506
+Arch   : "LSB;label=32;scalar=64"
+Exec   : gmshToFoam -case /work /work/logs/body_fitted_mesh_current/two_element_body_fitted_3d.msh
+Date   : Aug 30 2026
+Time   : 18:29:55
+Host   : 00aef7d4739a
+PID    : 14958
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Starting to read mesh format at line 2
+Read format version 2.2  ascii 0
+
+Starting to read physical names at line 5
+Physical names:6
+    Surface 1	inout
+    Surface 2	main
+    Surface 3	flap
+    Surface 4	front
+    Surface 5	back
+    Volume 6	fluid
+
+Starting to read points at line 14
+Vertices to be read: 84410
+Vertices read:84410
+
+Starting to read cells at line 84427
+Cells to be read: 126102
+
+Mapping region 1 to Foam patch 0
+Mapping region 2 to Foam patch 1
+Mapping region 3 to Foam patch 2
+Mapping region 4 to Foam patch 3
+Mapping region 5 to Foam patch 4
+Mapping region 6 to Foam cellZone 0
+Cells:
+    total:41690
+    hex  :41690
+    prism:0
+    pyr  :0
+    tet  :0
+
+CellZones:
+Zone	Size
+    0	41690
+
+Patch 0 gets name inout
+Patch 1 gets name main
+Patch 2 gets name flap
+Patch 3 gets name front
+Patch 4 gets name back
+
+--> FOAM Warning : 
+    From Foam::polyMesh::polyMesh(const Foam::IOobject&, Foam::pointField&&, const Foam::cellShapeList&, const Foam::faceListList&, const Foam::wordList&, const Foam::wordList&, const Foam::word&, const Foam::word&, const Foam::wordList&, bool)
+    in file meshes/polyMesh/polyMeshFromShapeMesh.C at line 635
+    Found 84412 undefined faces in mesh; adding to default patch defaultFaces
+Finding faces of patch 0
+Finding faces of patch 1
+Finding faces of patch 2
+Finding faces of patch 3
+Finding faces of patch 4
+
+FaceZones:
+Zone	Size
+
+Writing zone 0 to cellZone fluid and cellSet
+End
+
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2506                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _615aae61d7-20250627 OPENFOAM=2506 version=v2506
+Arch   : "LSB;label=32;scalar=64"
+Exec   : createPatch -case /work -dict /work/mesh/structured/createPatchDict -overwrite
+Date   : Aug 30 2026
+Time   : 18:29:57
+Host   : 00aef7d4739a
+PID    : 14960
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Create mesh for time = 0
+
+Reading "/work/mesh/structured/createPatchDict"
+
+
+
+Adding patches to mesh region0
+
+Adding new patch sym from 
+{
+    type            symmetry;
+    nFaces          0;
+    startFace       0;
+}
+
+
+
+
+Repatching mesh region0
+
+Moving faces from patch front to patch 5
+Moving faces from patch back to patch 5
+Doing topology modification to order faces.
+
+Not synchronising points.
+
+Removing patches with no faces in them.
+
+Removed zero-sized patch front type patch at position 3
+Removed zero-sized patch back type patch at position 4
+
+
+Writing repatched mesh region0 to 0
+
+End
+
+inout: patch
+main: wall
+flap: wall
+sym: symmetry
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2506                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _615aae61d7-20250627 OPENFOAM=2506 version=v2506
+Arch   : "LSB;label=32;scalar=64"
+Exec   : renumberMesh -case /work -overwrite
+Date   : Aug 30 2026
+Time   : 18:29:58
+Host   : 00aef7d4739a
+PID    : 14964
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Create mesh for time = constant
+
+Mesh region0 size: 41690
+Before renumbering
+    band           : 41632
+    profile        : 104897439
+
+Using renumber-method: CuthillMcKee [default]
+
+Reading fields
+
+After renumbering
+    band           : 837
+    profile        : 23537460
+
+Writing mesh to "constant"
+
+Timings:
+    read mesh   : 0.268112872
+    read fields : 0.000180137
+    decompose   : 0
+    cell-cells  : 0
+    renumber    : 0.014139038
+    write       : 0.789665611
+TotalTime = 1.130367619 s
+
+ExecutionTime = 1.13 s  ClockTime = 1 s
+
+End
+
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2506                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _615aae61d7-20250627 OPENFOAM=2506 version=v2506
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -case /work -allGeometry -allTopology
+Date   : Aug 30 2026
+Time   : 18:29:59
+Host   : 00aef7d4739a
+PID    : 14966
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+--> FOAM Warning : 
+    From static Foam::instantList Foam::timeSelector::select0(Foam::Time&, const Foam::argList&)
+    in file db/Time/timeSelector.C at line 284
+    No time specified or available, selecting 'constant'
+Create mesh for time = constant
+
+Check mesh...
+    Enabling all (cell, face, edge, point) topology checks.
+    Enabling all geometry checks.
+
+Time = constant
+
+Mesh stats 
+    points:           84410
+    internal points:  0
+    edges:            209997
+    internal edges:   41173
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  41173
+    faces:            167276
+    internal faces:   82864
+    cells:            41690
+    faces per cell:   6
+    boundary patches: 4
+    point zones:      0
+    face zones:       0
+    cell zones:       1
+
+Overall number of cells of each type:
+    hexahedra:     41690
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 4 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    inout               108      216      ok (non-closed singly connected)   (-8 -6 0) (12 6 0.1)
+    main                562      1124     ok (non-closed singly connected)   (-6.2342851462e-05 -0.0286257645562 0) (0.800067051163 0.102309562552 0.1)
+    flap                362      724      ok (non-closed singly connected)   (0.76731809092 -0.186396696434 0) (1.05063556485 -0.0270926628059 0.1)
+    sym                 83380    84410    ok (non-closed singly connected)   (-8 -6 0) (12 6 0.1)
+    ".*"                84412    84410    ok (closed singly connected)       (-8 -6 0) (12 6 0.1)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    fluid               41690        84410        23.9931902528 (-8 -6 0) (12 6 0.1)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-8 -6 0) (12 6 0.1)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (1.89987365819e-20 1.17279590923e-19 2.4232410756e-16) OK.
+ ***High aspect ratio cells found, Max aspect ratio: 4147.84455586, number of cells 5298
+  <<Writing 5298 cells with high aspect ratio to set highAspectRatioCells
+    Minimum face area = 9.87890906342e-09. Maximum face area = 0.544235485089.  Face area magnitudes OK.
+    Min volume = 9.87890906345e-10. Max volume = 0.0544235485089.  Total volume = 23.9931902528.  Cell volumes OK.
+    Mesh non-orthogonality Max: 45.3612964979 average: 6.10875802571
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.38959857375 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 2.5100625094e-05 0.973729174176 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0 average: 2.56725230866e-35
+ ***Cells with small determinant (< 0.001) found, number of cells: 41690
+  <<Writing 41690 under-determined cells to set underdeterminedCells
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.169311489157 average: 0.47187687086
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.14774641026 average: 0.876614665944
+    Face volume ratio check OK.
+
+Failed 2 mesh checks.
+
+End
+
+{
+  "valid": true,
+  "errors": [],
+  "physical_names": [
+    "back",
+    "flap",
+    "fluid",
+    "front",
+    "inout",
+    "main"
+  ],
+  "gmsh_elements": {
+    "quadrilateral": 84412,
+    "hexahedron": 41690,
+    "volume_cells": 41690
+  },
+  "openfoam_patches": {
+    "inout": {
+      "type": "patch",
+      "nFaces": 108
+    },
+    "main": {
+      "type": "wall",
+      "nFaces": 562
+    },
+    "flap": {
+      "type": "wall",
+      "nFaces": 362
+    },
+    "sym": {
+      "type": "symmetry",
+      "nFaces": 83380
+    }
+  },
+  "multiblock_topology": null,
+  "body_fitted_topology": {
+    "generator": "two_continuous_body_fitted_ogrids_v1",
+    "structured_zones": 2,
+    "structured_zone_names": [
+      "main_ogrid",
+      "flap_ogrid"
+    ],
+    "periodic_circumferential": true,
+    "conformal_outer_core_interface": true,
+    "outer_core": "unstructured_quadrilateral",
+    "overset": false,
+    "ami": false,
+    "radial_cells": 22,
+    "wall_intervals": {
+      "main": 281,
+      "flap": 181
+    },
+    "outer_ring_clearance_m": 0.008087884437724154,
+    "minimum_first_cell_height_m": {
+      "main": 3.3665949708159374e-05,
+      "flap": 3.366594970808655e-05
+    },
+    "interface_node_matches": {
+      "main": 562,
+      "flap": 362
+    },
+    "circumferential_refinement": 2,
+    "structured_quad_cells": {
+      "main": 12364,
+      "flap": 7964
+    },
+    "outer_core_cells": {
+      "triangles": 0,
+      "quadrilaterals": 21362
+    },
+    "total_2d_cells": 41690
+  },
+  "openfoam_quality": {
+    "raw_mesh_ok": false,
+    "max_aspect_ratio": 4147.84455586,
+    "max_non_orthogonality_deg": 45.3612964979,
+    "max_skewness": 2.38959857375,
+    "minimum_volume_m3": 9.87890906345e-10,
+    "failed_checks": 2,
+    "fluid_cell_zone_cells": 41690
+  },
+  "quality_limits": {
+    "max_aspect_ratio": 5000.0,
+    "max_non_orthogonality_deg": 70.0,
+    "max_skewness": 4.0,
+    "minimum_volume_m3": 1e-15
+  }
+}

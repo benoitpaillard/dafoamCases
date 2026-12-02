@@ -1,0 +1,78 @@
+{
+  "candidate_iteration": "5",
+  "optimizer_cl": 3.4780096653,
+  "cold_start": {
+    "samples_printed": 0,
+    "last_cl": null,
+    "last_window_std": null,
+    "last_window_slope": null,
+    "criteria_satisfied": false,
+    "reached_end_time": false
+  },
+  "strict_residual": {
+    "criteria_satisfied": false,
+    "minimal_residual": null,
+    "convergence_basis": null,
+    "force_stability": {
+      "satisfied": false,
+      "required_scenarios": 2,
+      "window": 8,
+      "relative_range_limit": 0.0005,
+      "relative_slope_limit": 0.0001,
+      "continuity_limit": 1e-06,
+      "field_residual_limit": 1e-05,
+      "scenarios": [
+        {
+          "samples": 8,
+          "last_cl": 3.29228542472,
+          "relative_range": 0.003884066725543756,
+          "relative_slope_per_sample": 0.000554833309487617,
+          "reached_end_time": true,
+          "continuity_error": 1.47617800518e-06,
+          "field_initial_residuals": {
+            "U0": 1.97449274156e-06,
+            "U1": 2.56623514117e-06,
+            "he": 3.44522656409e-06,
+            "p": 2.7125127057e-06,
+            "nuTilda": 2.33856044353e-05
+          },
+          "satisfied": false
+        }
+      ]
+    }
+  },
+  "cold_force_stable": false,
+  "strict_converged": false,
+  "cold_strict_cl_delta": null,
+  "cold_strict_cl_consistent": false,
+  "separation_checks": {
+    "main": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    },
+    "flap": {
+      "cold": null,
+      "strict": null,
+      "limit": null,
+      "available": false,
+      "satisfied": false
+    }
+  },
+  "separation_satisfied": true,
+  "stall_slope_check": {
+    "value": null,
+    "limit": null,
+    "available": false,
+    "satisfied": true
+  },
+  "stall_slope_satisfied": true,
+  "validated": false,
+  "validated_cl": null,
+  "validation_tier": "screening",
+  "screening_passed": false,
+  "screening_cl": null,
+  "restartable": false
+}

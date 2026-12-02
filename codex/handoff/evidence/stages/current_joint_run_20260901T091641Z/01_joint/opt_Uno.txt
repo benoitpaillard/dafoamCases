@@ -1,0 +1,76 @@
+Automatically picked the filtersqp preset
+Original model Python model
+28 variables, 119 constraints (0 equality, 119 inequality)
+Problem type: NLP
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Iterations
+ Major  Minor  Penalty   Radius    Phase |BFGS|  |BFGS|  ||Step||  Objective  Infeas    Statio    Compl     Status        
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 0      -      -         1.00e-01  OPT   0       -       -         -3.395e+00 0.00e+00  1.61e-01  0.00e+00  initial point 
+ 1      1      -         1.00e-01  OPT   1       -       1.00e-01  -3.314e+00 5.52e-01  -         -         ✘ (current)   
+ -      2      -         5.00e-02  OPT   2       -       5.00e-02  -3.421e+00 0.00e+00  1.45e-01  0.00e+00  ✔ (f-type)    
+ 2      1      -         1.00e-01  OPT   3       -       1.00e-01  -3.442e+00 1.08e-02  6.06e-01  4.82e-19  ✔ (f-type)    
+ 3      1      -         2.00e-01  OPT   4       -       1.50e-01  -3.478e+00 4.44e-16  9.88e-02  1.94e-19  ✔ (f-type)    
+ 4      1      -         2.00e-01  OPT   5       -       6.35e-03  -3.478e+00 8.88e-16  1.39e-02  1.37e-19  ✔ (f-type)    
+ 5      1      -         2.00e-01  OPT   -       -       5.24e-03  -          -         -         -         eval. error   
+ -      2      -         1.00e-01  OPT   -       -       5.24e-03  -          -         -         -         eval. error   
+ -      3      -         5.00e-02  OPT   -       -       5.24e-03  -          -         -         -         eval. error   
+ -      4      -         2.50e-02  OPT   -       -       5.24e-03  -          -         -         -         eval. error   
+ -      5      -         1.25e-02  OPT   -       -       5.24e-03  -          -         -         -         eval. error   
+ -      6      -         6.25e-03  OPT   -       -       5.24e-03  -          -         -         -         eval. error   
+ -      7      -         3.13e-03  OPT   -       -       3.13e-03  -          -         -         -         eval. error   
+ -      8      -         1.56e-03  OPT   -       -       1.56e-03  -          -         -         -         eval. error   
+ -      9      -         7.81e-04  OPT   -       -       7.81e-04  -          -         -         -         eval. error   
+ -      10     -         3.91e-04  OPT   -       -       3.91e-04  -          -         -         -         eval. error   
+ -      11     -         1.95e-04  OPT   -       -       1.95e-04  -          -         -         -         eval. error   
+ -      12     -         9.77e-05  OPT   -       -       9.77e-05  -          -         -         -         eval. error   
+ -      13     -         4.88e-05  OPT   -       -       4.88e-05  -          -         -         -         eval. error   
+ -      14     -         2.44e-05  OPT   -       -       2.44e-05  -          -         -         -         eval. error   
+ -      15     -         1.22e-05  OPT   -       -       1.22e-05  -          -         -         -         eval. error   
+ -      16     -         6.10e-06  OPT   -       -       6.10e-06  -          -         -         -         eval. error   
+ -      17     -         3.05e-06  OPT   -       -       3.05e-06  -          -         -         -         eval. error   
+ -      18     -         1.53e-06  OPT   -       -       1.53e-06  -          -         -         -         eval. error   
+ -      19     -         7.63e-07  OPT   -       -       7.63e-07  -          -         -         -         eval. error   
+ -      20     -         3.81e-07  OPT   -       -       3.81e-07  -          -         -         -         eval. error   
+ -      21     -         1.91e-07  OPT   -       -       1.91e-07  -          -         -         -         eval. error   
+ -      22     -         9.54e-08  OPT   -       -       9.54e-08  -          -         -         -         eval. error   
+ -      23     -         4.77e-08  OPT   -       -       4.77e-08  -          -         -         -         eval. error   
+ -      24     -         2.38e-08  OPT   -       -       2.38e-08  -          -         -         -         eval. error   
+ -      25     -         1.19e-08  OPT   -       -       1.19e-08  -          -         -         -         eval. error   
+ -      26     -         5.96e-09  OPT   -       -       5.96e-09  -          -         -         -         eval. error   
+ -      27     -         2.98e-09  OPT   -       -       2.98e-09  -          -         -         -         eval. error   
+ -      28     -         1.49e-09  OPT   -       -       1.49e-09  -          -         -         -         eval. error   
+ -      29     -         7.45e-10  OPT   -       -       7.45e-10  -          -         -         -         eval. error   
+ -      30     -         3.73e-10  OPT   -       -       3.73e-10  -          -         -         -         eval. error   
+ -      31     -         1.86e-10  OPT   -       -       1.86e-10  -          -         -         -         eval. error   
+ -      32     -         9.31e-11  OPT   -       -       9.31e-11  -          -         -         -         eval. error   
+ -      33     -         4.66e-11  OPT   -       -       4.66e-11  -          -         -         -         eval. error   
+ -      34     -         2.33e-11  OPT   -       -       2.33e-11  -          -         -         -         eval. error   
+ -      35     -         1.16e-11  OPT   -       -       1.16e-11  -          -         -         -         eval. error   
+ -      36     -         5.82e-12  OPT   -       -       5.82e-12  -          -         -         -         eval. error   
+ -      37     -         2.91e-12  OPT   -       -       2.91e-12  -          -         -         -         eval. error   
+ -      38     -         1.46e-12  OPT   -       -       1.46e-12  -          -         -         -         eval. error   
+ -      -      -         -         -     -       -       -         -          -         -         -         Small radius  
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Iterations
+ Major  Minor  Penalty   Radius    Phase |BFGS|  |BFGS|  ||Step||  Objective  Infeas    Statio    Compl     Status        
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Uno 2.8.0 (TR Fletcher-filter restoration inequality-constrained SQP method with L-BFGS Hessian and no inertia correction)
+Tue Sep  1 09:38:16 2026
+────────────────────────────────────────
+Optimization status:			Algorithmic error
+Solution status:			Suboptimal point
+Objective value:			-3.47801
+Primal feasibility:			8.881784e-16
+┌ Stationarity residual:		0.01386797
+│ Primal feasibility:			8.881784e-16
+└ Complementarity residual:		1.374652e-19
+CPU time:				1067.324s
+Iterations:				5
+Objective evaluations:			6
+Constraints evaluations:		6
+Objective gradient evaluations:		6
+Jacobian evaluations:			6
+Hessian evaluations:			0
+Number of subproblems solved:		43

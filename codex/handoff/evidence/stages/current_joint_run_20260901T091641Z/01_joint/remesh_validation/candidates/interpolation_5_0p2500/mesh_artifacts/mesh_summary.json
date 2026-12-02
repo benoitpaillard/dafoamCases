@@ -1,0 +1,88 @@
+{
+  "valid": true,
+  "errors": [],
+  "physical_names": [
+    "back",
+    "flap",
+    "fluid",
+    "front",
+    "inout",
+    "main"
+  ],
+  "gmsh_elements": {
+    "quadrilateral": 83996,
+    "hexahedron": 41482,
+    "volume_cells": 41482
+  },
+  "openfoam_patches": {
+    "inout": {
+      "type": "patch",
+      "nFaces": 108
+    },
+    "main": {
+      "type": "wall",
+      "nFaces": 562
+    },
+    "flap": {
+      "type": "wall",
+      "nFaces": 362
+    },
+    "sym": {
+      "type": "symmetry",
+      "nFaces": 82964
+    }
+  },
+  "multiblock_topology": null,
+  "body_fitted_topology": {
+    "generator": "two_continuous_body_fitted_ogrids_v1",
+    "structured_zones": 2,
+    "structured_zone_names": [
+      "main_ogrid",
+      "flap_ogrid"
+    ],
+    "periodic_circumferential": true,
+    "conformal_outer_core_interface": true,
+    "outer_core": "unstructured_quadrilateral",
+    "overset": false,
+    "ami": false,
+    "radial_cells": 22,
+    "wall_intervals": {
+      "main": 281,
+      "flap": 181
+    },
+    "outer_ring_clearance_m": 0.00894356155069986,
+    "minimum_first_cell_height_m": {
+      "main": 3.3665949708129755e-05,
+      "flap": 3.3665949708098585e-05
+    },
+    "interface_node_matches": {
+      "main": 562,
+      "flap": 362
+    },
+    "circumferential_refinement": 2,
+    "structured_quad_cells": {
+      "main": 12364,
+      "flap": 7964
+    },
+    "outer_core_cells": {
+      "triangles": 0,
+      "quadrilaterals": 21154
+    },
+    "total_2d_cells": 41482
+  },
+  "openfoam_quality": {
+    "raw_mesh_ok": false,
+    "max_aspect_ratio": 4206.02779773,
+    "max_non_orthogonality_deg": 46.3068602294,
+    "max_skewness": 2.48289676636,
+    "minimum_volume_m3": 1.01161100074e-09,
+    "failed_checks": 2,
+    "fluid_cell_zone_cells": 41482
+  },
+  "quality_limits": {
+    "max_aspect_ratio": 5000.0,
+    "max_non_orthogonality_deg": 70.0,
+    "max_skewness": 4.0,
+    "minimum_volume_m3": 1e-15
+  }
+}

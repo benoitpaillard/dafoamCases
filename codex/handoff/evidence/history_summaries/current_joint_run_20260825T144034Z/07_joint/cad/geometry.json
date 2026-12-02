@@ -1,0 +1,277 @@
+{
+  "reference_chord_m": 1.0,
+  "final_span_m": 0.1,
+  "operating_aoa_deg": 14.575609474269802,
+  "main": {
+    "profile": "NACA2412",
+    "chord_m": 0.8,
+    "origin_m": [
+      0.0,
+      0.0
+    ],
+    "angle_deg": 0.0,
+    "trailing_edge_thickness_m": 0.0020237247270299998
+  },
+  "flap": {
+    "profile": "NACA2412",
+    "chord_m": 0.32,
+    "origin_m": [
+      0.7620251253847949,
+      -0.05065820786461469
+    ],
+    "angle_deg": -37.710264089655595,
+    "reference_origin_m": [
+      0.76,
+      -0.04
+    ],
+    "reference_angle_deg": -15.0,
+    "trailing_edge_thickness_m": 0.0008203460869807104
+  },
+  "trailing_edge_regularized": true,
+  "ffd_envelope": {
+    "profile_padding_ratio": 0.02,
+    "main_local_bounds_m": [
+      -0.035,
+      0.835,
+      -0.105,
+      0.1636529078474
+    ],
+    "flap_local_bounds_m": [
+      -0.03,
+      0.35,
+      -0.06,
+      0.085213426711886
+    ],
+    "main_min_clearance_m": 0.015999999999999986,
+    "flap_min_clearance_m": 0.006400000000000003,
+    "all_profile_points_embedded": true
+  },
+  "baseline_nearest_vertex_distance_m": 0.031057676221139516,
+  "geometry_source": "preserved_profiles",
+  "shape_reference": {
+    "main_thickness_ratio": [
+      1.7999999999999992,
+      1.750258906242874,
+      1.6930237863639601,
+      1.6281656298803733,
+      1.556455030433148,
+      1.4807888339607655,
+      1.4080329214006637,
+      1.34572933458308,
+      1.2948899817156825,
+      1.2551034573586555,
+      1.2251298535070216,
+      1.2027628415576501,
+      1.185307885225059,
+      1.1701542948152104,
+      1.1548155641596636,
+      1.1374424692855198,
+      1.1182172581912826,
+      1.0978583625783602,
+      1.077012760769706,
+      1.0562093691623067,
+      1.0361331748684062,
+      1.017136066539763,
+      0.9991993142699919,
+      0.9821709039511239,
+      0.9658777735304486,
+      1.800000000000001,
+      1.7502589062428737,
+      1.6930237863639588,
+      1.6281656298803757,
+      1.5564550304331521,
+      1.4807888339607644,
+      1.4080329214006664,
+      1.3457293345830814,
+      1.2948899817156807,
+      1.2551034573586577,
+      1.2251298535070243,
+      1.2027628415576497,
+      1.1853078852250607,
+      1.1701542948152093,
+      1.1548155641596647,
+      1.1374424692855263,
+      1.118217258191283,
+      1.0978583625783602,
+      1.077012760769708,
+      1.0562093691623082,
+      1.0361331748684044,
+      1.0171360665397626,
+      0.9991993142699989,
+      0.9821709039511276,
+      0.9658777735304497
+    ],
+    "main_volume_ratio": [
+      1.3058835854131128
+    ],
+    "flap_thickness_ratio": [
+      0.8535098795096643,
+      0.8415324278357825,
+      0.8736514082795009,
+      1.1325313558233148,
+      1.17487656079997,
+      1.1565056878289035,
+      1.1437684459962105,
+      1.1329418753165326,
+      1.1231147702463977,
+      1.1139237481312028,
+      1.104903247838964,
+      1.0956287158866798,
+      1.0850489709275095,
+      1.0692444760848634,
+      1.0461728719036776,
+      1.0160993925457884,
+      0.9802316057667052,
+      0.939991486938213,
+      1.3304918983267773,
+      1.2792816025272091,
+      1.2360880812224233,
+      1.2012287008514064,
+      1.1748765607999634,
+      1.1565056878289104,
+      1.1437684459962307,
+      1.13294187531652,
+      1.1231147702463915,
+      1.113923748131187,
+      1.1049032478389649,
+      1.0956287158866702,
+      1.0850489709274884,
+      1.0692444760848623,
+      1.046172871903675,
+      1.0160993925457986,
+      0.980231605766745,
+      0.9399914869381847
+    ],
+    "flap_volume_ratio": [
+      1.10637367398495
+    ]
+  },
+  "optimization_lineage": [
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/01_joint/OptView.hst",
+      "exported_utc": "2026-08-24T15:24:47.977676+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 2.214720871507488
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/02_joint/OptView.hst",
+      "exported_utc": "2026-08-24T16:00:49.773003+00:00",
+      "history_iteration": 4,
+      "major_iteration": true,
+      "lift_coefficient": 2.492581469232789
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/03_joint/OptView.hst",
+      "exported_utc": "2026-08-24T16:30:55.566983+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 2.6962726489059836
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/04_joint/OptView.hst",
+      "exported_utc": "2026-08-24T17:45:32.224573+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 2.9164312355364572
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/05_joint/OptView.hst",
+      "exported_utc": "2026-08-24T18:10:56.861801+00:00",
+      "history_iteration": 4,
+      "major_iteration": true,
+      "lift_coefficient": 3.163191409509096
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/06_joint/OptView.hst",
+      "exported_utc": "2026-08-24T19:31:44.064947+00:00",
+      "history_iteration": 4,
+      "major_iteration": true,
+      "lift_coefficient": 3.358691564565305
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/07_joint/OptView.hst",
+      "exported_utc": "2026-08-24T20:45:08.329758+00:00",
+      "history_iteration": 7,
+      "major_iteration": true,
+      "lift_coefficient": 3.745171975006185
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/08_joint/OptView.hst",
+      "exported_utc": "2026-08-24T21:52:12.776101+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 3.97613554116427
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/09_joint/OptView.hst",
+      "exported_utc": "2026-08-24T22:56:40.125664+00:00",
+      "history_iteration": 6,
+      "major_iteration": true,
+      "lift_coefficient": 4.014917978907364
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/10_joint/OptView.hst",
+      "exported_utc": "2026-08-25T00:23:10.675780+00:00",
+      "history_iteration": 6,
+      "major_iteration": true,
+      "lift_coefficient": 4.069273585926013
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/11_joint/OptView.hst",
+      "exported_utc": "2026-08-25T01:26:41.925897+00:00",
+      "history_iteration": 4,
+      "major_iteration": true,
+      "lift_coefficient": 4.0588028049335065
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/12_joint/OptView.hst",
+      "exported_utc": "2026-08-25T03:12:17.886680+00:00",
+      "history_iteration": 1,
+      "major_iteration": true,
+      "lift_coefficient": 4.002752083857196
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/13_joint/OptView.hst",
+      "exported_utc": "2026-08-25T04:33:48.609223+00:00",
+      "history_iteration": 1,
+      "major_iteration": true,
+      "lift_coefficient": 4.019251560076345
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/14_joint/OptView.hst",
+      "exported_utc": "2026-08-25T06:59:25.661912+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 4.0187081039165715
+    },
+    {
+      "history": "/work/stages/analytic_joint_run_20260824T150802Z/15_joint/OptView.hst",
+      "exported_utc": "2026-08-25T08:22:36.879441+00:00",
+      "history_iteration": 2,
+      "major_iteration": true,
+      "lift_coefficient": 4.025799406784954
+    },
+    {
+      "history": "/work/stages/current_joint_run_20260825T144034Z/01_joint/OptView.hst",
+      "exported_utc": "2026-08-25T15:05:50.560097+00:00",
+      "history_iteration": 3,
+      "major_iteration": true,
+      "lift_coefficient": 4.066892804179875
+    },
+    {
+      "history": "/work/stages/current_joint_run_20260825T144034Z/03_joint/OptView.hst",
+      "exported_utc": "2026-08-25T17:56:59.372976+00:00",
+      "history_iteration": 1,
+      "major_iteration": true,
+      "lift_coefficient": 4.064548984015088
+    },
+    {
+      "history": "/work/stages/current_joint_run_20260825T144034Z/04_joint/OptView.hst",
+      "exported_utc": "2026-08-25T21:05:54.729232+00:00",
+      "history_iteration": 1,
+      "major_iteration": true,
+      "lift_coefficient": 4.093710943480268
+    }
+  ]
+}

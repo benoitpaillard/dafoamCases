@@ -1,0 +1,9 @@
+{
+  "validated": false,
+  "restartable": false,
+  "validated_cl": null,
+  "candidate_iteration": 2,
+  "optimizer_cl": 3.42142372382,
+  "rejection_stage": "fresh_mesh_generation",
+  "failure_reason": "body-fitted topology or mesh-quality gate failed"
+}

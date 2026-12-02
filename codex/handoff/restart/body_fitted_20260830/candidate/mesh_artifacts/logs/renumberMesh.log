@@ -1,0 +1,57 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2506                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _615aae61d7-20250627 OPENFOAM=2506 version=v2506
+Arch   : "LSB;label=32;scalar=64"
+Exec   : renumberMesh -case /work -overwrite
+Date   : Aug 30 2026
+Time   : 18:29:58
+Host   : 00aef7d4739a
+PID    : 14964
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Create mesh for time = constant
+
+Mesh region0 size: 41690
+Before renumbering
+    band           : 41632
+    profile        : 104897439
+
+Using renumber-method: CuthillMcKee [default]
+
+Reading fields
+
+After renumbering
+    band           : 837
+    profile        : 23537460
+
+Writing mesh to "constant"
+
+Timings:
+    read mesh   : 0.268112872
+    read fields : 0.000180137
+    decompose   : 0
+    cell-cells  : 0
+    renumber    : 0.014139038
+    write       : 0.789665611
+TotalTime = 1.130367619 s
+
+ExecutionTime = 1.13 s  ClockTime = 1 s
+
+End
+

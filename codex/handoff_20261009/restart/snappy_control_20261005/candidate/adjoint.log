@@ -1,0 +1,1778 @@
+--------------------------------------------------------------------------
+WARNING: Open MPI tried to bind a process but failed.  This is a
+warning only; your job will continue, though performance may
+be degraded.
+
+  Local host:        db3462399ce4
+  Application name:  /home/dafoamuser/dafoam/packages/miniconda3/bin/python
+  Error message:     failed to bind memory
+  Location:          ../../../../../../orte/mca/rtc/hwloc/rtc_hwloc.c:447
+
+--------------------------------------------------------------------------
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/modopt/core/visualization.py:11: UserWarning: matplotlib not found, plotting disabled.
+  warnings.warn("matplotlib not found, plotting disabled.")
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+ 
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/drivers/pyoptsparse_driver.py:295: OMDeprecationWarning:The 'hist_file' attribute is deprecated. Use the 'hist_file' option instead.
+-------------------------------------------------------------------------------
+|                               DAFoam v5.1.0                                 |
+-------------------------------------------------------------------------------
+ 
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2506                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _615aae61d7-20250627 OPENFOAM=2506 version=v2506
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar
+Date   : Oct 05 2026
+Time   : 17:22:30
+Host   : db3462399ce4
+PID    : 1069
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+
+
+Decomposing mesh
+
+
+
+--> FOAM FATAL ERROR: (openfoam-2506)
+Case is already decomposed with 16 domains, use the -force option or manually
+remove processor directories before decomposing. e.g.,
+    rm -rf /work/processor*
+
+
+    From decomposePar
+    in file decomposePar.C at line 645.
+
+FOAM exiting
+
+
+Unable to run decomposePar, the domain has been already decomposed?
+
+I/O    : uncollated
+Case   : /work
+nProcs : 16
+Hosts  :
+(
+    (db3462399ce4 16)
+)
+Pstream initialized with:
+    node communication : off [type=host] (16 ranks, 1 nodes)
+    topology controls  : none
+    consensus exchange : 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+Initializing mesh and runtime for DASolver
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Create mesh for time = 0
+DAOption created. DASolver initialized.
+[6] UPstream::init : could not attach buffer
+[14] UPstream::init : could not attach buffer
+[13] UPstream::init : could not attach buffer
+[10] UPstream::init : could not attach buffer
+[2] UPstream::init : could not attach buffer
+[1] UPstream::init : could not attach buffer
+[3] UPstream::init : could not attach buffer
+[12] UPstream::init : could not attach buffer
+[7] UPstream::init : could not attach buffer
+[4] UPstream::init : could not attach buffer
+[5] UPstream::init : could not attach buffer
+[0] UPstream::init : could not attach buffer
+[11] UPstream::init : could not attach buffer
+[8] UPstream::init : could not attach buffer
+[9] UPstream::init : could not attach buffer
+[15] UPstream::init : could not attach buffer
+I/O    : uncollated
+Case   : /work
+nProcs : 16
+Hosts  :
+(
+    (db3462399ce4 16)
+)
+Pstream initialized with:
+    node communication : off [type=host] (16 ranks, 1 nodes)
+    topology controls  : none
+    consensus exchange : 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+Initializing mesh and runtime for DASolver
+Create time
+
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Create mesh for time = 0
+DAOption created. DASolver initialized.
+Initializing fields for DARhoSimpleFoam
+Create simpleControl.
+
+SIMPLE: no convergence criteria found. Calculations will run for 4000 steps.
+
+Reading thermophysical properties
+
+Selecting thermodynamics package 
+{
+    mixture         pureMixture;
+    specie          specie;
+    equationOfState perfectGas;
+    energy          sensibleInternalEnergy;
+    thermo          hConst;
+    type            hePsiThermo;
+    transport       const;
+}
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Creating source term. 
+Creating turbulence model
+
+Selecting turbulence model type RAS
+Selecting RAS turbulence model SpalartAllmarasFv3
+Selecting patchDistMethod meshWaveFrozen
+No MRF models present
+
+Turbulence model is compressible
+Adjoint States: 
+5
+(
+U volVectorState
+nuTilda modelState
+phi surfaceScalarState
+p volScalarState
+T volScalarState
+)
+Global Cells: 17096
+Global Faces: 70016
+Global Xv: 112464
+Undecomposed points: 35864
+Global Adjoint States: 172592
+
+SIMPLE: no convergence criteria found. Calculations will run for 4000 steps.
+
+DACheckMesh Thresholds: 
+maxNonOrth: 75
+maxSkewness: 8
+maxAspectRatio: 5000
+maxIncorrectlyOrientedFaces: 0
+    Adding all faces of patches: (main flap) ...
+    Found matching patch main with 417 faces
+    Found matching patch flap with 99 faces
+    Adding all faces of patches: (main flap) ...
+    Found matching patch main with 417 faces
+    Found matching patch flap with 99 faces
+    Adding all faces of patches: (main) ...
+    Found matching patch main with 417 faces
+    Adding all faces of patches: (flap) ...
+    Found matching patch flap with 99 faces
+Initializing fields for DARhoSimpleFoam
+Create simpleControl.
+
+SIMPLE: no convergence criteria found. Calculations will run for 4000 steps.
+
+Reading thermophysical properties
+
+Selecting thermodynamics package 
+{
+    mixture         pureMixture;
+    specie          specie;
+    equationOfState perfectGas;
+    energy          sensibleInternalEnergy;
+    thermo          hConst;
+    type            hePsiThermo;
+    transport       const;
+}
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Creating source term. 
+Creating turbulence model
+
+Selecting turbulence model type RAS
+Selecting RAS turbulence model SpalartAllmarasFv3
+Selecting patchDistMethod meshWaveFrozen
+No MRF models present
+
+Turbulence model is compressible
+Adjoint States: 
+5
+(
+U volVectorState
+nuTilda modelState
+phi surfaceScalarState
+p volScalarState
+T volScalarState
+)
+Global Cells: 17096
+Global Faces: 70016
+Global Xv: 112464
+Undecomposed points: 35864
+Global Adjoint States: 172592
+
+SIMPLE: no convergence criteria found. Calculations will run for 4000 steps.
+
+DACheckMesh Thresholds: 
+maxNonOrth: 75
+maxSkewness: 8
+maxAspectRatio: 5000
+maxIncorrectlyOrientedFaces: 0
+    Adding all faces of patches: (main flap) ...
+    Found matching patch main with 417 faces
+    Found matching patch flap with 99 faces
+    Adding all faces of patches: (main flap) ...
+    Found matching patch main with 417 faces
+    Found matching patch flap with 99 faces
+    Adding all faces of patches: (main) ...
+    Found matching patch main with 417 faces
+    Adding all faces of patches: (flap) ...
+    Found matching patch flap with 99 faces
+Init solver done! ElapsedClockTime 0.000000 s
+Init solver done! ElapsedCpuTime 0.360000 s
+initState: 
+7
+(
+nuTilda 0.000527387236609
+phi 0
+U1 5.54536155606
+U2 1.04714211928e-12
+p 100843.194925
+T 287.950225959
+U0 45.9075664357
+)
+Setting up primal boundary conditions based on pyOptions: 
+Setting primal boundary conditions...
+Setting U = (50 0 0) at inout
+Setting primal boundary conditions...
+Setting p = 101325 at inout
+Setting primal boundary conditions...
+Setting T = 288.15 at inout
+Setting primal boundary conditions...
+Setting nuTilda = 4.5e-05 at inout
+Setting nut wall BC for main. BCType=nutUSpaldingWallFunction
+Setting nut wall BC for flap. BCType=nutUSpaldingWallFunction
+Setting alphat wall BC for mainBCType=compressible::alphatWallFunction. Default Prt=0.85
+Setting alphat wall BC for flapBCType=compressible::alphatWallFunction. Default Prt=0.85
+Reading OpenFOAM mesh information...
+I/O    : uncollated
+Case   : /work
+nProcs : 16
+Hosts  :
+(
+    (db3462399ce4 16)
+)
+Pstream initialized with:
+    node communication : off [type=host] (16 ranks, 1 nodes)
+    topology controls  : none
+    consensus exchange : 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+Reading the OpenFOAM mesh..
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Checking if we need to compress the mesh files
+Checking if we need to compress the mesh files
+Finalising parallel run
+I/O    : uncollated
+DAFoam option dictionary: 
+{
+    solverName      DARhoSimpleFoam;
+    primalMinResTol 1e-07;
+    primalFuncStdTol
+    {
+        stdTol          -1;
+        slopeTol        -1;
+        funcNames       1 ( CL );
+        nStepsFrac      0.25;
+    }
+    primalBC
+    {
+        U0
+        {
+            variable        U;
+            patches         1 ( inout );
+            value           3 ( 50 0 0 );
+        }
+        p0
+        {
+            variable        p;
+            patches         1 ( inout );
+            value           1 ( 101325 );
+        }
+        T0
+        {
+            variable        T;
+            patches         1 ( inout );
+            value           1 ( 288.15 );
+        }
+        nuTilda0
+        {
+            variable        nuTilda;
+            patches         1 ( inout );
+            value           1 ( 4.5e-05 );
+        }
+        useWallFunction 1;
+    }
+    primalInitCondition
+    {
+    }
+    normalizeStates
+    {
+        U               50;
+        p               101325;
+        T               288.15;
+        nuTilda         0.00045;
+        phi             1;
+    }
+    function
+    {
+        CL
+        {
+            type            force;
+            source          patchToFace;
+            patches         2 ( main flap );
+            directionMode   normalToFlow;
+            patchVelocityInputName patchV;
+            scale           0.00652940932642;
+        }
+        CD
+        {
+            type            force;
+            source          patchToFace;
+            patches         2 ( main flap );
+            directionMode   parallelToFlow;
+            patchVelocityInputName patchV;
+            scale           0.00652940932642;
+        }
+        skewness
+        {
+            type            meshQualityKS;
+            source          allCells;
+            coeffKS         20;
+            metric          faceSkewness;
+            scale           1;
+        }
+        nonOrtho
+        {
+            type            meshQualityKS;
+            source          allCells;
+            coeffKS         1;
+            metric          nonOrthoAngle;
+            scale           1;
+        }
+        mainSeparation
+        {
+            type            wallShearStressSoftplus;
+            source          patchToFace;
+            directionMode   parallelToFlow;
+            patchVelocityInputName patchV;
+            surfaceMode     suction;
+            sideSharpness   20;
+            tauRef          1;
+            coeffSoftplus   10;
+            measureMode     separatedAreaFraction;
+            scale           1;
+            patches         1 ( main );
+        }
+        flapSeparation
+        {
+            type            wallShearStressSoftplus;
+            source          patchToFace;
+            directionMode   parallelToFlow;
+            patchVelocityInputName patchV;
+            surfaceMode     suction;
+            sideSharpness   20;
+            tauRef          1;
+            coeffSoftplus   10;
+            measureMode     separatedAreaFraction;
+            scale           1;
+            patches         1 ( flap );
+        }
+    }
+    inputInfo
+    {
+        aero_vol_coords
+        {
+            type            volCoord;
+            components      2 ( solver function );
+        }
+        patchV
+        {
+            type            patchVelocity;
+            patches         1 ( inout );
+            flowAxis        x;
+            normalAxis      y;
+            components      2 ( solver function );
+        }
+    }
+    outputInfo
+    {
+    }
+    designSurfaces  2 ( main flap );
+    fvSource
+    {
+    }
+    prepareCaseOnly 0;
+    adjEqnSolMethod Krylov;
+    dynamicMesh
+    {
+        active          0;
+        mode            rotation;
+        center          3 ( 0.25 0 0 );
+        axis            z;
+        omega           0.1;
+        s               2;
+        t0              0.35;
+    }
+    primalVarBounds
+    {
+        UMax            1000;
+        UMin            -1000;
+        pMax            500000;
+        pMin            20000;
+        p_rghMax        500000;
+        p_rghMin        20000;
+        eMax            55000;
+        eMin            -220000;
+        TMax            1000;
+        TMin            100;
+        hMax            200000;
+        hMin            -200000;
+        DMax            1e+16;
+        DMin            -1e+16;
+        rhoMax          5;
+        rhoMin          0.2;
+        nuTildaMax      1e+16;
+        nuTildaMin      1e-16;
+        kMax            1e+16;
+        kMin            1e-16;
+        omegaMax        1e+16;
+        omegaMin        1e-16;
+        epsilonMax      1e+16;
+        epsilonMin      1e-16;
+        ReThetatMax     1e+16;
+        ReThetatMin     1e-16;
+        gammaIntMax     1e+16;
+        gammaIntMin     1e-16;
+    }
+    discipline      aero;
+    adjPartDerivFDStep
+    {
+        State           1e-06;
+    }
+    transonicPCOption -1;
+    unsteadyAdjoint
+    {
+        mode            None;
+        PCMatPrecomputeInterval 100;
+        PCMatUpdateInterval 1;
+        reduceIO        1;
+        additionalOutput 1 ( None );
+        additionalOldTime 1 ( None );
+        readZeroFields  1;
+    }
+    adjPCLag        10000;
+    useAD
+    {
+        mode            reverse;
+        dvName          None;
+        seedIndex       -9999;
+    }
+    useConstrainHbyA 1;
+    forceMeshWaveFrozen 1;
+    useDdtCorr      0;
+    regressionModel
+    {
+        active          0;
+    }
+    useMeanStates   0;
+    solveLinearFunctionName None;
+    printDAOptions  1;
+    debug           0;
+    writeJacobians  1 ( None );
+    printInterval   100;
+    printIntervalUnsteady 1;
+    primalMinResTolDiff 100;
+    adjUseColoring  1;
+    adjEqnOption
+    {
+        globalPCIters   0;
+        asmOverlap      1;
+        localPCIters    1;
+        jacMatReOrdering natural;
+        pcFillLevel     1;
+        gmresMaxIters   2000;
+        gmresRestart    2000;
+        gmresRelTol     1e-06;
+        gmresAbsTol     1e-14;
+        gmresTolDiff    1000;
+        useNonZeroInitGuess 0;
+        useMGSO         0;
+        printInfo       1;
+        fpMaxIters      1000;
+        fpRelTol        1e-06;
+        fpMinResTolDiff 100;
+        fpPCUpwind      0;
+        dynAdjustTol    0;
+        KSPCalcEigen    0;
+        KSPCalcSingularVal 0;
+        readPCMat       0;
+    }
+    normalizeResiduals 11 ( URes pRes p_rghRes nuTildaRes phiRes TRes DRes kRes omegaRes epsilonRes alpha.waterRes );
+    maxResConLv4JacPCMat
+    {
+        pRes            2;
+        phiRes          1;
+        URes            2;
+        TRes            2;
+        nuTildaRes      2;
+        kRes            2;
+        epsilonRes      2;
+        omegaRes        2;
+        p_rghRes        2;
+        DRes            2;
+        gammaIntRes     2;
+        ReThetatRes     2;
+        alpha.waterRes  2;
+    }
+    jacLowerBounds
+    {
+        dRdW            1e-30;
+        dRdWPC          1e-30;
+    }
+    maxTractionBCIters 100;
+    decomposeParDict
+    {
+        method          scotch;
+        simpleCoeffs
+        {
+            n               3 ( 2 2 1 );
+            delta           0.001;
+        }
+        kahipCoeffs
+        {
+            config          fast;
+            imbalance       0.01;
+        }
+        preservePatches 1 ( None );
+        singleProcessorFaceSets 1 ( None );
+        args            1 ( None );
+    }
+    adjStateOrdering cell;
+    checkMeshThreshold
+    {
+        maxAspectRatio  5000;
+        maxNonOrth      75;
+        maxSkewness     8;
+        maxIncorrectlyOrientedFaces 0;
+    }
+    writeDeformedFFDs 0;
+    writeDeformedConstraints 0;
+    writeAdjointFields 0;
+    maxCorrectBCCalls 2;
+    writeMinorIterations 0;
+    primalMinIters  25;
+    tensorflow
+    {
+        active          0;
+    }
+    wallDistanceMethod default;
+    unsteadyCompOutput
+    {
+    }
+}
+
+pyDAFoam initialization done!
++----------------------------------------+
+|          All IDWarp Options:           |
++----------------------------------------+
+{'LdefFact': 1.0,
+ 'aExp': 3.0,
+ 'alpha': 0.25,
+ 'bExp': 5.0,
+ 'bucketSize': 8,
+ 'cornerAngle': 30.0,
+ 'errTol': 0.0005,
+ 'evalMode': 'fast',
+ 'fileType': 'OpenFOAM',
+ 'gridFile': '/work',
+ 'restartFile': None,
+ 'specifiedSurfaces': None,
+ 'symmTol': 1e-06,
+ 'symmetryPlanes': [[[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+                    [[0.0, 0.0, 0.1], [0.0, 0.0, 1.0]]],
+ 'symmetrySurfaces': None,
+ 'useRotations': True,
+ 'zeroCornerRotations': True}
+I/O    : uncollated
+Case   : /work
+nProcs : 16
+Hosts  :
+(
+    (db3462399ce4 16)
+)
+Pstream initialized with:
+    node communication : off [type=host] (16 ranks, 1 nodes)
+    topology controls  : none
+    consensus exchange : 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+Reading the OpenFOAM mesh..
+Overriding DebugSwitches according to controlDict
+    SolverPerformance 0;
+
+Checking if we need to compress the mesh files
+Checking if we need to compress the mesh files
+#------------------------------#
+ Total Volume Nodes :     37488 
+#------------------------------#
+Finalising parallel run
+I/O    : uncollated
++-------------------- Symmetry Planes -------------------+
+|           Point                        Normal          |
+| (  0.000   0.000   0.000)    (  0.000   0.000   1.000) |
+| (  0.000   0.000   0.100)    (  0.000   0.000   1.000) |
++--------------------------------------------------------+
+#--------------------------------#
+ Unique Surface Nodes :      1032 
+#--------------------------------#
+ Computing Denominator Estimate...
+ Load Balancing...
+ Finished Mesh Initialization.
+OrderedDict({'flap': [0], 'inout': [1], 'main': [2], 'procBoundary0to1': [3], 'procBoundary0to2': [4], 'sym': [5], 'allSurfaces': [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5)], 'allWalls': [np.int64(0), np.int64(2)], 'designSurfaces': [np.int64(0), np.int64(2)]})
+dRdWT Jacobian Free created!
+dRdWT Jacobian Free created!
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+/home/dafoamuser/dafoam/packages/miniconda3/lib/python3.12/site-packages/openmdao/core/problem.py:1230: DerivativesWarning:Inefficient choice of derivative mode.  You chose 'rev' for a problem with 28 design variables and 120 response variables (objectives and nonlinear constraints).
+DAFoam solver.setSolverInput argument 3 is strided (shape=(6948,), strides=(16,)); using a C-contiguous transfer buffer.
+DAInputVolCoord. 
+Setting volume coordinates. 
+DAFoam solverAD.setSolverInput argument 3 is strided (shape=(6948,), strides=(16,)); using a C-contiguous transfer buffer.
+DAFoam solver.setSolverInput argument 3 is strided (shape=(2,), strides=(16,)); using a C-contiguous transfer buffer.
+DAInputPatchVelocity. 
+Setting UMag = 50 AoA = 14.8228608414 degs at 1(inout)
+DAFoam solverAD.setSolverInput argument 3 is strided (shape=(2,), strides=(16,)); using a C-contiguous transfer buffer.
+Checking mesh quality for time = 0
+    Overall domain bounding box (-8 -6 0) (12 6 0.1)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-1.03978146649e-18 1.77936007996e-18 3.94611684382e-16) OK.
+    Max cell openness = 3.7062473455e-16 OK.
+    Max aspect ratio = 315.811488192 OK.
+    Minimum face area = 8.58484447647e-07. Maximum face area = 0.0628130894391.  Face area magnitudes OK.
+    Min volume = 8.58484447647e-08. Max volume = 0.00628130894391.  Total volume = 23.9933040031.  Cell volumes OK.
+    Mesh non-orthogonality Max: 39.5127972645 average: 5.05969610268
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 1.00496835688 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+Running Primal Solver 001
+Previous solution time -1e+10 not found and nothing deleted.
+No finite volume options present
+
+Starting time loop
+
+Time = 1
+
+U0 initRes: 2.15887974378e-05 finalRes: 6.01784869969e-07 nIters: 2
+U1 initRes: 0.000338358973928 finalRes: 4.77706565653e-06 nIters: 1
+U2 initRes: 0.0253329436083 finalRes: 0.000602119755927 nIters: 1
+he initRes: 1.71787293154e-05 finalRes: 1.11395022607e-06 nIters: 1
+p initRes: 0.00498655228227 finalRes: 0.000470452211171 nIters: 2
+Time step continuity errors : sum local = 0.00177325451229
+                                 global = -0.00131772948518
+                             cumulative = -0.00131772948518
+nuTilda initRes: 2.18196862509e-06 finalRes: 4.73023673724e-08 nIters: 2
+CL: 3.39575736831 final: 3.39575736831
+CD: 0.299279273386 final: 0.299279273386
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00584032910452 final: 0.00584032910452
+flapSeparation: 0.014752612497 final: 0.014752612497
+yPlus min: 3.41344449692 max: 351.450461052 mean: 56.6176741576
+ExecutionTime = 2.23 s  ClockTime = 2 s
+
+[db3462399ce4:00874] 15 more processes have sent help message help-orte-odls-default.txt / memory not bound
+[db3462399ce4:00874] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+Time = 100
+
+U0 initRes: 2.88022960213e-06 finalRes: 1.22555392842e-07 nIters: 2
+U1 initRes: 2.11395010906e-06 finalRes: 8.12118773349e-08 nIters: 2
+U2 initRes: 0.0246637566636 finalRes: 0.00057454554013 nIters: 1
+he initRes: 9.59874543156e-06 finalRes: 1.70055814602e-07 nIters: 2
+p initRes: 1.13727587084e-05 finalRes: 1.00781521367e-06 nIters: 2
+Time step continuity errors : sum local = 3.85370006633e-06
+                                 global = -2.4960179294e-07
+                             cumulative = -0.00131797908698
+nuTilda initRes: 1.55213713386e-06 finalRes: 7.52052306816e-08 nIters: 2
+CL: 3.39460635004 final: 3.39460635004
+CD: 0.299648949178 final: 0.299648949178
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582167749468 final: 0.00582167749468
+flapSeparation: 0.0146259632063 final: 0.0146259632063
+yPlus min: 3.57592371994 max: 351.23335114 mean: 56.6018585859
+ExecutionTime = 3.22 s  ClockTime = 3 s
+
+Time = 200
+
+U0 initRes: 2.19286742037e-06 finalRes: 1.35723108504e-07 nIters: 2
+U1 initRes: 1.06912718776e-06 finalRes: 6.6786384902e-08 nIters: 2
+U2 initRes: 0.0243208419857 finalRes: 0.000550361969278 nIters: 1
+he initRes: 9.05148671994e-06 finalRes: 2.57014115494e-07 nIters: 2
+p initRes: 5.59741944901e-06 finalRes: 1.80763192854e-07 nIters: 2
+Time step continuity errors : sum local = 6.91147082279e-07
+                                 global = 6.49793051142e-08
+                             cumulative = -0.00131791410767
+nuTilda initRes: 4.12180391294e-06 finalRes: 2.01644914334e-07 nIters: 2
+CL: 3.39455605836 final: 3.39455605836
+CD: 0.299654122982 final: 0.299654122982
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582159196761 final: 0.00582159196761
+flapSeparation: 0.0142150816627 final: 0.0142150816627
+yPlus min: 3.58150587515 max: 351.232624285 mean: 56.6074473817
+ExecutionTime = 4.19 s  ClockTime = 4 s
+
+Time = 300
+
+U0 initRes: 8.62060614394e-07 finalRes: 4.75983201864e-08 nIters: 2
+U1 initRes: 4.28948155097e-07 finalRes: 1.78347822777e-08 nIters: 2
+U2 initRes: 0.0242563547429 finalRes: 0.000557023740164 nIters: 1
+he initRes: 5.68536107269e-06 finalRes: 1.39319198454e-07 nIters: 2
+p initRes: 3.71220015192e-06 finalRes: 1.12284271295e-07 nIters: 2
+Time step continuity errors : sum local = 4.29329157067e-07
+                                 global = 5.01003249355e-08
+                             cumulative = -0.00131786400735
+nuTilda initRes: 3.07877601461e-06 finalRes: 1.15607095262e-07 nIters: 2
+CL: 3.39458627946 final: 3.39458627946
+CD: 0.299668182406 final: 0.299668182406
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582150806233 final: 0.00582150806233
+flapSeparation: 0.0141879544667 final: 0.0141879544667
+yPlus min: 3.58069517767 max: 351.23919382 mean: 56.6085111358
+ExecutionTime = 5.14 s  ClockTime = 5 s
+
+Time = 400
+
+U0 initRes: 3.19738615425e-07 finalRes: 1.8090376153e-08 nIters: 2
+U1 initRes: 2.07393750671e-07 finalRes: 1.16531183822e-08 nIters: 2
+U2 initRes: 0.0226260053889 finalRes: 0.000503840763105 nIters: 1
+he initRes: 2.27309101123e-06 finalRes: 5.89280072423e-08 nIters: 2
+p initRes: 8.87141809549e-07 finalRes: 4.96291898782e-08 nIters: 2
+Time step continuity errors : sum local = 1.89764258452e-07
+                                 global = -7.2148762709e-09
+                             cumulative = -0.00131787122222
+nuTilda initRes: 1.25118298005e-06 finalRes: 4.05408964323e-08 nIters: 2
+CL: 3.39457140419 final: 3.39457140419
+CD: 0.299650025495 final: 0.299650025495
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582475823217 final: 0.00582475823217
+flapSeparation: 0.014190709945 final: 0.014190709945
+yPlus min: 3.58036620967 max: 351.28538581 mean: 56.6097136694
+ExecutionTime = 6.14 s  ClockTime = 6 s
+
+Time = 500
+
+U0 initRes: 5.64867910657e-07 finalRes: 3.24991749568e-08 nIters: 2
+U1 initRes: 3.48786162125e-07 finalRes: 1.56917477933e-08 nIters: 2
+U2 initRes: 0.0230211178416 finalRes: 0.00052448759916 nIters: 1
+he initRes: 1.27624026045e-06 finalRes: 3.53684702399e-08 nIters: 2
+p initRes: 8.94417023029e-07 finalRes: 4.56048036703e-08 nIters: 2
+Time step continuity errors : sum local = 1.74367286186e-07
+                                 global = 4.14601904511e-09
+                             cumulative = -0.0013178670762
+nuTilda initRes: 1.41614396133e-06 finalRes: 6.28856577221e-08 nIters: 2
+CL: 3.3945138551 final: 3.3945138551
+CD: 0.299633163732 final: 0.299633163732
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582163699888 final: 0.00582163699888
+flapSeparation: 0.0141536530439 final: 0.0141536530439
+yPlus min: 3.58144406039 max: 351.239188804 mean: 56.6112562204
+ExecutionTime = 7.1 s  ClockTime = 7 s
+
+Time = 600
+
+U0 initRes: 5.50574128927e-07 finalRes: 3.26517263596e-08 nIters: 2
+U1 initRes: 2.80874271757e-07 finalRes: 1.43519632962e-08 nIters: 2
+U2 initRes: 0.0239002677121 finalRes: 0.000561183849989 nIters: 1
+he initRes: 1.60577516868e-06 finalRes: 5.37055192841e-08 nIters: 2
+p initRes: 1.71244360923e-06 finalRes: 6.81477222338e-08 nIters: 2
+Time step continuity errors : sum local = 2.60564564051e-07
+                                 global = 2.55412119167e-09
+                             cumulative = -0.00131786452208
+nuTilda initRes: 2.46018872073e-06 finalRes: 1.34977543533e-07 nIters: 2
+CL: 3.39457325779 final: 3.39457325779
+CD: 0.29967462246 final: 0.29967462246
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582161504743 final: 0.00582161504743
+flapSeparation: 0.0141597213019 final: 0.0141597213019
+yPlus min: 3.5814212034 max: 351.240058726 mean: 56.6113976731
+ExecutionTime = 8.07 s  ClockTime = 8 s
+
+Time = 700
+
+U0 initRes: 2.05461951002e-07 finalRes: 9.75012284557e-09 nIters: 2
+U1 initRes: 9.76494778878e-08 finalRes: 9.75797023359e-09 nIters: 1
+U2 initRes: 0.0237535384369 finalRes: 0.000562828083112 nIters: 1
+he initRes: 7.30403666235e-07 finalRes: 7.1832897558e-08 nIters: 1
+p initRes: 4.58422236071e-07 finalRes: 1.77621776665e-08 nIters: 2
+Time step continuity errors : sum local = 6.79159925671e-08
+                                 global = 1.39955431978e-09
+                             cumulative = -0.00131786312253
+nuTilda initRes: 2.72776040421e-06 finalRes: 6.97169778922e-08 nIters: 2
+CL: 3.39461475338 final: 3.39461475338
+CD: 0.299672310854 final: 0.299672310854
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582148589559 final: 0.00582148589559
+flapSeparation: 0.0141895610787 final: 0.0141895610787
+yPlus min: 3.57983641885 max: 351.241953084 mean: 56.6116698024
+ExecutionTime = 9.02 s  ClockTime = 9 s
+
+Time = 800
+
+U0 initRes: 7.547539039e-08 finalRes: 3.72231478326e-09 nIters: 2
+U1 initRes: 3.64773706759e-08 finalRes: 1.11105366304e-09 nIters: 2
+U2 initRes: 0.0229966110912 finalRes: 0.000570797864346 nIters: 1
+he initRes: 2.21529594881e-07 finalRes: 4.81637845714e-09 nIters: 2
+p initRes: 1.33017013288e-07 finalRes: 6.62211729812e-09 nIters: 2
+Time step continuity errors : sum local = 2.53208449394e-08
+                                 global = -4.76010137127e-10
+                             cumulative = -0.00131786359854
+nuTilda initRes: 1.41865624293e-06 finalRes: 4.54878789946e-08 nIters: 2
+CL: 3.39464002096 final: 3.39464002096
+CD: 0.299671017413 final: 0.299671017413
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582123575157 final: 0.00582123575157
+flapSeparation: 0.0141935111759 final: 0.0141935111759
+yPlus min: 3.57911369256 max: 351.239959117 mean: 56.6117818846
+ExecutionTime = 9.98 s  ClockTime = 10 s
+
+Time = 900
+
+U0 initRes: 4.51821646106e-08 finalRes: 1.95571199659e-09 nIters: 2
+U1 initRes: 3.73818577985e-08 finalRes: 3.52740262601e-09 nIters: 1
+U2 initRes: 0.0215755572966 finalRes: 0.000540830454354 nIters: 1
+he initRes: 1.2263994471e-07 finalRes: 3.11306666247e-09 nIters: 2
+p initRes: 6.88109693898e-08 finalRes: 4.31732733138e-09 nIters: 2
+Time step continuity errors : sum local = 1.65082675249e-08
+                                 global = 6.31812541873e-10
+                             cumulative = -0.00131786296673
+nuTilda initRes: 5.29298533614e-07 finalRes: 1.49776867038e-08 nIters: 2
+CL: 3.39466074277 final: 3.39466074277
+CD: 0.299671259034 final: 0.299671259034
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582116122631 final: 0.00582116122631
+flapSeparation: 0.0141947180586 final: 0.0141947180586
+yPlus min: 3.57855557801 max: 351.238237503 mean: 56.6116045269
+ExecutionTime = 10.95 s  ClockTime = 11 s
+
+Time = 1000
+
+U0 initRes: 3.68835607688e-08 finalRes: 1.58005147344e-09 nIters: 2
+U1 initRes: 2.38449840924e-08 finalRes: 6.0105435406e-10 nIters: 2
+U2 initRes: 0.0223792440785 finalRes: 0.000503312371945 nIters: 1
+he initRes: 6.52987706317e-08 finalRes: 1.45531384727e-09 nIters: 2
+p initRes: 5.64991858103e-08 finalRes: 3.16743229743e-09 nIters: 2
+Time step continuity errors : sum local = 1.21114716706e-08
+                                 global = 4.41970796228e-10
+                             cumulative = -0.00131786252475
+nuTilda initRes: 2.21821943061e-07 finalRes: 7.2758467649e-09 nIters: 2
+CL: 3.39467403181 final: 3.39467403181
+CD: 0.299669374768 final: 0.299669374768
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582136074968 final: 0.00582136074968
+flapSeparation: 0.0141988892642 final: 0.0141988892642
+yPlus min: 3.57816024681 max: 351.240511765 mean: 56.6114479746
+ExecutionTime = 11.92 s  ClockTime = 12 s
+
+Time = 1100
+
+U0 initRes: 3.2509316881e-08 finalRes: 1.60679662538e-09 nIters: 2
+U1 initRes: 1.14796028419e-08 finalRes: 4.95614203e-10 nIters: 2
+U2 initRes: 0.0216327496159 finalRes: 0.000527748903723 nIters: 1
+he initRes: 5.25754630187e-08 finalRes: 1.18117091877e-09 nIters: 2
+p initRes: 4.46326123787e-08 finalRes: 2.05903331619e-09 nIters: 2
+Time step continuity errors : sum local = 7.87325339119e-09
+                                 global = -1.41201932991e-10
+                             cumulative = -0.00131786266596
+nuTilda initRes: 1.53639751013e-07 finalRes: 6.9663855865e-09 nIters: 2
+CL: 3.39467570388 final: 3.39467570388
+CD: 0.299665391421 final: 0.299665391421
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582138187404 final: 0.00582138187404
+flapSeparation: 0.0141989195101 final: 0.0141989195101
+yPlus min: 3.57804307529 max: 351.241607598 mean: 56.6115155855
+ExecutionTime = 12.88 s  ClockTime = 13 s
+
+Time = 1200
+
+U0 initRes: 2.2015683037e-08 finalRes: 9.89090563122e-10 nIters: 2
+U1 initRes: 9.11534558436e-09 finalRes: 2.38094297149e-10 nIters: 2
+U2 initRes: 0.0211678585394 finalRes: 0.00048829836207 nIters: 1
+he initRes: 4.06124052376e-08 finalRes: 9.71770379901e-10 nIters: 2
+p initRes: 3.99454493184e-08 finalRes: 3.89288556484e-09 nIters: 1
+Time step continuity errors : sum local = 1.4885419034e-08
+                                 global = 1.13728487305e-10
+                             cumulative = -0.00131786255223
+nuTilda initRes: 1.41638625702e-07 finalRes: 4.58451513062e-09 nIters: 2
+CL: 3.39467684908 final: 3.39467684908
+CD: 0.299665225552 final: 0.299665225552
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582135908007 final: 0.00582135908007
+flapSeparation: 0.014196115051 final: 0.014196115051
+yPlus min: 3.57808081099 max: 351.241177268 mean: 56.6116270161
+ExecutionTime = 13.86 s  ClockTime = 14 s
+
+Time = 1300
+
+U0 initRes: 1.21104163013e-08 finalRes: 6.15254312825e-10 nIters: 2
+U1 initRes: 8.02237295088e-09 finalRes: 2.2874602998e-10 nIters: 2
+U2 initRes: 0.021875964932 finalRes: 0.000466297658017 nIters: 1
+he initRes: 2.88627503792e-08 finalRes: 6.83741972677e-10 nIters: 2
+p initRes: 1.9889743518e-08 finalRes: 1.18637393327e-09 nIters: 2
+Time step continuity errors : sum local = 4.53640682683e-09
+                                 global = 1.54768368375e-10
+                             cumulative = -0.00131786239746
+nuTilda initRes: 1.26586626893e-07 finalRes: 5.44359743375e-09 nIters: 2
+CL: 3.39468097202 final: 3.39468097202
+CD: 0.299666238795 final: 0.299666238795
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582133239372 final: 0.00582133239372
+flapSeparation: 0.0141967048332 final: 0.0141967048332
+yPlus min: 3.57803392839 max: 351.241133288 mean: 56.6117480815
+ExecutionTime = 14.82 s  ClockTime = 15 s
+
+Time = 1358
+Minimal residual 9.98579459201e-08 satisfied the prescribed tolerance 1e-07
+
+CL: 3.39468386001 final: 3.39468386001
+CD: 0.299666668177 final: 0.299666668177
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00582130394235 final: 0.00582130394235
+flapSeparation: 0.014197423223 final: 0.014197423223
+End
+
+Printing Primal Residual Statistics.
+U Residual Norm2: (3.14744348085 1.22862550976 1.08081195172e-08)
+U Residual Mean: (0.00719964975768 0.00295893683163 5.6715406968e-11)
+U Residual Max: (0.202388158319 0.128108915174 9.13188574504e-10)
+p Residual Norm2: 0.0104312515151
+p Residual Mean: 1.06211046115e-05
+p Residual Max: 0.00343154739629
+T Residual Norm2: 447.539688292
+T Residual Mean: 0.986762180397
+T Residual Max: 29.8776820438
+nuTilda Residual Norm2: 0.000316442182881
+nuTilda Residual Mean: 6.53678604397e-07
+nuTilda Residual Max: 2.60763099489e-05
+phi Residual Norm2: 0.000131699651604
+phi Residual Mean: 1.31798851989e-07
+phi Residual Max: 8.75673279561e-06
+Total Residual Norm2: 447.55244232
+ 
+ 
+DAFoam solver.updateOFFields argument 0 is strided (shape=(10859,), strides=(16,)); using a C-contiguous transfer buffer.
+DAFoam solverAD.updateOFFields argument 0 is strided (shape=(10859,), strides=(16,)); using a C-contiguous transfer buffer.
+DAInputVolCoord. 
+Setting volume coordinates. 
+DAInputPatchVelocity. 
+Setting UMag = 50 AoA = 13.8228608414 degs at 1(inout)
+Checking mesh quality for time = 1358
+    Overall domain bounding box (-8 -6 0) (12 6 0.1)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-1.03978146649e-18 1.77936007996e-18 3.94611684382e-16) OK.
+    Max cell openness = 3.7062473455e-16 OK.
+    Max aspect ratio = 315.811488192 OK.
+    Minimum face area = 8.58484447647e-07. Maximum face area = 0.0628130894391.  Face area magnitudes OK.
+    Min volume = 8.58484447647e-08. Max volume = 0.00628130894391.  Total volume = 23.9933040031.  Cell volumes OK.
+    Mesh non-orthogonality Max: 39.5127972645 average: 5.05969610268
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 1.00496835688 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+Running Primal Solver 002
+Previous solution time 1358 found and deleted.
+No finite volume options present
+
+Starting time loop
+
+Time = 1
+
+U0 initRes: 0.000181200689289 finalRes: 5.52737499789e-07 nIters: 1
+U1 initRes: 0.000632753364483 finalRes: 2.22607083375e-06 nIters: 1
+U2 initRes: 0.0206973242129 finalRes: 0.000499761709141 nIters: 1
+he initRes: 1.21605957308e-05 finalRes: 1.53054478604e-08 nIters: 1
+p initRes: 0.00332549271905 finalRes: 0.000147417771687 nIters: 2
+Time step continuity errors : sum local = 0.000563064853756
+                                 global = 4.98416944121e-06
+                             cumulative = -0.00131287822802
+nuTilda initRes: 7.62037881311e-07 finalRes: 1.89509923044e-08 nIters: 2
+CL: 3.39917747984 final: 3.39917747984
+CD: 0.24028482197 final: 0.24028482197
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00539228458893 final: 0.00539228458893
+flapSeparation: 0.0139141505036 final: 0.0139141505036
+yPlus min: 3.57816919436 max: 351.240138521 mean: 56.6118165253
+ExecutionTime = 15.57 s  ClockTime = 16 s
+
+Time = 100
+
+U0 initRes: 0.00034411535364 finalRes: 7.2929077978e-06 nIters: 2
+U1 initRes: 0.000469843754181 finalRes: 4.47949300287e-05 nIters: 1
+U2 initRes: 0.0255609450541 finalRes: 0.000580858356836 nIters: 1
+he initRes: 0.000907716303999 finalRes: 3.6909675974e-05 nIters: 1
+p initRes: 0.000513611541489 finalRes: 2.60302089181e-05 nIters: 2
+Time step continuity errors : sum local = 9.72747590081e-05
+                                 global = 1.51383667591e-06
+                             cumulative = -0.00131136439134
+nuTilda initRes: 0.000133884496036 finalRes: 5.82601745919e-06 nIters: 2
+CL: 3.35122181244 final: 3.35122181244
+CD: 0.250033860919 final: 0.250033860919
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00536647529494 final: 0.00536647529494
+flapSeparation: 0.0129192215172 final: 0.0129192215172
+yPlus min: 1.87904826998 max: 349.622465354 mean: 56.7610403308
+ExecutionTime = 16.56 s  ClockTime = 17 s
+
+Time = 200
+
+U0 initRes: 0.000270041619923 finalRes: 9.29546437892e-06 nIters: 2
+U1 initRes: 0.000188055780043 finalRes: 1.85698577339e-05 nIters: 1
+U2 initRes: 0.0262940491443 finalRes: 0.000575875244541 nIters: 1
+he initRes: 0.000750929036806 finalRes: 9.73676621556e-06 nIters: 2
+p initRes: 0.000486915983922 finalRes: 1.90992022203e-05 nIters: 2
+Time step continuity errors : sum local = 7.12419993218e-05
+                                 global = 3.31431504289e-06
+                             cumulative = -0.0013080500763
+nuTilda initRes: 0.000238683097576 finalRes: 1.13755147623e-05 nIters: 2
+CL: 3.33823901957 final: 3.33823901957
+CD: 0.287469948975 final: 0.287469948975
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00536349630524 final: 0.00536349630524
+flapSeparation: 0.0142372847451 final: 0.0142372847451
+yPlus min: 3.59680556571 max: 350.859095054 mean: 57.4147657307
+ExecutionTime = 17.59 s  ClockTime = 18 s
+
+Time = 300
+
+U0 initRes: 0.000200650018301 finalRes: 9.10700923024e-06 nIters: 2
+U1 initRes: 9.33765180581e-05 finalRes: 3.40481413005e-06 nIters: 2
+U2 initRes: 0.026520615281 finalRes: 0.000635547814379 nIters: 1
+he initRes: 0.000758417560717 finalRes: 2.47226397953e-05 nIters: 2
+p initRes: 0.000326476813778 finalRes: 1.61884811015e-05 nIters: 2
+Time step continuity errors : sum local = 6.07911088409e-05
+                                 global = 2.66802090893e-06
+                             cumulative = -0.00130538205539
+nuTilda initRes: 0.000173085332577 finalRes: 7.68470013993e-06 nIters: 2
+CL: 3.34057109535 final: 3.34057109535
+CD: 0.286112345485 final: 0.286112345485
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00530044379799 final: 0.00530044379799
+flapSeparation: 0.0177257549652 final: 0.0177257549652
+yPlus min: 4.09545255306 max: 351.434550799 mean: 58.0538344215
+ExecutionTime = 18.59 s  ClockTime = 19 s
+
+Time = 400
+
+U0 initRes: 0.000134346728062 finalRes: 6.27408351938e-06 nIters: 2
+U1 initRes: 6.78334116504e-05 finalRes: 2.42628333294e-06 nIters: 2
+U2 initRes: 0.0262135537534 finalRes: 0.000586255459499 nIters: 1
+he initRes: 0.000675851478338 finalRes: 1.73112400689e-05 nIters: 2
+p initRes: 0.000231134892556 finalRes: 1.03437402845e-05 nIters: 2
+Time step continuity errors : sum local = 3.88762105016e-05
+                                 global = -2.93730672303e-06
+                             cumulative = -0.00130831936211
+nuTilda initRes: 0.000223330922478 finalRes: 1.05569404683e-05 nIters: 2
+CL: 3.3509020666 final: 3.3509020666
+CD: 0.292218101953 final: 0.292218101953
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525367446332 final: 0.00525367446332
+flapSeparation: 0.0231703425717 final: 0.0231703425717
+yPlus min: 4.26778333555 max: 349.095678763 mean: 58.4371591496
+ExecutionTime = 19.59 s  ClockTime = 20 s
+
+Time = 500
+
+U0 initRes: 5.17458098515e-05 finalRes: 2.61267227221e-06 nIters: 2
+U1 initRes: 3.43038532686e-05 finalRes: 1.12889648317e-06 nIters: 2
+U2 initRes: 0.0266007889613 finalRes: 0.000603381880939 nIters: 1
+he initRes: 0.000315532397778 finalRes: 1.03997689993e-05 nIters: 2
+p initRes: 0.000122314592791 finalRes: 5.87278135352e-06 nIters: 2
+Time step continuity errors : sum local = 2.21956962388e-05
+                                 global = 8.63280736591e-07
+                             cumulative = -0.00130745608138
+nuTilda initRes: 0.000313551672344 finalRes: 1.92234543015e-05 nIters: 2
+CL: 3.3666693616 final: 3.3666693616
+CD: 0.295846016314 final: 0.295846016314
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.0052447979599 final: 0.0052447979599
+flapSeparation: 0.0232552583916 final: 0.0232552583916
+yPlus min: 4.47176712125 max: 342.983423703 mean: 58.241966536
+ExecutionTime = 20.6 s  ClockTime = 21 s
+
+Time = 600
+
+U0 initRes: 4.47845399647e-05 finalRes: 2.22268419433e-06 nIters: 2
+U1 initRes: 3.29336639999e-05 finalRes: 1.01700756999e-06 nIters: 2
+U2 initRes: 0.0255498350009 finalRes: 0.000628798407402 nIters: 1
+he initRes: 9.8514687355e-05 finalRes: 2.45166593889e-06 nIters: 2
+p initRes: 5.54185338732e-05 finalRes: 3.79844969524e-06 nIters: 2
+Time step continuity errors : sum local = 1.44733140835e-05
+                                 global = -4.26031490639e-08
+                             cumulative = -0.00130749868453
+nuTilda initRes: 0.000331835673945 finalRes: 9.32244633827e-06 nIters: 2
+CL: 3.37778975715 final: 3.37778975715
+CD: 0.295254411194 final: 0.295254411194
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00524920278294 final: 0.00524920278294
+flapSeparation: 0.0306124859214 final: 0.0306124859214
+yPlus min: 2.43155266083 max: 346.04931306 mean: 57.9018126633
+ExecutionTime = 21.6 s  ClockTime = 22 s
+
+Time = 700
+
+U0 initRes: 4.03092269944e-05 finalRes: 2.22304044912e-06 nIters: 2
+U1 initRes: 1.89681667926e-05 finalRes: 7.60212271654e-07 nIters: 2
+U2 initRes: 0.0252015019273 finalRes: 0.000591861159758 nIters: 1
+he initRes: 8.28752830895e-05 finalRes: 2.48919335055e-06 nIters: 2
+p initRes: 7.46838983099e-05 finalRes: 3.31563701362e-06 nIters: 2
+Time step continuity errors : sum local = 1.26297129909e-05
+                                 global = -1.06310709932e-07
+                             cumulative = -0.00130760499524
+nuTilda initRes: 0.000240382898857 finalRes: 1.25720213243e-05 nIters: 2
+CL: 3.3747800413 final: 3.3747800413
+CD: 0.290227176721 final: 0.290227176721
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525141826996 final: 0.00525141826996
+flapSeparation: 0.0323056186503 final: 0.0323056186503
+yPlus min: 3.03136139539 max: 347.441836855 mean: 57.7669972438
+ExecutionTime = 22.61 s  ClockTime = 23 s
+
+Time = 800
+
+U0 initRes: 2.87092131049e-05 finalRes: 1.48806867668e-06 nIters: 2
+U1 initRes: 1.31287568572e-05 finalRes: 3.06013959361e-07 nIters: 2
+U2 initRes: 0.0264931005401 finalRes: 0.000606883849295 nIters: 1
+he initRes: 5.02682992731e-05 finalRes: 1.23934855107e-06 nIters: 2
+p initRes: 5.1127099091e-05 finalRes: 2.0671343082e-06 nIters: 2
+Time step continuity errors : sum local = 7.8521523033e-06
+                                 global = -1.32508957432e-07
+                             cumulative = -0.00130773750419
+nuTilda initRes: 0.000187872805149 finalRes: 4.77540040121e-06 nIters: 2
+CL: 3.37004304342 final: 3.37004304342
+CD: 0.289337085966 final: 0.289337085966
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525513075203 final: 0.00525513075203
+flapSeparation: 0.0279383891295 final: 0.0279383891295
+yPlus min: 3.93237739979 max: 347.89541607 mean: 57.7045595212
+ExecutionTime = 23.64 s  ClockTime = 24 s
+
+Time = 900
+
+U0 initRes: 1.18608808588e-05 finalRes: 5.9944693653e-07 nIters: 2
+U1 initRes: 6.93089876292e-06 finalRes: 1.99998663267e-07 nIters: 2
+U2 initRes: 0.0258622774065 finalRes: 0.00061181709131 nIters: 1
+he initRes: 2.89903374444e-05 finalRes: 7.13833880401e-07 nIters: 2
+p initRes: 2.20416619881e-05 finalRes: 1.01488217017e-06 nIters: 2
+Time step continuity errors : sum local = 3.84932588316e-06
+                                 global = 4.66751089535e-08
+                             cumulative = -0.00130769082908
+nuTilda initRes: 0.000115164463125 finalRes: 4.95836392763e-06 nIters: 2
+CL: 3.36651638391 final: 3.36651638391
+CD: 0.289126638185 final: 0.289126638185
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525816058182 final: 0.00525816058182
+flapSeparation: 0.0268854620724 final: 0.0268854620724
+yPlus min: 4.51766445579 max: 348.525802571 mean: 57.7300258094
+ExecutionTime = 24.64 s  ClockTime = 25 s
+
+Time = 1000
+
+U0 initRes: 6.2185133708e-06 finalRes: 3.03589736706e-07 nIters: 2
+U1 initRes: 4.96147604792e-06 finalRes: 4.75642422871e-07 nIters: 1
+U2 initRes: 0.0258418755571 finalRes: 0.000569279297665 nIters: 1
+he initRes: 1.5628067094e-05 finalRes: 3.78282975223e-07 nIters: 2
+p initRes: 1.1785803141e-05 finalRes: 5.97006062234e-07 nIters: 2
+Time step continuity errors : sum local = 2.26157185244e-06
+                                 global = -7.69486692251e-08
+                             cumulative = -0.00130776777775
+nuTilda initRes: 7.47944745442e-05 finalRes: 2.62126787804e-06 nIters: 2
+CL: 3.36432964079 final: 3.36432964079
+CD: 0.289370799811 final: 0.289370799811
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525761047298 final: 0.00525761047298
+flapSeparation: 0.0260998176587 final: 0.0260998176587
+yPlus min: 4.56381716958 max: 348.58402905 mean: 57.7970028247
+ExecutionTime = 25.65 s  ClockTime = 26 s
+
+Time = 1100
+
+U0 initRes: 5.07317209168e-06 finalRes: 2.58416844693e-07 nIters: 2
+U1 initRes: 1.90935781381e-06 finalRes: 7.35206341915e-08 nIters: 2
+U2 initRes: 0.0261736959144 finalRes: 0.000649230329453 nIters: 1
+he initRes: 7.77438752711e-06 finalRes: 1.66747523522e-07 nIters: 2
+p initRes: 6.20108845621e-06 finalRes: 3.95230938231e-07 nIters: 2
+Time step continuity errors : sum local = 1.49656934151e-06
+                                 global = 2.53740850522e-08
+                             cumulative = -0.00130774240367
+nuTilda initRes: 4.2228846809e-05 finalRes: 1.48606279682e-06 nIters: 2
+CL: 3.36408187773 final: 3.36408187773
+CD: 0.290041097354 final: 0.290041097354
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525509630697 final: 0.00525509630697
+flapSeparation: 0.02576882583 final: 0.02576882583
+yPlus min: 4.54324870669 max: 348.192460577 mean: 57.8445111569
+ExecutionTime = 26.65 s  ClockTime = 27 s
+
+Time = 1200
+
+U0 initRes: 5.38528988278e-06 finalRes: 2.85489632411e-07 nIters: 2
+U1 initRes: 3.0757198577e-06 finalRes: 9.72350703257e-08 nIters: 2
+U2 initRes: 0.0265886272776 finalRes: 0.000594963618485 nIters: 1
+he initRes: 6.48255570305e-06 finalRes: 1.66107541702e-07 nIters: 2
+p initRes: 5.61761530343e-06 finalRes: 3.84816948862e-07 nIters: 2
+Time step continuity errors : sum local = 1.45776534107e-06
+                                 global = 1.2849186531e-09
+                             cumulative = -0.00130774111875
+nuTilda initRes: 2.07982174236e-05 finalRes: 6.98010063674e-07 nIters: 2
+CL: 3.36515590882 final: 3.36515590882
+CD: 0.290593657907 final: 0.290593657907
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525397120664 final: 0.00525397120664
+flapSeparation: 0.0261954860411 final: 0.0261954860411
+yPlus min: 4.55675971988 max: 347.919153763 mean: 57.8538446295
+ExecutionTime = 27.66 s  ClockTime = 28 s
+
+Time = 1300
+
+U0 initRes: 3.84850275558e-06 finalRes: 1.93129639456e-07 nIters: 2
+U1 initRes: 2.24870290946e-06 finalRes: 5.23334406651e-08 nIters: 2
+U2 initRes: 0.0261908294926 finalRes: 0.000573949590193 nIters: 1
+he initRes: 6.32951853486e-06 finalRes: 1.54428989096e-07 nIters: 2
+p initRes: 6.47247198213e-06 finalRes: 2.95631124334e-07 nIters: 2
+Time step continuity errors : sum local = 1.12048994806e-06
+                                 global = 7.51802887679e-09
+                             cumulative = -0.00130773360072
+nuTilda initRes: 1.9815779403e-05 finalRes: 1.08048501205e-06 nIters: 2
+CL: 3.3660940753 final: 3.3660940753
+CD: 0.290654142873 final: 0.290654142873
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525368609109 final: 0.00525368609109
+flapSeparation: 0.0268198537072 final: 0.0268198537072
+yPlus min: 4.50439469341 max: 347.865036638 mean: 57.8443750413
+ExecutionTime = 28.68 s  ClockTime = 29 s
+
+Time = 1400
+
+U0 initRes: 1.66008970568e-06 finalRes: 8.39772879178e-08 nIters: 2
+U1 initRes: 7.7051177582e-07 finalRes: 1.96177904266e-08 nIters: 2
+U2 initRes: 0.0258476332638 finalRes: 0.000573254791136 nIters: 1
+he initRes: 4.36485328938e-06 finalRes: 1.06303874179e-07 nIters: 2
+p initRes: 3.20163612755e-06 finalRes: 1.07272082005e-07 nIters: 2
+Time step continuity errors : sum local = 4.06666881515e-07
+                                 global = -2.88051277643e-09
+                             cumulative = -0.00130773648123
+nuTilda initRes: 2.41010302307e-05 finalRes: 9.19730154754e-07 nIters: 2
+CL: 3.36645305765 final: 3.36645305765
+CD: 0.290520410295 final: 0.290520410295
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525379666272 final: 0.00525379666272
+flapSeparation: 0.0269819967423 final: 0.0269819967423
+yPlus min: 4.4237661309 max: 347.866422246 mean: 57.8287068872
+ExecutionTime = 29.68 s  ClockTime = 30 s
+
+Time = 1500
+
+U0 initRes: 1.22857872866e-06 finalRes: 6.60539569135e-08 nIters: 2
+U1 initRes: 3.98852057291e-07 finalRes: 1.79950164298e-08 nIters: 2
+U2 initRes: 0.0255313829409 finalRes: 0.000571197040773 nIters: 1
+he initRes: 2.10057145538e-06 finalRes: 5.26431506008e-08 nIters: 2
+p initRes: 1.30297549091e-06 finalRes: 8.90567325704e-08 nIters: 2
+Time step continuity errors : sum local = 3.37619012413e-07
+                                 global = -2.23069154913e-09
+                             cumulative = -0.00130773871193
+nuTilda initRes: 1.14397954771e-05 finalRes: 3.05334433482e-07 nIters: 2
+CL: 3.36639741026 final: 3.36639741026
+CD: 0.29037337087 final: 0.29037337087
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525420482307 final: 0.00525420482307
+flapSeparation: 0.0269575166213 final: 0.0269575166213
+yPlus min: 4.44221414942 max: 347.934835913 mean: 57.8163237126
+ExecutionTime = 30.71 s  ClockTime = 31 s
+
+Time = 1600
+
+U0 initRes: 1.24144102296e-06 finalRes: 6.71872152788e-08 nIters: 2
+U1 initRes: 7.48195744339e-07 finalRes: 2.27562436737e-08 nIters: 2
+U2 initRes: 0.0258788248917 finalRes: 0.000594935632817 nIters: 1
+he initRes: 1.59819001645e-06 finalRes: 4.15585604359e-08 nIters: 2
+p initRes: 1.63527076518e-06 finalRes: 1.02740247573e-07 nIters: 2
+Time step continuity errors : sum local = 3.894500604e-07
+                                 global = 8.77008712411e-10
+                             cumulative = -0.00130773783492
+nuTilda initRes: 4.07853051573e-06 finalRes: 1.4774435093e-07 nIters: 2
+CL: 3.36610596208 final: 3.36610596208
+CD: 0.290259631234 final: 0.290259631234
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525456027608 final: 0.00525456027608
+flapSeparation: 0.026855670578 final: 0.026855670578
+yPlus min: 4.49613628616 max: 348.008091014 mean: 57.8122507717
+ExecutionTime = 31.71 s  ClockTime = 32 s
+
+Time = 1700
+
+U0 initRes: 8.96234383767e-07 finalRes: 4.57301857475e-08 nIters: 2
+U1 initRes: 6.50957715856e-07 finalRes: 1.57631177726e-08 nIters: 2
+U2 initRes: 0.0256111657817 finalRes: 0.000619564809058 nIters: 1
+he initRes: 1.43497265638e-06 finalRes: 3.58028615586e-08 nIters: 2
+p initRes: 1.47812398105e-06 finalRes: 7.744450117e-08 nIters: 2
+Time step continuity errors : sum local = 2.93519608742e-07
+                                 global = -1.85074365057e-09
+                             cumulative = -0.00130773968566
+nuTilda initRes: 5.13154392792e-06 finalRes: 2.5718370766e-07 nIters: 2
+CL: 3.36581140729 final: 3.36581140729
+CD: 0.290227199373 final: 0.290227199373
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525467870197 final: 0.00525467870197
+flapSeparation: 0.0267245552413 final: 0.0267245552413
+yPlus min: 4.56204747692 max: 348.037410519 mean: 57.8142376973
+ExecutionTime = 32.74 s  ClockTime = 33 s
+
+Time = 1800
+
+U0 initRes: 4.95472106819e-07 finalRes: 2.43583305333e-08 nIters: 2
+U1 initRes: 3.06655893991e-07 finalRes: 6.77752610276e-09 nIters: 2
+U2 initRes: 0.0258110066116 finalRes: 0.000591538866459 nIters: 1
+he initRes: 9.97942738264e-07 finalRes: 2.26461783452e-08 nIters: 2
+p initRes: 8.92208685374e-07 finalRes: 3.81526125735e-08 nIters: 2
+Time step continuity errors : sum local = 1.44587534738e-07
+                                 global = 1.78982667789e-09
+                             cumulative = -0.00130773789583
+nuTilda initRes: 5.59703173043e-06 finalRes: 2.21821771944e-07 nIters: 2
+CL: 3.36565801894 final: 3.36565801894
+CD: 0.29025757316 final: 0.29025757316
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525463507887 final: 0.00525463507887
+flapSeparation: 0.0266478829948 final: 0.0266478829948
+yPlus min: 4.57985689989 max: 348.03137278 mean: 57.8178059505
+ExecutionTime = 33.74 s  ClockTime = 34 s
+
+Time = 1900
+
+U0 initRes: 3.61199845824e-07 finalRes: 1.84244342295e-08 nIters: 2
+U1 initRes: 1.09908420608e-07 finalRes: 4.45840070254e-09 nIters: 2
+U2 initRes: 0.0250204145504 finalRes: 0.000599246352555 nIters: 1
+he initRes: 5.92770330039e-07 finalRes: 1.4849829867e-08 nIters: 2
+p initRes: 4.09458293718e-07 finalRes: 2.19451746885e-08 nIters: 2
+Time step continuity errors : sum local = 8.31640554557e-08
+                                 global = 2.06522392493e-09
+                             cumulative = -0.00130773583061
+nuTilda initRes: 3.4050762474e-06 finalRes: 1.09405625891e-07 nIters: 2
+CL: 3.36563673617 final: 3.36563673617
+CD: 0.290300151166 final: 0.290300151166
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525454634521 final: 0.00525454634521
+flapSeparation: 0.0266438163653 final: 0.0266438163653
+yPlus min: 4.5785351154 max: 348.015376597 mean: 57.8203370536
+ExecutionTime = 34.75 s  ClockTime = 35 s
+
+Time = 2000
+
+U0 initRes: 3.05617931233e-07 finalRes: 1.62304133849e-08 nIters: 2
+U1 initRes: 1.37671124092e-07 finalRes: 4.47653262671e-09 nIters: 2
+U2 initRes: 0.0248739689438 finalRes: 0.000598292525282 nIters: 1
+he initRes: 4.15609209448e-07 finalRes: 1.06459346928e-08 nIters: 2
+p initRes: 3.95128340495e-07 finalRes: 2.16849233859e-08 nIters: 2
+Time step continuity errors : sum local = 8.21789807419e-08
+                                 global = 6.70922572746e-10
+                             cumulative = -0.00130773515969
+nuTilda initRes: 1.33395951859e-06 finalRes: 3.76724318978e-08 nIters: 2
+CL: 3.36567660079 final: 3.36567660079
+CD: 0.290326406571 final: 0.290326406571
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525447306763 final: 0.00525447306763
+flapSeparation: 0.0266690097313 final: 0.0266690097313
+yPlus min: 4.57908581037 max: 348.000638819 mean: 57.8210659662
+ExecutionTime = 35.75 s  ClockTime = 36 s
+
+Time = 2100
+
+U0 initRes: 1.9083288882e-07 finalRes: 9.75065838289e-09 nIters: 2
+U1 initRes: 1.12796074981e-07 finalRes: 2.89632255825e-09 nIters: 2
+U2 initRes: 0.0249798380762 finalRes: 0.000629089519236 nIters: 1
+he initRes: 3.5851001073e-07 finalRes: 9.03755511748e-09 nIters: 2
+p initRes: 3.26234047584e-07 finalRes: 1.50025723034e-08 nIters: 2
+Time step continuity errors : sum local = 5.68561877714e-08
+                                 global = 6.50284984195e-10
+                             cumulative = -0.0013077345094
+nuTilda initRes: 1.17218266806e-06 finalRes: 5.88172776827e-08 nIters: 2
+CL: 3.36571996795 final: 3.36571996795
+CD: 0.290333681903 final: 0.290333681903
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525444749521 final: 0.00525444749521
+flapSeparation: 0.026693301907 final: 0.026693301907
+yPlus min: 4.57662669471 max: 347.993662115 mean: 57.8204023937
+ExecutionTime = 36.75 s  ClockTime = 37 s
+
+Time = 2200
+
+U0 initRes: 9.10902283198e-08 finalRes: 4.71458294688e-09 nIters: 2
+U1 initRes: 4.95339981698e-08 finalRes: 1.30275485436e-09 nIters: 2
+U2 initRes: 0.0234728666454 finalRes: 0.000564492600501 nIters: 1
+he initRes: 2.29019173704e-07 finalRes: 5.42336985526e-09 nIters: 2
+p initRes: 1.7942591892e-07 finalRes: 7.01159467288e-09 nIters: 2
+Time step continuity errors : sum local = 2.65725924449e-08
+                                 global = -9.04730196363e-12
+                             cumulative = -0.00130773451845
+nuTilda initRes: 1.21238025331e-06 finalRes: 4.67381242062e-08 nIters: 2
+CL: 3.36573689046 final: 3.36573689046
+CD: 0.290327360332 final: 0.290327360332
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525446217373 final: 0.00525446217373
+flapSeparation: 0.0267060838177 final: 0.0267060838177
+yPlus min: 4.57061830218 max: 347.994980018 mean: 57.8193046294
+ExecutionTime = 37.75 s  ClockTime = 38 s
+
+Time = 2300
+
+U0 initRes: 7.66927742886e-08 finalRes: 4.28370922519e-09 nIters: 2
+U1 initRes: 3.63021379896e-08 finalRes: 1.44620057002e-09 nIters: 2
+U2 initRes: 0.0238623811847 finalRes: 0.00057052296189 nIters: 1
+he initRes: 1.28016163919e-07 finalRes: 3.32392138043e-09 nIters: 2
+p initRes: 8.89901250296e-08 finalRes: 6.37302812329e-09 nIters: 2
+Time step continuity errors : sum local = 2.41525119773e-08
+                                 global = -3.08858183371e-11
+                             cumulative = -0.00130773454934
+nuTilda initRes: 7.0163203767e-07 finalRes: 2.26081045268e-08 nIters: 2
+CL: 3.36572541822 final: 3.36572541822
+CD: 0.290317023382 final: 0.290317023382
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525449047551 final: 0.00525449047551
+flapSeparation: 0.0267048594782 final: 0.0267048594782
+yPlus min: 4.57154924847 max: 347.999859808 mean: 57.8184964423
+ExecutionTime = 38.76 s  ClockTime = 39 s
+
+Time = 2400
+
+U0 initRes: 8.43747709401e-08 finalRes: 4.60830610856e-09 nIters: 2
+U1 initRes: 5.68913373916e-08 finalRes: 1.60818939578e-09 nIters: 2
+U2 initRes: 0.0239007097918 finalRes: 0.000590286503937 nIters: 1
+he initRes: 9.55440492647e-08 finalRes: 2.52010600088e-09 nIters: 2
+p initRes: 1.13136023698e-07 finalRes: 7.20955741857e-09 nIters: 2
+Time step continuity errors : sum local = 2.73224954595e-08
+                                 global = -1.08785793971e-10
+                             cumulative = -0.00130773465812
+nuTilda initRes: 3.1960488954e-07 finalRes: 1.07838784731e-08 nIters: 2
+CL: 3.36570070842 final: 3.36570070842
+CD: 0.290310133832 final: 0.290310133832
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525451235476 final: 0.00525451235476
+flapSeparation: 0.0266957035287 final: 0.0266957035287
+yPlus min: 4.5763233118 max: 348.004003243 mean: 57.8181828336
+ExecutionTime = 39.76 s  ClockTime = 40 s
+
+Time = 2500
+
+U0 initRes: 6.01651202899e-08 finalRes: 3.08083201378e-09 nIters: 2
+U1 initRes: 4.6421161603e-08 finalRes: 1.09993170726e-09 nIters: 2
+U2 initRes: 0.0240216231512 finalRes: 0.000579768257232 nIters: 1
+he initRes: 9.21193844883e-08 finalRes: 2.31648678674e-09 nIters: 2
+p initRes: 1.02228313177e-07 finalRes: 5.54030191085e-09 nIters: 2
+Time step continuity errors : sum local = 2.09961679557e-08
+                                 global = -4.88464727027e-11
+                             cumulative = -0.00130773470697
+nuTilda initRes: 3.65738113175e-07 finalRes: 1.80364979312e-08 nIters: 2
+CL: 3.36567790617 final: 3.36567790617
+CD: 0.290308410061 final: 0.290308410061
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525452184966 final: 0.00525452184966
+flapSeparation: 0.0266866669648 final: 0.0266866669648
+yPlus min: 4.57999957109 max: 348.005963419 mean: 57.8182283727
+ExecutionTime = 40.77 s  ClockTime = 41 s
+
+Time = 2600
+
+U0 initRes: 3.45959653108e-08 finalRes: 1.65727655571e-09 nIters: 2
+U1 initRes: 2.51801580722e-08 finalRes: 2.4765529091e-09 nIters: 1
+U2 initRes: 0.0233652660233 finalRes: 0.000511049307719 nIters: 1
+he initRes: 6.31988516251e-08 finalRes: 1.41674434943e-09 nIters: 2
+p initRes: 5.75349535212e-08 finalRes: 2.91092901391e-09 nIters: 2
+Time step continuity errors : sum local = 1.10315033539e-08
+                                 global = -1.1045245376e-10
+                             cumulative = -0.00130773481742
+nuTilda initRes: 3.77592351347e-07 finalRes: 1.46464878148e-08 nIters: 2
+CL: 3.36566404933 final: 3.36566404933
+CD: 0.290309956899 final: 0.290309956899
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525452134186 final: 0.00525452134186
+flapSeparation: 0.0266815492472 final: 0.0266815492472
+yPlus min: 4.57966830507 max: 348.006002064 mean: 57.8184015827
+ExecutionTime = 41.77 s  ClockTime = 42 s
+
+Time = 2700
+
+U0 initRes: 2.56218610336e-08 finalRes: 1.19105033046e-09 nIters: 2
+U1 initRes: 1.01631170001e-08 finalRes: 2.40953805746e-10 nIters: 2
+U2 initRes: 0.0219499194898 finalRes: 0.00055385101977 nIters: 1
+he initRes: 3.72757606386e-08 finalRes: 8.71979326597e-10 nIters: 2
+p initRes: 2.91231964506e-08 finalRes: 1.52660856445e-09 nIters: 2
+Time step continuity errors : sum local = 5.78535136879e-09
+                                 global = 2.74118227761e-11
+                             cumulative = -0.00130773479001
+nuTilda initRes: 2.23403711754e-07 finalRes: 7.21245192329e-09 nIters: 2
+CL: 3.36565854687 final: 3.36565854687
+CD: 0.290312412875 final: 0.290312412875
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525451670948 final: 0.00525451670948
+flapSeparation: 0.0266801555668 final: 0.0266801555668
+yPlus min: 4.57951717147 max: 348.005089719 mean: 57.8185275592
+ExecutionTime = 42.78 s  ClockTime = 43 s
+
+Time = 2786
+Minimal residual 9.97464310156e-08 satisfied the prescribed tolerance 1e-07
+
+CL: 3.3656578975 final: 3.3656578975
+CD: 0.290314022097 final: 0.290314022097
+skewness: 1.00858932983 final: 1.00858932983
+nonOrtho: 39.9824178588 final: 39.9824178588
+mainSeparation: 0.00525451338783 final: 0.00525451338783
+flapSeparation: 0.0266807222605 final: 0.0266807222605
+End
+
+Printing Primal Residual Statistics.
+U Residual Norm2: (2.78068665869 0.885033932772 9.67662954549e-09)
+U Residual Mean: (0.00792152636127 0.00203809796933 5.37970646591e-11)
+U Residual Max: (0.161063165883 0.0834775613039 6.73382619713e-10)
+p Residual Norm2: 0.0160872000139
+p Residual Mean: 1.17192208926e-05
+p Residual Max: 0.0075150415545
+T Residual Norm2: 543.62312515
+T Residual Mean: 1.43029446957
+T Residual Max: 31.3779671004
+nuTilda Residual Norm2: 0.000398116310115
+nuTilda Residual Mean: 8.53396358694e-07
+nuTilda Residual Max: 3.78275480687e-05
+phi Residual Norm2: 0.000119354800428
+phi Residual Mean: 1.44048511972e-07
+phi Residual Max: 8.63923289304e-06
+Total Residual Norm2: 543.630957507
+ 
+ 
+DAFoam solverAD.calcJacTVecProduct argument 2 is strided (shape=(10859,), strides=(16,)); using a C-contiguous transfer buffer.
+Computing d[CL]/d[aero_states]^T * psi 43.5 s
+DAFoam solverAD.calcJacTVecProduct argument 2 is strided (shape=(6948,), strides=(16,)); using a C-contiguous transfer buffer.
+Computing d[CL]/d[aero_vol_coords]^T * psi 43.55 s
+DAFoam solverAD.calcJacTVecProduct argument 2 is strided (shape=(2,), strides=(16,)); using a C-contiguous transfer buffer.
+Computing d[CL]/d[patchV]^T * psi 43.73 s
+Checking if Coloring file exists..
+dRdWCon Created. 45.6 s
+Calculating dRdW Coloring... 45.6 s
+Calculating dRdW Coloring..
+Parallel Distance 2 Graph Coloring....
+MaxCols: 215
+AllNonZeros: 14857607
+nUniqueCols: 12208
+ColorSweep: 0   45.85 s
+number of uncolored: 142160 16
+ColorSweep: 100   46.9 s
+number of uncolored: 86276 16
+ColorSweep: 200   47.94 s
+number of uncolored: 32577 16
+ColorSweep: 300   48.95 s
+number of uncolored: 866 10
+ColorSweep: 333   49.3 s
+number of uncolored: 0 0
+Global ColorSweep: 0   49.32 s
+Number of Uncolored: 29627 16
+Global ColorSweep: 100   50.92 s
+Number of Uncolored: 24461 16
+Global ColorSweep: 200   52.51 s
+Number of Uncolored: 19578 16
+Global ColorSweep: 300   54.09 s
+Number of Uncolored: 12327 16
+Global ColorSweep: 400   55.68 s
+Number of Uncolored: 4010 16
+Global ColorSweep: 500   57.23 s
+Number of Uncolored: 412 12
+Global ColorSweep: 551   58.02 s
+Number of Uncolored: 0 0
+Ncolors: 552
+Validating Coloring...
+No Conflicting Colors Found!
+ nJacConColors: 552
+Writing Colors to dRdWColoring_16
+Calculating dRdW Coloring... Completed! 58.08 s
+Moving time 2786 to 0.0001
+Driver total derivatives for iteration: 1
+---------------------------------------------
+Computing dRdWTPC 58.09 s
+Initializing dRdWCon. 58.09 s
+dRdWCon Created. 59.18 s
+Reading Coloring dRdWColoring_16
+Validating Coloring...
+No Conflicting Colors Found!
+Partial derivative matrix created. 59.22 s
+dRdWTPC: 0 of 552, ExecutionTime: 59.24 s
+dRdWTPC: 100 of 552, ExecutionTime: 60.48 s
+dRdWTPC: 200 of 552, ExecutionTime: 61.74 s
+dRdWTPC: 300 of 552, ExecutionTime: 63 s
+dRdWTPC: 400 of 552, ExecutionTime: 64.24 s
+dRdWTPC: 500 of 552, ExecutionTime: 65.47 s
+dRdWTPC: 551 of 552, ExecutionTime: 66.11 s
+Solver Type: gmres
+GMRES Restart: 2000
+ASM Overlap: 1
+Global PC Iters: 0
+Local PC Iters: 1
+Mat ReOrdering: natural
+ILU PC Fill Level: 1
+GMRES Max Iterations: 2000
+GMRES Relative Tolerance: 1e-06
+GMRES Absolute Tolerance: 1e-14
+Solving Linear Equation... 65.92 s
+Main iteration 0 KSP Residual norm 6.282369399219e+00 66.24 s. 
+Main iteration 100 KSP Residual norm 2.775347998341e-03 72.98 s. 
+Main iteration 188 KSP Residual norm 6.230928694829e-06 79.66 s 
+**Completed**! Total iterations: 188. PetscConvergedReason: 2. 79.66 s
+Residual tolerance satisfied, solution finished!
+Computing d[aero_residuals]/d[aero_vol_coords]^T * psi 79.73 s
+Computing d[aero_residuals]/d[patchV]^T * psi 80.13 s
+{('high_lift.aero_post.CL', 'patchV'): array([[0.01289891]]), ('high_lift.aero_post.CL', 'flapRotation'): array([[0.03219143]]), ('high_lift.aero_post.CL', 'flapTranslation'): array([[ 0.65448782, -6.59437183]]), ('high_lift.aero_post.CL', 'mainShape'): array([[-0.71534038,  0.91041293,  0.17017919,  0.97267058,  0.21909323,
+         1.12040409,  0.20025232,  0.67151477,  0.2372021 ,  0.21007512,
+         1.16638868,  1.14351065, -1.82030548, -0.08552451]]), ('high_lift.aero_post.CL', 'flapShape'): array([[ 0.28137139,  0.35767434,  0.42277238,  1.27501928,  0.69737817,
+         1.50812795, -0.04269504,  0.56671107,  1.96074581,  0.8387101 ]])}
+Finalising parallel run
+Finalising parallel run

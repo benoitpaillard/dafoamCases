@@ -1,0 +1,29 @@
+cas /tmp/claude-cfdcheck/R100, temps 15000
+forces0  CDx total -0.2402 = pression -0.2533 + frottement 0.0131 | CLy total 2.4439
+forces1  CDx total 0.3857 = pression 0.3816 + frottement 0.0041 | CLy total 0.6385
+
+profile0  corde 0.996 m, 264 faces, Cp min -7.46, Cp max 1.02, y+ moyen 11.6 (min 0.3 max 40.8)
+  x/c      extrados: faces  %inverse  Cp  |  intrados: faces  %inverse  Cp
+  0.0-0.1      33       0     -1.61   |      33      58     -2.79
+  0.1-0.2      10       0     -4.06   |      10       0      0.52
+  0.2-0.3       9       0     -4.58   |       9       0      0.97
+  0.3-0.4       8       0     -5.14   |       7       0      0.96
+  0.4-0.5       7       0     -5.48   |       7       0      0.96
+  0.5-0.6       7       0     -5.35   |       7       0      0.95
+  0.6-0.7       8       0     -4.76   |       8       0      0.94
+  0.7-0.8       9       0     -3.89   |       8       0      0.92
+  0.8-0.9      11       0     -2.81   |      10       0      0.90
+  0.9-1.0      31      23     -0.51   |      31      58     -0.80
+
+profile1  corde 0.998 m, 275 faces, Cp min -3.66, Cp max 1.01, y+ moyen 7.4 (min 0.2 max 19.8)
+  x/c      extrados: faces  %inverse  Cp  |  intrados: faces  %inverse  Cp
+  0.0-0.1      30      33     -1.10   |      29      59      0.09
+  0.1-0.2       9       0     -0.59   |       8       0      0.42
+  0.2-0.3       9       0     -0.60   |       8       0      0.68
+  0.3-0.4       9       0     -0.93   |       9       0      0.90
+  0.4-0.5       9       0     -0.71   |       9       0      0.87
+  0.5-0.6       9       0     -0.54   |       9       0      0.83
+  0.6-0.7      10       0     -0.18   |       9       0      0.53
+  0.7-0.8       9       0      0.03   |       9       0      0.38
+  0.8-0.9       9       0      0.07   |       9       0      0.36
+  0.9-1.0      34       0      0.15   |      33       3      0.15

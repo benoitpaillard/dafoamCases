@@ -7,6 +7,7 @@ DAFoam run script for the NACA0012 airfoil at low-speed
 # Imports
 # =============================================================================
 import os,glob
+import subprocess
 import argparse
 import numpy as np
 import json
@@ -29,6 +30,20 @@ args = parser.parse_args()
 
 
 profiles=['profile'+str(i) for i in range(len(glob.glob('profile*.stl')))]
+
+
+def reconstruct_latest_for_post():
+    """Write the latest decomposed moving mesh/fields to the root case."""
+    if MPI.COMM_WORLD.rank == 0:
+        for cmd in [
+            "reconstructParMesh -latestTime",
+            "reconstructPar -latestTime",
+            "foamToVTK -latestTime -overwrite -name VTK_latest -no-fields",
+        ]:
+            status = subprocess.call(cmd, shell=True)
+            if status != 0:
+                print(f"Warning: {cmd} failed with status {status}", flush=True)
+    MPI.COMM_WORLD.Barrier()
 
 
 # =============================================================================
@@ -95,6 +110,61 @@ def _get_constraint_points(profile_index=REAR_PROFILE_INDEX):
 ANCHOR_POINT_1, REAR_AXIS_POINT_A_1, REAR_AXIS_POINT_B_1, REAR_AXIS_REF_CHORD_1 = _get_constraint_points()
 
 
+def _get_main_ffd_shape0_limits(profile_index=0, min_gap=0.06, max_tip_shear=0.02):
+    ffd_file = f"FFD/profile{profile_index}.xyz"
+    arr = np.loadtxt(ffd_file)
+    if arr.shape[0] != 3:
+        raise ValueError(f"{ffd_file} must contain x/y/z rows")
+
+    n_x = arr.shape[1] // 4
+    y = arr[1, : 2 * n_x]
+    gaps = []
+    for i in range(1, n_x // 2):
+        gaps.append(y[i] - y[n_x + i])
+
+    if not gaps:
+        raise ValueError(f"Could not build main FFD gap constraints from {ffd_file}")
+
+    return np.array(gaps), float(min_gap), float(max_tip_shear)
+
+
+MAIN_FFD_GAPS_0, MAIN_FFD_MIN_GAP_0, MAIN_FFD_MAX_TIP_SHEAR_0 = _get_main_ffd_shape0_limits()
+
+
+class MainFfdNoCrossConstraint(om.ExplicitComponent):
+    """Keep the main-element FFD rows separated and limit tip x-shear."""
+
+    def initialize(self):
+        self.options.declare("initial_gaps", types=np.ndarray)
+        self.options.declare("n_shape", types=int)
+
+    def setup(self):
+        self.initial_gaps = self.options["initial_gaps"]
+        self.n_gap = len(self.initial_gaps)
+        self.n_shape = self.options["n_shape"]
+
+        self.add_input("shape0", shape=self.n_shape)
+        self.add_output("gap", shape=self.n_gap)
+        self.add_output("tipShear", shape=1)
+
+        gap_rows = []
+        gap_cols = []
+        gap_vals = []
+        for i in range(self.n_gap):
+            gap_rows.extend([i, i])
+            gap_cols.extend([2 * i, 2 * i + 1])
+            gap_vals.extend([1.0, -1.0])
+
+        self.declare_partials("gap", "shape0", rows=np.array(gap_rows), cols=np.array(gap_cols), val=np.array(gap_vals))
+        self.declare_partials("tipShear", "shape0", rows=np.array([0]), cols=np.array([self.n_shape - 1]), val=np.array([1.0]))
+
+    def compute(self, inputs, outputs):
+        shape0 = inputs["shape0"]
+        for i in range(self.n_gap):
+            outputs["gap"][i] = self.initial_gaps[i] + shape0[2 * i] - shape0[2 * i + 1]
+        outputs["tipShear"] = shape0[-1]
+
+
 class RearAxisAnchorConstraint(om.ExplicitComponent):
     """Constraint g = 0 enforcing that anchor, A, and B remain colinear in x-y."""
 
@@ -140,25 +210,102 @@ class RearAxisAnchorConstraint(om.ExplicitComponent):
         partials["rearAxisThroughAnchor", "anchor"] = np.array([by, -bx, 0.0]) / c2
         partials["rearAxisThroughAnchor", "axis_b"] = np.array([-ay, ax, 0.0]) / c2
         partials["rearAxisThroughAnchor", "axis_a"] = np.array([ay - by, bx - ax, 0.0]) / c2
+
+
+class PatchVelocityToU(om.ExplicitComponent):
+    """Convert fixed-speed AoA input into the inlet velocity vector."""
+
+    def setup(self):
+        self.add_input("patchV", val=np.array([U0, aoa0]))
+        self.add_output("inoutU", val=np.array([U0, 0.0, 0.0]))
+        self.declare_partials("inoutU", "patchV", rows=[0, 0, 1, 1], cols=[0, 1, 0, 1])
+
+    def compute(self, inputs, outputs):
+        u_mag, aoa_deg = inputs["patchV"]
+        aoa_rad = np.deg2rad(aoa_deg)
+        outputs["inoutU"] = np.array([u_mag * np.cos(aoa_rad), u_mag * np.sin(aoa_rad), 0.0])
+
+    def compute_partials(self, inputs, partials):
+        u_mag, aoa_deg = inputs["patchV"]
+        aoa_rad = np.deg2rad(aoa_deg)
+        deg = np.pi / 180.0
+        partials["inoutU", "patchV"] = np.array(
+            [
+                np.cos(aoa_rad),
+                -u_mag * np.sin(aoa_rad) * deg,
+                np.sin(aoa_rad),
+                u_mag * np.cos(aoa_rad) * deg,
+            ]
+        )
+
+
+class FlowAlignedAeroCoeffs(om.ExplicitComponent):
+    """Rotate fixed-frame force coefficients into drag/lift axes."""
+
+    def setup(self):
+        self.add_input("forceX", val=np.zeros(1))
+        self.add_input("forceY", val=np.zeros(1))
+        self.add_input("patchV", val=np.array([U0, aoa0]))
+        self.add_output("CD", val=np.zeros(1))
+        self.add_output("CL", val=np.zeros(1))
+        self.declare_partials("CD", "forceX")
+        self.declare_partials("CD", "forceY")
+        self.declare_partials("CL", "forceX")
+        self.declare_partials("CL", "forceY")
+        self.declare_partials("CD", "patchV", rows=[0, 0], cols=[0, 1])
+        self.declare_partials("CL", "patchV", rows=[0, 0], cols=[0, 1])
+
+    def compute(self, inputs, outputs):
+        force_x = inputs["forceX"][0]
+        force_y = inputs["forceY"][0]
+        aoa_rad = np.deg2rad(inputs["patchV"][1])
+        c = np.cos(aoa_rad)
+        s = np.sin(aoa_rad)
+        outputs["CD"] = force_x * c + force_y * s
+        outputs["CL"] = -force_x * s + force_y * c
+
+    def compute_partials(self, inputs, partials):
+        force_x = inputs["forceX"][0]
+        force_y = inputs["forceY"][0]
+        aoa_rad = np.deg2rad(inputs["patchV"][1])
+        c = np.cos(aoa_rad)
+        s = np.sin(aoa_rad)
+        deg = np.pi / 180.0
+        cd = force_x * c + force_y * s
+        cl = -force_x * s + force_y * c
+
+        partials["CD", "forceX"] = c
+        partials["CD", "forceY"] = s
+        partials["CL", "forceX"] = -s
+        partials["CL", "forceY"] = c
+        partials["CD", "patchV"] = np.array([0.0, cl * deg])
+        partials["CL", "patchV"] = np.array([0.0, -cd * deg])
+
+
 # =============================================================================
 # Input Parameters
 # =============================================================================
 U0 = 5.0
 p0 = 0.0
 nuTilda0 = 4.5e-5#nu*4.349*(turbl)**0.25
-CL_target = 3.099999999999999
+CL_target = 2.7
 aoa0 = 0
 #A0 = 1*(1+0.5+0.5)
 A0 = .1*(len(profiles))
 # rho is used for normalizing CD and CL
 rho0 = 1.0
+MAIN_THICKNESS_MIN = 0.04
+MAIN_THICKNESS_MAX = 0.10
+MAIN_CENTER_THICKNESS_MIN = 0.06
 
 # Input parameters for DAFoam
 daOptions = {
-#"writeDeformedFFDs": True,
+"writeDeformedFFDs": True,
     "designSurfaces": profiles,
     "solverName": "DASimpleFoam",
     "primalMinResTol": 1.0e-4,
+    "primalMinIters": 400,
+    "primalFuncStdTol": {"tol": 1.0e-5, "funcName": "CD", "nStepsFrac": 0.4},
 #    "printInterval":10,
 #    "writeMinorIterations":True,
     "primalBC": {
@@ -167,21 +314,22 @@ daOptions = {
         "nuTilda0": {"variable": "nuTilda", "patches": ["inout"], "value": [nuTilda0]},
         "useWallFunction": True,
     },
+    # Keep DAFoam on fixed-frame forces; OpenMDAO rotates these to flow axes.
     "function": {
         "CD": {
             "type": "force",
             "source": "patchToFace",
             "patches": profiles,
-            "directionMode": "parallelToFlow",
-            "patchVelocityInputName": "patchV",
+            "directionMode": "fixedDirection",
+            "direction": [1.0, 0.0, 0.0],
             "scale": 1.0 / (0.5 * U0 * U0 * A0 * rho0),
         },
         "CL": {
             "type": "force",
             "source": "patchToFace",
             "patches": profiles,
-            "directionMode": "normalToFlow",
-            "patchVelocityInputName": "patchV",
+            "directionMode": "fixedDirection",
+            "direction": [0.0, 1.0, 0.0],
             "scale": 1.0 / (0.5 * U0 * U0 * A0 * rho0),
         },
         "skewness": {
@@ -193,7 +341,9 @@ daOptions = {
         },
         "nonOrtho": {
             "type": "meshQualityKS",
-            "source": "allCells",
+            "source": "boxToCell",
+            "min": [0.0, -1.0, -1.0],
+            "max": [2.0, 1.0,  1.0],
             "coeffKS": 1.0,
             "metric": "nonOrthoAngle",
             "scale": 1.0,
@@ -213,14 +363,14 @@ daOptions = {
         "nuTilda": nuTilda0 * 10.0,
         "phi": 1.0,
     },
-    "checkMeshThreshold": {"maxAspectRatio": 500000.0, "maxNonOrth": 89.9, "maxSkewness": 30.0},
+    "checkMeshThreshold": {"maxAspectRatio": 500000.0, "maxNonOrth": 80, "maxSkewness": 25.0, "maxIncorrectlyOrientedFaces": 0,},
     "inputInfo": {
         "aero_vol_coords": {"type": "volCoord", "components": ["solver", "function"]},
-        "patchV": {
-            "type": "patchVelocity",
+        "inoutU": {
+            "type": "patchVar",
+            "varName": "U",
+            "varType": "vector",
             "patches": ["inout"],
-            "flowAxis": "x",
-            "normalAxis": "y",
             "components": ["solver", "function"],
         },
     },
@@ -258,6 +408,12 @@ class Top(Multipoint):
             "rear_axis_anchor_con",
             RearAxisAnchorConstraint(c_ref=REAR_AXIS_REF_CHORD_1),
         )
+        self.add_subsystem(
+            "main_ffd_no_cross_con",
+            MainFfdNoCrossConstraint(initial_gaps=MAIN_FFD_GAPS_0, n_shape=2 * len(MAIN_FFD_GAPS_0) + 1),
+        )
+        self.add_subsystem("patch_velocity_to_u", PatchVelocityToU())
+        self.add_subsystem("flow_aligned_aero", FlowAlignedAeroCoeffs())
 
         # add a scenario (flow condition) for optimization, we pass the builder
         # to the scenario to actually run the flow and adjoint
@@ -269,6 +425,9 @@ class Top(Multipoint):
         # need to manually connect the x_aero0 between the geometry component and the scenario1
         # scenario group
         self.connect("geometry.x_aero0", "scenario1.x_aero")
+        self.connect("patch_velocity_to_u.inoutU", "scenario1.inoutU")
+        self.connect("scenario1.aero_post.CD", "flow_aligned_aero.forceX")
+        self.connect("scenario1.aero_post.CL", "flow_aligned_aero.forceY")
 
     def configure(self):
 
@@ -288,6 +447,8 @@ class Top(Multipoint):
         self.geometry.nom_addPointSet(REAR_AXIS_POINT_B_1, "rear_axis_b_profile1")
 
         idx3 = np.arange(3, dtype=int)
+
+        self.scenario1.coupling.solver.add_dvgeo(self.geometry.DVGeo)
 
         self.connect("geometry.anchor_profile1", "rear_axis_anchor_con.anchor", src_indices=idx3)
         self.connect("geometry.rear_axis_a_profile1", "rear_axis_anchor_con.axis_a", src_indices=idx3)
@@ -373,14 +534,15 @@ class Top(Multipoint):
         self.geometry.nom_addShapeFunctionDV(dvName="shape0", shapes=shapes0)
         self.dvs.add_output("shape0", val=np.array([0] * len(shapes0)))
         self.connect("shape0", "geometry.shape0")
+        self.connect("shape0", "main_ffd_no_cross_con.shape0")
         
 #        self.geometry.nom_addShapeFunctionDV(dvName="shape1", shapes=shapes1)
 #        self.dvs.add_output("shape1", val=np.array([0] * len(shapes1)))
 #        self.connect("shape1", "geometry.shape1")
         
         self.dvs.add_output("patchV", val=np.array([U0, aoa0]))
-        # manually connect the dvs output to the geometry and scenario1
-        self.connect("patchV", "scenario1.patchV")
+        self.connect("patchV", "patch_velocity_to_u.patchV")
+        self.connect("patchV", "flow_aligned_aero.patchV")
 
     ##         setup the thickness constraints
         leList=[]
@@ -395,11 +557,16 @@ class Top(Multipoint):
 #            teList[ii][0,-1]=1e-4
 #            teList[ii][1,-1]=.1-1e-4
 #            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList[ii], teList[ii], nSpan=2, nChord=10)
-            leList=np.loadtxt('LEconsProfile'+str(ii))
+            leList=np.loadtxt('thicknessCons'+str(ii))
             leList[:,-1]=1e-4
-            teList=np.loadtxt('LEconsProfile'+str(ii))
+            teList=np.loadtxt('thicknessCons'+str(ii))
             teList[:,-1]=.1-1e-4
-            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList, teList, nSpan=8, nChord=2)
+            self.geometry.nom_addThicknessConstraints2D("thickcon"+str(ii), leList, teList, nSpan=8, nChord=2, scaled=False)
+            leListCenter=np.loadtxt('thicknessConsCenter'+str(ii))
+            leListCenter[:,-1]=1e-4
+            teListCenter=np.loadtxt('thicknessConsCenter'+str(ii))
+            teListCenter[:,-1]=.1-1e-4
+            self.geometry.nom_addThicknessConstraints2D("thickconCenter"+str(ii), leListCenter, teListCenter, nSpan=2, nChord=2, scaled=False)
                             ###         setup the volume constraints
 #            self.geometry.nom_addVolumeConstraint("volcon"+str(ii), leList[ii], teList[ii], nSpan=2, nChord=10)
 #            self.geometry.nom_addCurvatureConstraint1D("curvature1",start=[0.1, 0, 0.05],end=[0.9, 0, 0.05],nPts=20,axis=[0, 1, 0],curvatureType="mean",scaled=False,)
@@ -413,9 +580,18 @@ class Top(Multipoint):
 #            self.add_constraint("geometry.linearcon2"+str(ii), equals=0.0, scaler=1.0, linear=True)
 
         self.add_design_var("shape0", lower=-.05, upper=.05, scaler=10)
-        self.add_constraint("geometry.thickcon0", lower=1., upper=2., scaler=1)
+#        self.add_constraint("geometry.thickcon0", lower=.8, upper=2., scaler=1)### Relative
+        self.add_constraint("geometry.thickcon0", lower=MAIN_THICKNESS_MIN, upper=MAIN_THICKNESS_MAX, scaler=1)### Absolute
+        self.add_constraint("geometry.thickconCenter0", lower=MAIN_CENTER_THICKNESS_MIN, upper=1, scaler=1)
 #        self.add_constraint("geometry.thickcon0", equals=1., scaler=1)
         self.add_constraint("rear_axis_anchor_con.rearAxisThroughAnchor", lower=-2e-3, upper=2e-3, scaler=10.0)
+        self.add_constraint("main_ffd_no_cross_con.gap", lower=MAIN_FFD_MIN_GAP_0, scaler=10.0)
+        self.add_constraint(
+            "main_ffd_no_cross_con.tipShear",
+            lower=-MAIN_FFD_MAX_TIP_SHEAR_0,
+            upper=MAIN_FFD_MAX_TIP_SHEAR_0,
+            scaler=10.0,
+        )
         self.add_design_var("translate1", lower=[-0.05, -0.05], upper=[0.05, 0.05], scaler=10)
         self.add_design_var("twist1", lower=-3.0, upper=3.0, scaler=0.2)
         
@@ -424,8 +600,8 @@ class Top(Multipoint):
 
         # add objective and constraints to the top level
 #        self.add_objective("scenario1.aero_post.CL", scaler=-1.0)
-        self.add_objective("scenario1.aero_post.CD", scaler=1.0)
-        self.add_constraint("scenario1.aero_post.CL", equals=CL_target, scaler=1.0)
+        self.add_objective("flow_aligned_aero.CD", scaler=1.0)
+        self.add_constraint("flow_aligned_aero.CL", equals=CL_target, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.CL", lower=CL_target, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.CD", upper=10, scaler=1.0)
 #        self.add_constraint("scenario1.aero_post.skewness", upper=6.0, scaler=1.0)
@@ -489,7 +665,7 @@ if args.optimizer == "IPOPT":
 #    "output_file": "opt_IPOPT_debug.txt",
     
     ######### PROD
-            "max_iter": 100,# for cl opt 3
+        "max_iter": 50,#100,# for cl opt 3
         "tol": 1.0e-4,
         "constr_viol_tol": 1e-4,
         "dual_inf_tol": 1e-3,
@@ -527,10 +703,19 @@ prob.driver.options["print_opt_prob"] = True
 prob.driver.hist_file = "OptView.hst"
 
 if args.task == "run_driver":
-    # solve CL
-#    optFuncs.findFeasibleDesign(["scenario1.aero_post.CL"], ["patchV"], targets=[CL_target], designVarsComp=[1])
+    # Start IPOPT near the target lift using a finite-difference AoA update.
+    optFuncs.findFeasibleDesign(
+        ["flow_aligned_aero.CL"],
+        ["patchV"],
+        targets=[CL_target],
+        designVarsComp=[1],
+        epsFD=[0.1],
+        maxIter=4,
+        maxNewtonStep=[0.5],
+    )
     # run the optimization
     prob.run_driver()
+    reconstruct_latest_for_post()
     prob.model.geometry.DVGeo.writeTecplot("deformedFFD.dat")
     prob.model.geometry.DVGeo.writePlot3d("deformedFFD.xyz")
     # write the optimal design variable values to disk

@@ -7,13 +7,35 @@ if os.path.exists('profile'):os.remove('profile')
 
 if os.path.exists('box'):os.remove('box')
 
-mainJibRatio=1
+mainJibRatio=1.5
 jibL=2/(1+mainJibRatio)
 mainL=mainJibRatio*jibL
 
-rotations=[0,-24]#[0,-38.01979412]
-translations=[[0,0],[mainL-.01,-.05]]#[[0,0],[0.9664187219+.5,-0.05]]#[[0,0],[0.98,-.12]]
+rotations=[0,-30]#[0,-38.01979412]
+translations=[[0,0],[mainL-.025,-.1]]#[[0,0],[0.9664187219+.5,-0.05]]#[[0,0],[0.98,-.12]]
 scales=[mainL,jibL]#[1,1]
+
+
+def transform_points(points, rotation, scale, translation):
+    theta = math.radians(rotation)
+    rot = numpy.array([[math.cos(theta), -math.sin(theta)], [math.sin(theta), math.cos(theta)]])
+    return numpy.asarray(points)[:, :2].dot(rot.T) * scale + numpy.asarray(translation)
+
+
+def align_rear_axis_to_main_anchor(profiles, rotations, scales, translations):
+    anchor_band = transform_points(profiles[0], rotations[0], scales[0], translations[0])
+    anchor_band = anchor_band[(anchor_band[:, 0] > 0.45) & (anchor_band[:, 0] < 0.55)]
+    anchor = numpy.array([0.5, anchor_band[:, 1].mean()])
+
+    rear = transform_points(profiles[1], rotations[1], scales[1], translations[1])
+    x_min = rear[:, 0].min()
+    x_span = rear[:, 0].max() - x_min
+    axis_a = rear[rear[:, 0] <= x_min + 0.02 * x_span].mean(axis=0)
+    axis_b = rear[rear[:, 0] >= rear[:, 0].max() - 0.02 * x_span].mean(axis=0)
+
+    axis = axis_b - axis_a
+    projection = axis_a + axis * numpy.dot(anchor - axis_a, axis) / numpy.dot(axis, axis)
+    translations[1] = (numpy.asarray(translations[1]) + anchor - projection).tolist()
 
 
 ##Generating profile
@@ -27,9 +49,12 @@ profile0=numpy.loadtxt('profile0')
 if os.path.exists('profile1'):os.remove('profile1')
 
 #os.system('xfoil << EOF\n naca9401\n gdes \ntset\n\n0.2\n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
-os.system('xfoil << EOF\n naca9401\n gdes \n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
+#os.system('xfoil << EOF\n naca9401\n gdes \n tgap 0.005\n0.3\nlera 5 0.1\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
+#os.system('xfoil << EOF\n naca2401\n gdes \n tgap 0.005\n0.3\nlera 100 0.05\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
+os.system('xfoil << EOF\n naca6409\n gdes \n tgap 0.005\n0.3\n\npcop\n psav profile1 \n quit \n EOF')#before tgap 0.015
 
 profiles=[list(profile0),list(numpy.loadtxt('profile1'))]
+align_rear_axis_to_main_anchor(profiles, rotations, scales, translations)
 
 profileWires=[Part.makePolygon([Base.Vector(*x) for x in profile+[profile[0]]]) for profile in profiles]
 
@@ -50,13 +75,17 @@ nPointFFD=int(len(box0)/2)
 if os.path.exists('box1'):os.remove('box1')
 
 #os.system('xfoil << EOF\n naca9403\n gdes \ntset\n\n0.2\n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
-os.system('xfoil << EOF\n naca9403\n gdes \n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
+#os.system('xfoil << EOF\n naca9403\n gdes \n tgap 0.015\n0.3\nlera 5 0.1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
+#os.system('xfoil << EOF\n naca2403\n gdes \n tgap 0.015\n0.3\nlera 200 0.05\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
+os.system('xfoil << EOF\n naca6412\n gdes \n tgap 0.03\n1\nlera 3 1\n\nppar\nn '+str(2*nPointFFD)+'\nt 1\np 0.1\n \n \n psav box1 \n quit \n EOF')
 
 boxes=[box0,numpy.loadtxt('box1')]
 
 ## for airfoils
 boxes[1][int(len(boxes[1])/2)-1]=[0,0.005]
 boxes[1][int(len(boxes[1])/2)]=[0,-0.005]
+boxes[1][:,0]*=1.04
+boxes[1][:,0]-=.02
 
 boxWires=[Part.makePolygon([Base.Vector(*x) for x in box]) for box in boxes]
 

@@ -33,3 +33,32 @@ DebugSwitches
 {
     SolverPerformance 0;
 }
+
+functions
+{
+    coeffs
+    {
+        type            forceCoeffs;
+        libs            ("libforces.so");
+
+        patches         ("profile.*");
+        rho             rhoInf;
+        rhoInf          1;
+
+        CofR            (0 0 0);
+        liftDir         (0 1 0);
+        dragDir         (1 0 0);
+        pitchAxis       (0 0 1);
+
+        magUInf         5;
+        lRef            1;
+        Aref            0.2;
+
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   100;
+        log             false;
+    }
+
+}

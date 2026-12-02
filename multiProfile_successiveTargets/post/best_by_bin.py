@@ -10,6 +10,10 @@ def bin_lower_edge(cl: float, bin_width: float = 0.1) -> float:
     eps = 1e-12
     return math.floor((cl + eps) / bin_width) * bin_width
 
+def bin_label(value: float, bin_width: float) -> str:
+    digits = max(1, len(f"{bin_width:.10f}".rstrip("0").split(".")[-1]))
+    return f"{value:.{digits}f}"
+
 def main():
     # Usage: python best_by_bin.py combined_CL_CD.csv best_by_bin.csv 2.5 4.0 0.1
     in_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("combined_CL_CD.csv")
@@ -48,14 +52,13 @@ def main():
 
     # Write sorted by bin
     with out_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["CL_bin_low", "CL_bin_high", "best_CL_over_CD", "path", "scenario", "CL", "CD"])
         for b0 in sorted(best.keys()):
             ratio, path, scenario, cl, cd = best[b0]
-            writer.writerow([f"{b0:.1f}", f"{(b0 + bin_width):.1f}", f"{ratio:.10g}", path, scenario, f"{cl:.10g}", f"{cd:.10g}"])
+            writer.writerow([bin_label(b0, bin_width), bin_label(b0 + bin_width, bin_width), f"{ratio:.10g}", path, scenario, f"{cl:.10g}", f"{cd:.10g}"])
 
     print(f"Wrote {len(best)} bins to {out_path}")
 
 if __name__ == "__main__":
     main()
-

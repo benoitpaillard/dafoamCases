@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
+import argparse
 import re
-import sys
 from pathlib import Path
 
-PAT = re.compile(
-    r"""['"](?P<key>[^'"]+)\.aero_post\.functionals\.(?P<coef>CL|CD)['"]\s*:\s*array\(\[\s*(?P<val>[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)\s*\]\)""",
+FLOAT_RE = r"[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?"
+
+OLD_PAT = re.compile(
+    rf"""['"](?P<key>[^'"]+)\.aero_post\.functionals\.(?P<coef>CL|CD)['"]\s*:\s*array\(\[\s*(?P<val>{FLOAT_RE})\s*\]\)""",
+    re.VERBOSE,
+)
+
+FLOW_ALIGNED_PAT = re.compile(
+    rf"""['"](?P<key>flow_aligned_aero)\.(?P<coef>CL|CD)['"]\s*:\s*array\(\[\s*(?P<val>{FLOAT_RE})\s*\]\)""",
     re.VERBOSE,
 )
 
@@ -14,8 +21,13 @@ def extract_pairs_from_text(text: str):
     in the order they appear.
     Returns list of (scenario_key, cl, cd).
     """
+    matches = []
+    for pat in (OLD_PAT, FLOW_ALIGNED_PAT):
+        for m in pat.finditer(text):
+            matches.append((m.start(), m))
+
     per_scenario = {}
-    for m in PAT.finditer(text):
+    for _, m in sorted(matches, key=lambda item: item[0]):
         key = m.group("key")
         coef = m.group("coef")
         val = float(m.group("val"))
@@ -39,18 +51,62 @@ def csv_escape(s: str) -> str:
         return '"' + s.replace('"', '""') + '"'
     return s
 
-def main():
-    # Usage:
-    #   python collect_logs.py ROOT_FOLDER OUTPUT_FILE
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
-    out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("all_CL_CD.csv")
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Collect CL/CD pairs from logOpt* files."
+    )
+    parser.add_argument("root", type=Path, help="Root folder containing the runs")
+    parser.add_argument(
+        "output",
+        nargs="?",
+        type=Path,
+        default=Path("all_CL_CD.csv"),
+        help="Output CSV (default: all_CL_CD.csv)",
+    )
+    parser.add_argument(
+        "-i",
+        "--include",
+        action="append",
+        default=[],
+        type=Path,
+        metavar="FOLDER",
+        help="Scan only this folder below ROOT; may be repeated",
+    )
+    return parser.parse_args()
 
-    matches = sorted(root.glob("**/logOpt*"))
-    matches = [p for p in matches if p.is_file()]
+def find_log_files(root: Path, includes):
+    search_roots = []
+    for include in includes:
+        search_root = include if include.is_absolute() else root / include
+        search_root = search_root.expanduser().resolve()
+        if not search_root.is_dir():
+            raise SystemExit(f"Included folder does not exist or is not a directory: {search_root}")
+        search_roots.append(search_root)
+
+    if not search_roots:
+        search_roots = [root]
+
+    # A set avoids duplicate files when selected folders overlap.
+    return sorted({
+        path.resolve()
+        for search_root in search_roots
+        for path in search_root.glob("**/logOpt*")
+        if path.is_file()
+    })
+
+def main():
+    args = parse_args()
+    root = args.root.expanduser().resolve()
+    out_path = args.output
+
+    if not root.is_dir():
+        raise SystemExit(f"Root folder does not exist or is not a directory: {root}")
+
+    matches = find_log_files(root, args.include)
 
     if not matches:
-        print(f"No files found under {root} matching **/logOpt*")
-        sys.exit(2)
+        selected = ", ".join(str(path) for path in args.include) or str(root)
+        raise SystemExit(f"No files found under {selected} matching **/logOpt*")
 
     total_pairs = 0
 
@@ -69,7 +125,11 @@ def main():
             if not rows:
                 continue
 
-            fpp = csv_escape(str(fp))
+            try:
+                display_path = fp.resolve().relative_to(root).as_posix()
+            except ValueError:
+                display_path = str(fp)
+            fpp = csv_escape(display_path)
             for scenario, cl, cd in rows:
                 out.write(f"{fpp},{csv_escape(scenario)},{cl:.10g},{cd:.10g}\n")
                 total_pairs += 1
@@ -78,9 +138,4 @@ def main():
     print(f"Wrote {total_pairs} (path, scenario, CL, CD) rows to: {out_path}")
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python collect_logs.py ROOT_FOLDER [OUTPUT_FILE]")
-        print("Example: python collect_logs.py . combined_CL_CD.csv")
-        sys.exit(1)
     main()
-

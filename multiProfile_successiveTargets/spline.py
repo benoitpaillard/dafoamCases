@@ -88,6 +88,7 @@ xi, yi = interpolate.splev([
 #1.
 #], tck)
 yi*=ytop1Thick
+yi-=0.005
 
 ax.plot(xi, yi, 'or')
 ax.plot(xi, yi, '-b')
@@ -97,7 +98,7 @@ box=np.vstack((xi,yi))
 ax.plot(*profil, '-b')
 ax.plot(*box, '-b')
 ax.set_aspect('equal', adjustable='box')
-plt.show()
+#plt.show()
 
 np.savetxt('box0',box.T[:-1])
 

@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 import csv
 import sys
+import warnings
 from pathlib import Path
-import matplotlib.pyplot as plt
+
+with warnings.catch_warnings():
+    warnings.filterwarnings("ignore", message="Unable to import Axes3D.*")
+    import matplotlib.pyplot as plt
 
 def read_points(in_path: Path):
     """
@@ -33,7 +37,7 @@ def read_points(in_path: Path):
     return points
 
 def plot_cd(points, out_path: Path):
-    plt.figure()
+    fig = plt.figure()
     for ratio, pts in sorted(points.items(), key=lambda kv: kv[0]):
         xs = [cl for cl, _ in pts]
         ys = [cd for _, cd in pts]
@@ -41,16 +45,16 @@ def plot_cd(points, out_path: Path):
 
     plt.xlabel("CL")
     plt.ylabel("CD")
-    plt.title("CD vs CL (best per 0.1 CL bin), one curve per ratio")
+    plt.title("CD vs CL (best per CL bin), one curve per ratio")
     plt.grid(True)
     plt.legend(fontsize="small")
     plt.tight_layout()
-    plt.savefig(out_path, dpi=200)
-    plt.show()
+    fig.savefig(out_path, dpi=200)
+    plt.close(fig)
     print(f"Saved: {out_path}")
 
 def plot_finesse(points, out_path: Path):
-    plt.figure()
+    fig = plt.figure()
     for ratio, pts in sorted(points.items(), key=lambda kv: kv[0]):
         xs = [cl for cl, _ in pts]
         ys = [cl / cd for cl, cd in pts]
@@ -58,12 +62,12 @@ def plot_finesse(points, out_path: Path):
 
     plt.xlabel("CL")
     plt.ylabel("CL/CD (finesse)")
-    plt.title("Finesse (CL/CD) vs CL (best per 0.1 CL bin), one curve per ratio")
+    plt.title("Finesse (CL/CD) vs CL (best per CL bin), one curve per ratio")
     plt.grid(True)
     plt.legend(fontsize="small")
     plt.tight_layout()
-    plt.savefig(out_path, dpi=200)
-    plt.show()
+    fig.savefig(out_path, dpi=200)
+    plt.close(fig)
     print(f"Saved: {out_path}")
 
 def main():
@@ -82,4 +86,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

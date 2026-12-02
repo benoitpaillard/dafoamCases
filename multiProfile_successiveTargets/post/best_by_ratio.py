@@ -5,24 +5,32 @@ import re
 import sys
 from pathlib import Path
 
-RATIO_RE = re.compile(r"^ratio.+", re.IGNORECASE)
+RATIO_RE = re.compile(r"^ratio(?!s).+", re.IGNORECASE)
 
 def get_ratio_from_path(path_str: str) -> str:
     """
-    Extracts the first path component that starts with 'ratio'
-    from a path like '.../ratio0.8/iter2/logOpt...'
+    Extracts the ratio case folder from a path like
+    'ratio0.8/iter2/logOpt...' or 'oldRuns/ratio0.8/iter2/logOpt...'.
+    If the ratio case lives inside another folder, prefix it with that
+    folder so archived cases do not get collapsed together.
     Returns '(no_ratio)' if not found.
     """
     # split on both / and \ (windows + unix)
-    parts = re.split(r"[\\/]+", path_str.strip())
-    for p in parts:
+    parts = [p for p in re.split(r"[\\/]+", path_str.strip()) if p]
+    for i, p in enumerate(parts):
         if RATIO_RE.match(p):
+            if i > 0:
+                return f"{parts[i - 1]}/{p}"
             return p
     return "(no_ratio)"
 
 def bin_lower_edge(cl: float, bin_width: float = 0.1) -> float:
     eps = 1e-12
     return math.floor((cl + eps) / bin_width) * bin_width
+
+def bin_label(value: float, bin_width: float) -> str:
+    digits = max(1, len(f"{bin_width:.10f}".rstrip("0").split(".")[-1]))
+    return f"{value:.{digits}f}"
 
 def main():
     # Usage:
@@ -66,7 +74,7 @@ def main():
 
     # Write sorted by ratio then bin
     with out_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow([
             "ratio", "CL_bin_low", "CL_bin_high", "best_CL_over_CD",
             "path", "scenario", "CL", "CD"
@@ -76,8 +84,8 @@ def main():
             score, path, scenario, cl, cd = best[(ratio_folder, b0)]
             writer.writerow([
                 ratio_folder,
-                f"{b0:.1f}",
-                f"{(b0 + bin_width):.1f}",
+                bin_label(b0, bin_width),
+                bin_label(b0 + bin_width, bin_width),
                 f"{score:.10g}",
                 path,
                 scenario,
@@ -89,4 +97,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

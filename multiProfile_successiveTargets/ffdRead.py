@@ -22,9 +22,20 @@ from stl import mesh
 # Using an existing stl file:
 mesh0 = mesh.Mesh.from_file('profile0.stl')
 
-profile0=numpy.array([numpy.mean([x for x in mesh0.v0 if x[0]>xx and x[0]<xx+.05], axis=0) for xx in numpy.linspace(1e-3,0.5,50)])#[1e-3,1e-2,0.05,0.1,0.15,0.2,0.3,0.4,0.5]])
+#profile0=numpy.array([numpy.mean([x for x in mesh0.v0 if x[0]>xx and x[0]<xx+.05], axis=0) for xx in numpy.linspace(1e-9,0.35,20)])#[1e-3,1e-2,0.05,0.1,0.15,0.2,0.3,0.4,0.5]])
+#profile0=numpy.unique(profile0,axis=0)
+#numpy.savetxt('thicknessCons0',profile0)#[1e-2,1e-2,0])
+
+profile0=numpy.array([numpy.mean([x for x in mesh0.v0 if x[0]>xx and x[0]<xx+.05], axis=0) for xx in numpy.linspace(0.1,0.35,20)])#[1e-3,1e-2,0.05,0.1,0.15,0.2,0.3,0.4,0.5]])
 profile0=numpy.unique(profile0,axis=0)
-numpy.savetxt('LEconsProfile0',profile0)#[1e-2,1e-2,0])
+numpy.savetxt('thicknessCons0',profile0)#[1e-2,1e-2,0])
+
+profile0=numpy.array([numpy.mean([x for x in mesh0.v0 if x[0]>xx and x[0]<xx+.05], axis=0) for xx in numpy.linspace(0.4,0.5,20)])#[1e-3,1e-2,0.05,0.1,0.15,0.2,0.3,0.4,0.5]])
+profile0=numpy.unique(profile0,axis=0)
+numpy.savetxt('thicknessConsCenter0',profile0)#[1e-2,1e-2,0])
+
+profile0TE=numpy.mean([x for x in mesh0.v0 if x[0]>max(mesh0.v0[:,0])*0.999 and x[0]<max(mesh0.v0[:,0])], axis=0)
+numpy.savetxt('TEconsProfile0',profile0TE)#[1e-2,1e-2,0])
 
 profile0Center=numpy.mean([x for x in mesh0.v0 if x[0]>.5-.05 and x[0]<.5+.05], axis=0)
 numpy.savetxt('center0',[.5,profile0Center[1],.05])#[1e-2,1e-2,0])

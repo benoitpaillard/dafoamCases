@@ -228,6 +228,84 @@ Les divergences de Mantle +1 à 14,82°, et de `m_nat_d100_p1`, pourraient avoir
 la même origine. Elles avaient été attribuées à un sillage instationnaire ;
 cette attribution est à revoir.
 
+## Suite du 5 décembre 2026 : incompressible, résidu `Uz`, nombre d'itérations
+
+Calculs sur jony1, image exacte `9ad739b9ae4c`. Domaine ±100 m, 8°,
+Spalart–Allmaras standard, ν = μ/ρ = 1,4605e-5 m²/s (même Reynolds que la
+production).
+
+### Incompressible : plus de divergence à +2, et les mailleurs se rejoignent
+
+| Maillage | Compressible (DAFoam, SA Fv3) | Incompressible (`simpleFoam`, SA) |
+|---|---|---|
+| snappy +1 | 3,248 | non calculé |
+| Mantle +1 | 3,126 (`ok`, 9 578 itérations) | 3,108 |
+| snappy +2 | diverge | 3,076 |
+| Mantle +2 | diverge | 3,071 |
+
+- **L'écart entre mailleurs se referme.** Il passe de 4 % à +1 à 0,2 % à +2.
+  snappy perd environ 5 % entre +1 et +2, Mantle 1,2 % : Mantle est le plus
+  proche de la convergence en maillage.
+- **À +2, le CL converge mais les résidus stagnent.** Le CL est figé à 1e-6
+  près dès 8 000 itérations, tandis que les résidus stagnent vers 4e-7
+  (pression) et 5e-8 (vitesse).
+- **La compressibilité pèse −0,6 % sur le CL** de Mantle +1 à 8°. Ce n'est
+  mesuré qu'à cet angle ; près du CL maximal, l'effet peut être un peu plus
+  grand.
+
+### Résidu de `Uz` : sans effet sur la production
+
+- **Côté DAFoam.** Pour une grandeur vectorielle, DAFoam retient la médiane des
+  trois composantes du résidu (`DAUtility.C`, `primalResidualControl`).
+  D'après le commentaire du code, c'est fait exprès pour les cas 2-D avec plans
+  de symétrie. La production n'a donc jamais été affectée.
+- **Côté OpenFOAM natif.** Le critère `residualControl` inclut `Uz`, dont le
+  résidu relatif ne descend jamais, et les calculs natifs ne s'arrêtaient
+  jamais. Passer les faces z en `empty` (2-D vrai) corrige le critère et ne
+  change pas le CL : 3,10824 contre 3,10823.
+- **Le 2-D vrai coûte 5,5 fois moins cher par itération.** Mesuré seul sur la
+  machine : 89 s contre 489 s pour environ 4 000 itérations, sur 6 rangs.
+  Reste à vérifier que DAFoam, et en particulier son adjoint, accepte les
+  faces `empty`. Son code ne les refuse nulle part, mais le test n'est pas
+  fait.
+
+### Pourquoi environ 4 000 itérations
+
+Incompressible, critère 1e-7 sur la vitesse, la pression et `nuTilda` :
+
+| Expérience | Itérations | Temps (6 rangs) | CL |
+|---|---:|---:|---:|
+| SIMPLE p 0,3 / U 0,7 / `nuTilda` 0,7, Mantle +1, départ des champs du 5 octobre | 3 979 | 89–125 s | 3,1082 |
+| idem avec les relaxations de production (p 0,15 / U 0,4 / `nuTilda` 0,35) | ≈ 11 000 | — | 3,1110 |
+| SIMPLEC, relaxations 0,9 | ne converge pas (≈ 3e-7) | — | 3,1062 |
+| solveur `nuTilda` à 4 balayages | 3 956 | 89 s | 3,1082 |
+| redémarrage 8° → 9° depuis la solution convergée | 2 663 | 81 s | 3,1318 |
+| maillage Mantle de base, ±100 m | 2 071 | 21 s | 3,1376 |
+| maillage Mantle de base, ±25 m | plafonne à 1e-6 (`nuTilda`) | — | 3,0834 |
+
+- **Le nombre d'itérations double quand on raffine d'un niveau** (2 071 →
+  3 979), avec le même anneau extérieur. C'est le comportement connu d'un
+  SIMPLE ségrégé sous-relaxé : les erreurs à grande échelle s'amortissent de
+  plus en plus lentement à mesure que le maillage s'affine. On peut s'attendre
+  à environ 8 000 itérations à +2.
+- **Le grand domaine n'est pas en cause.** Le domaine ±25 m ne converge pas
+  plus vite ; il plafonne même, probablement à cause des va-et-vient de la
+  condition `inletOutlet` là où le sillage sort.
+- **Où le résidu traîne.** La carte des résidus montre qu'il se concentre
+  d'abord dans le sillage proche (x = 2 à 5 m), puis dans les grandes cellules
+  de l'anneau en aval (x ≈ 90 m). Le CL, lui, est figé bien avant.
+- **Les leviers essayés.** Des relaxations plus fortes divisent le nombre
+  d'itérations par environ 3. Au-delà de 0,7, SIMPLEC plafonne. Le solveur
+  linéaire de `nuTilda` n'est pas le facteur limitant.
+- **Un pas d'optimiseur ne repart pas de zéro, mais coûte encore cher.** Un
+  changement d'incidence d'un degré coûte encore environ 2 700 itérations,
+  parce que tout le sillage doit être transporté de nouveau.
+- **Conséquence pratique.** Avec le 2-D vrai et ces relaxations, un calcul
+  primal Mantle +1 convergé à 1e-7 coûte environ 1,5 minute sur 6 rangs. Le
+  nombre d'itérations n'est plus un problème de temps. Il en reste un
+  d'algorithme (SIMPLE ségrégé), sans incidence sur la qualité de l'adjoint,
+  pourvu que le primal soit convergé.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

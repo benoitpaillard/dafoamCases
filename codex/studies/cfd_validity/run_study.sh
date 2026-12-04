@@ -138,6 +138,8 @@ dafoam() {
                 -noFunctionObjects > logs/mapFields.log 2>&1
         fi
         foamDictionary system/controlDict -entry endTime -set "$CAP" > /dev/null
+        # optional study-only case edits (recorded), e.g. relaxation variants
+        if [[ -n "${DAFOAM_HOOK:-}" ]]; then echo "$DAFOAM_HOOK" > logs/dafoam_hook.txt; eval "$DAFOAM_HOOK"; fi
         touch twoElement.foam
         BASELINE_AOA="$aoa" PRIMAL_STOP_POLICY=residual N_PROCS="$NP" MPI_BIND_TO_CORES="${DAFOAM_BIND:-1}" \
             timeout "$CASE_TIMEOUT" ./workflow.sh primal > logs/run_model.log 2>&1

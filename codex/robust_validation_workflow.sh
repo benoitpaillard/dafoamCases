@@ -442,7 +442,7 @@ validate_current_candidate() {
         [[ ! -f logs/mesh.log ]] || cp logs/mesh.log "$candidate_dir/mesh.log"
         archive_active_mesh_artifacts "$candidate_dir"
         workflow_step write-mesh-rejection "$candidate_dir/validation.json" "$iteration" "$optimizer_cl"
-        echo "Fresh body-fitted mesh rejected iteration $iteration; continuing recovery." >&2
+        echo "Fresh $validation_mesh_backend mesh rejected iteration $iteration; continuing recovery." >&2
         return 1
     fi
     cp logs/mesh.log "$candidate_dir/mesh.log"

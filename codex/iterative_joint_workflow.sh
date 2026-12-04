@@ -395,6 +395,11 @@ workflow_fingerprint() {
             "$trust_translation" "$exploration_mesh_backend" \
             "$validation_mesh_backend" "$audit_mesh_backend" \
             "$audit_mesh_interval"
+        # Mantle settings enter only Mantle runs, so snappy fingerprints are unchanged.
+        if [[ " $exploration_mesh_backend $validation_mesh_backend $audit_mesh_backend " == *" mantle "* ]]; then
+            printf 'mantle %s %s %s\n' "${MANTLE_REFINEMENT_OFFSET:-0}" "${MESH_DOMAIN_HALF:-100}" \
+                "${MANTLE_GRADE:-}"
+        fi
     } | sha256sum | awk '{print $1}'
 }
 

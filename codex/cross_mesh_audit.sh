@@ -24,7 +24,7 @@ for required in \
         exit 3
     fi
 done
-if [[ "$audit_backend" != "snappy" && "$audit_backend" != "body_fitted_full_quad" ]]; then
+if [[ "$audit_backend" != "snappy" && "$audit_backend" != "body_fitted_full_quad" && "$audit_backend" != "mantle" ]]; then
     echo "Unsupported audit backend: $audit_backend" >&2
     exit 2
 fi
@@ -39,6 +39,10 @@ for timeout_value in "$model_timeout_seconds" "$timeout_kill_after_seconds"; do
     fi
 done
 
+# The search mesh backend is restored after the audit (snappy unless recorded).
+search_backend="$(cat logs/active_mesh_backend.txt 2>/dev/null || true)"
+search_backend="${search_backend:-snappy}"
+
 rm -rf -- "$output_dir"
 mkdir -p "$output_dir"
 source_case="$(mktemp -d "$case_dir/.cross_mesh_audit_source.XXXXXX")"
@@ -46,6 +50,8 @@ mkdir -p "$source_case/constant"
 cp -a "$selected_dir/case_state/polyMesh" "$source_case/constant/polyMesh"
 cp -a "$selected_dir/case_state/0" "$source_case/0"
 cp -a system "$source_case/system"
+# The search mesh record (snappy or Mantle recipe) must survive the audit remesh.
+[[ ! -f logs/mesh_refinement.json ]] || cp logs/mesh_refinement.json "$source_case/search_mesh_refinement.json"
 
 clean_processors() {
     for processor_dir in "$case_dir"/processor[0-9]*; do
@@ -61,12 +67,17 @@ restore_search_state() {
         "$selected_dir/cad/geometry.json" cad/
     cp "$selected_dir/FFD/twoElementFFD.xyz" FFD/
     python cad/generate_geometry.py --preserve-profiles > logs/cad.log 2>&1
-    rm -rf -- constant/polyMesh 0 logs/body_fitted_mesh_current
+    rm -rf -- constant/polyMesh 0 logs/body_fitted_mesh_current logs/mantle_mesh_current
     cp -a "$selected_dir/case_state/polyMesh" constant/polyMesh
     cp -a "$selected_dir/case_state/0" 0
     rm -f -- logs/active_mesh_summary.json
-    printf 'snappy\n' > logs/active_mesh_backend.txt
+    printf '%s\n' "$search_backend" > logs/active_mesh_backend.txt
     [[ ! -f "$selected_dir/mesh.log" ]] || cp "$selected_dir/mesh.log" logs/mesh.log
+    if [[ -f "$source_case/search_mesh_refinement.json" ]]; then
+        cp "$source_case/search_mesh_refinement.json" logs/mesh_refinement.json
+    else
+        rm -f -- logs/mesh_refinement.json
+    fi
     rm -rf -- "$source_case"
 }
 trap restore_search_state EXIT
@@ -79,6 +90,9 @@ MESH_BACKEND="$audit_backend" MESH_GEOMETRY_MODE=preserve \
 cp logs/mesh.log "$output_dir/mesh.log"
 if [[ -d logs/body_fitted_mesh_current ]]; then
     cp -a logs/body_fitted_mesh_current "$output_dir/mesh_artifacts"
+fi
+if [[ -d logs/mantle_mesh_current ]]; then
+    cp -a logs/mantle_mesh_current "$output_dir/mantle_mesh_artifacts"
 fi
 
 mapFields "$source_case" -sourceTime 0 -mapMethod cellPointInterpolate \

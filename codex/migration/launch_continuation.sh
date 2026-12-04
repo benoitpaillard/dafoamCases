@@ -11,6 +11,12 @@
 # mesh/fields, CAD/FFD and the report are one state. Without --dry-run it
 # starts the bounded `joint-remesh-continue` container and a user systemd
 # resource monitor. --dry-run does everything except start Docker/systemd.
+#
+# CONTINUATION_MESH_BACKEND=mantle (default snappy) continues on Mantle meshes
+# (MANTLE_REFINEMENT_OFFSET from CONTINUATION_MANTLE_REFINEMENT_OFFSET, default
+# 0; MESH_DOMAIN_HALF from CONTINUATION_MESH_DOMAIN_HALF, default 100). It
+# needs a seed record whose validation is itself Mantle (mesh_backend mantle);
+# the seed checks then require mantle for the record, report and active mesh.
 set -euo pipefail
 case_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$case_dir"
@@ -42,13 +48,25 @@ export DAFOAM_MEMORY_SWAP_LIMIT="${cap_gib}g"
 export DAFOAM_SHM_SIZE=8g
 export N_PROCS=16
 export MPI_BIND_TO_CORES=1
-export MESH_BACKEND=snappy
-export EXPLORATION_MESH_BACKEND=snappy
-export VALIDATION_MESH_BACKEND=snappy
-export RECOVERY_VALIDATION_MESH_BACKEND=snappy
+continuation_backend="${CONTINUATION_MESH_BACKEND:-snappy}"
+case "$continuation_backend" in
+    snappy|mantle) ;;
+    *) echo "CONTINUATION_MESH_BACKEND must be snappy or mantle." >&2; exit 2 ;;
+esac
+export MESH_BACKEND="$continuation_backend"
+export EXPLORATION_MESH_BACKEND="$continuation_backend"
+export VALIDATION_MESH_BACKEND="$continuation_backend"
+export RECOVERY_VALIDATION_MESH_BACKEND="$continuation_backend"
 export AUDIT_MESH_BACKEND=
 # Continuations stay in the reference mesh family (refinement study: section 11).
 export MESH_REFINEMENT_LEVEL_OFFSET=0
+export MANTLE_REFINEMENT_OFFSET="${CONTINUATION_MANTLE_REFINEMENT_OFFSET:-0}"
+export MESH_DOMAIN_HALF="${CONTINUATION_MESH_DOMAIN_HALF:-100}"
+export MANTLE_GRADE=
+if [[ "$continuation_backend" == "mantle" ]]; then
+    python3 mesh/mantle/recipe.py --offset "$MANTLE_REFINEMENT_OFFSET" --domain-half "$MESH_DOMAIN_HALF" >/dev/null \
+        || { echo "Invalid Mantle continuation settings." >&2; exit 2; }
+fi
 export REMESH_MAX_MAJOR=3
 export JOINT_START_MODE=current
 export VALIDATION_BASELINE_ONLY=0
@@ -144,10 +162,16 @@ PYTHONPATH=post python3 post/seed_primary_state.py --state-dir "$seed_root/$seed
 mkdir -p "$(dirname "$seed_stage")"
 cp -a "$seed_root/$seed_stage" "$seed_stage"
 cp "$seed_stage/validation.json" logs/validated_result.json
+# restore_handoff.py marks the restored latest_snappy mesh; the seed overlay
+# replaced it, so a Mantle seed (record mesh_backend mantle) is the active mesh.
+if [[ "$continuation_backend" == "mantle" ]] && python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("mesh_backend") != "mantle")' "$seed_record"; then
+    printf 'mantle\n' > logs/active_mesh_backend.txt
+fi
 lineage_reference="$(sed -n 1p logs/staged_run_dir)/00_initial/fairness_reference/cad"
 PYTHONPATH=post python3 post/check_continuation_seed.py --record "$seed_record" \
     --seed-source-root "$seed_root" --fairness-root "$PROFILE_FAIRNESS_ROOT_DIR" \
-    --lineage-reference "$lineage_reference" --output logs/continuation_seed_check.json >/dev/null \
+    --lineage-reference "$lineage_reference" --mesh-backend "$continuation_backend" \
+    --output logs/continuation_seed_check.json >/dev/null \
     || { echo "Seed consistency check failed (see logs/continuation_seed_check.json)." >&2; exit 5; }
 
 python3 - "$max_seconds" "$min_free_gib" "$min_free_inodes" "$max_case_gib" <<'PY' > logs/continuation_launch_env.json
@@ -155,6 +179,7 @@ import json, os, sys
 names = ("DAFOAM_IMAGE", "DAFOAM_CONTAINER_NAME", "DAFOAM_MEMORY_LIMIT", "DAFOAM_MEMORY_SWAP_LIMIT",
          "DAFOAM_SHM_SIZE", "N_PROCS", "MPI_BIND_TO_CORES", "MESH_BACKEND", "EXPLORATION_MESH_BACKEND",
          "VALIDATION_MESH_BACKEND", "RECOVERY_VALIDATION_MESH_BACKEND", "AUDIT_MESH_BACKEND", "MESH_REFINEMENT_LEVEL_OFFSET",
+         "MANTLE_REFINEMENT_OFFSET", "MESH_DOMAIN_HALF", "MANTLE_GRADE",
          "REMESH_MAX_MAJOR", "JOINT_MAX_REMESH_CYCLES", "JOINT_START_MODE", "VALIDATION_BASELINE_ONLY",
          "PROFILE_FAIRNESS_ROOT_DIR", "AUTO_DASHBOARD", "PRIMAL_STOP_POLICY", "PRIMAL_CL_STD_TOL",
          "PRIMAL_CL_SLOPE_TOL", "PRIMAL_CL_WINDOW_FRACTION", "PRIMAL_CL_MIN_ITERS",
@@ -186,6 +211,6 @@ if ! systemd-run --user --unit "$unit" \
     docker stop --time 30 "$container_id" >/dev/null
     exit 5
 fi
-echo "Snappy joint continuation launched: $N_PROCS ranks, ${cap_gib} GiB RAM/no swap, 8 GiB shm."
+echo "$continuation_backend joint continuation launched: $N_PROCS ranks, ${cap_gib} GiB RAM/no swap, 8 GiB shm."
 echo "Twelve-hour wall limit; stop below ${min_free_gib} GiB free disk/${min_free_inodes} free inodes or above ${max_case_gib} GiB case size."
 echo "Inspect: $case_dir/logs/pipeline.log and logs/resource_watchdog.json"

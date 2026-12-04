@@ -26,7 +26,7 @@ done
 
 mkdir -p logs
 artifact_dir="$case_dir/logs/body_fitted_mesh_current"
-rm -rf -- "$artifact_dir"
+rm -rf -- "$artifact_dir" "$case_dir/logs/mantle_mesh_current"
 mkdir -p "$artifact_dir/logs"
 : > logs/mesh.log
 

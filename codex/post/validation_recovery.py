@@ -13,6 +13,13 @@ from pathlib import Path
 
 from topology import identity as model_identity
 
+MESH_BACKENDS = ("snappy", "body_fitted_full_quad", "mantle")
+# Backends whose validation is bound to the exact archived mesh (a remesh of
+# byte-identical CAD reproduces it); the body-fitted cache has its own policy.
+EXACT_MESH_BACKENDS = ("snappy", "mantle")
+# Refinement-offset control of each backend (MESH_REFINEMENT_LEVEL_OFFSET for snappy).
+REFINEMENT_OFFSET_VARIABLES = {"mantle": "MANTLE_REFINEMENT_OFFSET"}
+
 
 def content_digest(path):
     """Hash a file or directory without depending on modification times."""
@@ -34,7 +41,8 @@ def cached_mesh_provenance(source_dir, use_record=True):
 
     New records bind the backend to the archived mesh digest. Legacy checkpoints
     need actual mesher commands or a valid two-O-grid/full-quad summary. A
-    conflicting or stale record fails closed.
+    Mantle mesh is proven by the marker line that mesh/mantle/mesh_mantle.py
+    writes to mesh.log. A conflicting or stale record fails closed.
     """
     source = Path(source_dir)
     evidence = set()
@@ -46,6 +54,9 @@ def cached_mesh_provenance(source_dir, use_record=True):
     if re.search(r"^Exec\s*:\s*snappyHexMesh\b", log, re.MULTILINE):
         evidence.add("snappy")
         details.append("mesh.log: snappyHexMesh")
+    if re.search(r"^Mantle\s*:\s*sfhm2d_v7\b", log, re.MULTILINE):
+        evidence.add("mantle")
+        details.append("mesh.log: Mantle sfhm2d_v7")
     gmsh_command = bool(re.search(r"^Exec\s*:\s*gmshToFoam\b", log, re.MULTILINE))
     try:
         summary = json.loads((source / "mesh_artifacts/mesh_summary.json").read_text())
@@ -73,7 +84,7 @@ def cached_mesh_provenance(source_dir, use_record=True):
             record = json.loads(record_path.read_text())
             backend = record["mesh_backend"]
             if (record.get("schema_version") != 1
-                or backend not in ("snappy", "body_fitted_full_quad")
+                or backend not in MESH_BACKENDS
                 or record["mesh_digest"] != content_digest(source / "case_state/polyMesh")
                 or not record["mesh_digest"]):
                 raise ValueError("stale mesh provenance")
@@ -141,7 +152,7 @@ def baseline_cache_decision(
     its keys are unchanged (legacy behaviour).
 
     ``refinement_offset`` is the active ``MESH_REFINEMENT_LEVEL_OFFSET``
-    (environment when omitted). A cache meshed at another refinement level
+    (``MANTLE_REFINEMENT_OFFSET`` for Mantle; environment when omitted). A cache meshed at another refinement level
     is never reused, even with byte-identical CAD/FFD.
 
     A snappy exploration result and a body-fitted validation result are not
@@ -202,7 +213,8 @@ def baseline_cache_decision(
     provenance = cached_mesh_provenance(source)
     backend_matches = provenance["mesh_backend"] == mesh_backend
     if refinement_offset is None:
-        refinement_offset = os.environ.get("MESH_REFINEMENT_LEVEL_OFFSET", "0") or "0"
+        variable = REFINEMENT_OFFSET_VARIABLES.get(str(mesh_backend), "MESH_REFINEMENT_LEVEL_OFFSET")
+        refinement_offset = os.environ.get(variable, "0") or "0"
     active_offset = int(refinement_offset)
     cached_offset = mesh_refinement_offset(source)
     refinement_matches = cached_offset == active_offset
@@ -278,17 +290,17 @@ def acceptance_assessment(source, base, active_mesh, mesh_backend, active_offset
 
     A seed is an initial field; it never certifies. The certificate is
     compared with the target model: the mesh must match the active mesh for
-    snappy (a body-fitted cache is authoritative by its own policy); unknown or
-    conflicting provenance is rejected. Family labels are diagnostics only.
+    snappy and Mantle (a body-fitted cache is authoritative by its own policy);
+    unknown or conflicting provenance is rejected. Family labels are diagnostics only.
     """
     identity = model_identity
     certificate, load_error = identity.load_certificate(source / "acceptance_certificate.json")
     seed = identity.seed_decision(source / "case_state", certificate)
-    snappy = mesh_backend == "snappy"
-    required = tuple(name for name in identity.REQUIRED_COMPONENTS if snappy or name != "mesh")
+    exact_mesh = mesh_backend in EXACT_MESH_BACKENDS
+    required = tuple(name for name in identity.REQUIRED_COMPONENTS if exact_mesh or name != "mesh")
     target = target_identity or identity.collect_model_identity(
         active_case_dir, backend=mesh_backend, offset=active_offset, cad_dir=base,
-        mesh_dir=active_mesh if snappy else None,
+        mesh_dir=active_mesh if exact_mesh else None,
         policy_extra={"primary_capture_cl_tolerance": float(tolerance)})
     cached_mesh = identity.mesh_identity(source / "case_state/polyMesh")
     cached = {"component_sha256": {"cad": identity.cad_identity(source)["sha256"],
@@ -314,11 +326,12 @@ def acceptance_assessment(source, base, active_mesh, mesh_backend, active_offset
     try:
         cached_family = identity.family_fingerprint(
             mesh_log=(source / "mesh.log") if (source / "mesh.log").is_file() else None,
-            poly_dir=source / "case_state/polyMesh", cad_dir=source / "cad", offset=mesh_refinement_offset(source))
+            poly_dir=source / "case_state/polyMesh", cad_dir=source / "cad", offset=mesh_refinement_offset(source),
+            **_family_backend(mesh_backend))
         active_log = Path(active_case_dir) / "logs/mesh.log" if active_case_dir is not None else None
         active_family = identity.family_fingerprint(
             mesh_log=active_log if active_log is not None and active_log.is_file() else None,
-            poly_dir=active_mesh, cad_dir=base / "cad", offset=active_offset)
+            poly_dir=active_mesh, cad_dir=base / "cad", offset=active_offset, **_family_backend(mesh_backend))
         family = identity.compare_families(cached_family, active_family)
         family["diagnostic_only"] = True
     except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
@@ -512,11 +525,16 @@ def _candidate_identity(candidate, case_dir, backend):
         archived_recipe=archived, policy_extra={"primary_capture_cl_tolerance": tolerance})
 
 
-def _candidate_family(candidate, offset):
+def _family_backend(backend):
+    """Family-fingerprint backend argument: only Mantle is named (snappy records stay unchanged)."""
+    return {"backend": backend} if backend == "mantle" else {}
+
+
+def _candidate_family(candidate, offset, backend=None):
     log = candidate / "mesh.log"
     return model_identity.family_fingerprint(
         mesh_log=log if log.is_file() else None, poly_dir=candidate / "case_state/polyMesh",
-        cad_dir=candidate / "cad", offset=offset)
+        cad_dir=candidate / "cad", offset=offset, **_family_backend(backend))
 
 
 def record_model_identity(candidate_dir, case_dir=".", backend=None):
@@ -530,7 +548,7 @@ def record_model_identity(candidate_dir, case_dir=".", backend=None):
     identity = _candidate_identity(candidate, case_dir, backend)
     record = {"schema_version": 1, "role": "seed_state_provenance", "is_acceptance_certificate": False,
               "identity": identity, "state": model_identity.state_identity(candidate / "case_state"),
-              "family": _candidate_family(candidate, mesh_refinement_offset(candidate))}
+              "family": _candidate_family(candidate, mesh_refinement_offset(candidate), backend)}
     path = candidate / "model_identity.json"
     path.write_text(json.dumps(record, indent=2) + "\n")
     capture = candidate / "primary_capture.json"
@@ -570,7 +588,7 @@ def issue_acceptance_certificate(candidate_dir, case_dir=".", backend=None):
             primary_restart=bool(capture.get("validated")),
             adjoint={"required": report.get("adjoint_required"), "succeeded": report.get("adjoint_succeeded"),
                      "status": report.get("adjoint_status"), "scope": report.get("adjoint_scope")},
-            family=_candidate_family(candidate, mesh_refinement_offset(candidate)))
+            family=_candidate_family(candidate, mesh_refinement_offset(candidate), backend))
         certificate_path.write_text(json.dumps(certificate, indent=2) + "\n")
         summary = {"status": "issued", "path": certificate_path.name, "sha256": certificate["sha256"],
                    "identity_sha256": identity["identity_sha256"], "unknown_components": identity["unknown"],

@@ -908,7 +908,7 @@ them):
 
 | Setting | Value |
 | --- | --- |
-| Mesh backends | `MESH_BACKEND`, `EXPLORATION_MESH_BACKEND`, `VALIDATION_MESH_BACKEND`, `RECOVERY_VALIDATION_MESH_BACKEND` = `snappy`; no cross-mesh audit |
+| Mesh backends | `MESH_BACKEND`, `EXPLORATION_MESH_BACKEND`, `VALIDATION_MESH_BACKEND`, `RECOVERY_VALIDATION_MESH_BACKEND` = `snappy` (or all `mantle` with `CONTINUATION_MESH_BACKEND=mantle` and a Mantle seed, section 15); no cross-mesh audit |
 | Optimizer cycle | `JOINT_START_MODE=current`, `REMESH_MAX_MAJOR=3`, `VALIDATION_BASELINE_ONLY=0` |
 | MPI | `N_PROCS=16`, `MPI_BIND_TO_CORES=1` |
 | Container | `DAFOAM_MEMORY_LIMIT=48g` = swap limit (no swap), 8 GiB shm, name `dafoam-two-element-continuation-<label>`, `AUTO_DASHBOARD=0` |

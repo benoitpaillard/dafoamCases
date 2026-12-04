@@ -1,0 +1,13 @@
+{
+  "launched_utc": "20261202T150820Z",
+  "host": "jony3",
+  "root": "/home/jony/dafoamRuns/codex_cfd_validity_20261202T150820Z",
+  "container": "codex-cfd-validity-20261202T150820Z",
+  "container_id": "e51d2cf0811829ade99607e4c532e23bf0aff938f4e5be25e489bbc82367b29f",
+  "image": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh",
+  "image_id_prefix": "9ad739b9ae4c",
+  "n_procs": 16,
+  "memory_cap": "32g",
+  "source_commit": "9ea508fd0f8c915c87c3a6d6c47ba252b531eae7",
+  "seed": "handoff_20261009/restart/snappy_control_20261005/candidate"
+}

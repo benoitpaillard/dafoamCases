@@ -1,0 +1,281 @@
+# Validité physique de la CFD de `codex` — constat du 4 décembre 2026
+
+## Conclusion
+
+La référence du 5 octobre (CL 3,3947 à 14,82°, marge +0,029, 17 096 cellules)
+n'est pas une solution physiquement validée. Elle dépend à la fois du domaine,
+trop petit, et du maillage snappy de base. Dès qu'on agrandit le domaine ou
+qu'on raffine le maillage, l'élément principal décroche à 14,82° et le CL tombe
+vers 2,1–2,6. Les calculs instationnaires dans le domaine de ±100 m confirment
+cet état décroché.
+
+Avec un domaine de ±100 m et le maillage le plus fin utilisable (décalage +1),
+le maximum local de CL en RANS stationnaire se situe vers 9–10° :
+
+- CL ≈ 3,29 avec snappy ;
+- CL ≈ 3,13–3,16 avec Mantle.
+
+Ces valeurs sont locales, pour cette géométrie figée et ce solveur. Elles ne
+constituent pas un maximum physique global.
+
+L'écart d'environ 4 % entre les deux mailleurs à +1 est l'incertitude de
+maillage qu'on peut afficher aujourd'hui. Le niveau +2 aurait permis de la
+réduire, mais le solveur stationnaire y diverge avec les deux mailleurs (voir
+plus bas).
+
+Conséquences pratiques :
+
+- ne pas présenter 3,39 comme une portance maximale ;
+- ne pas relancer d'optimisation dans le domaine d'origine avec le maillage
+  snappy de base ;
+- un futur cadre d'évaluation devra au minimum utiliser un domaine de ±100 m et
+  le maillage +1. Le choix du mailleur de référence reste ouvert : snappy reste
+  la référence active tant que l'utilisateur n'en décide pas autrement.
+
+## Cadre commun
+
+- Géométrie : candidat du 5 octobre
+  (`handoff_20261009/restart/snappy_control_20261005/candidate`), inchangé.
+- Modèle de production pour tous les cas DAFoam :
+  - `runScript.py -task run_model`, `DARhoSimpleFoam`, SpalartAllmarasFv3,
+    `nutUSpaldingWallFunction` ;
+  - 50 m/s, corde 1 m, A_ref 0,1 m² ;
+  - frontière `inout` : U en `inletOutlet`, p fixée.
+- Image exacte `dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh`
+  (`9ad739b9ae4c`), sur jony3.
+- Arrêt sur résidu (`PRIMAL_STOP_POLICY=residual`). Plafond de 8 000
+  itérations, porté à 16 000 pour les essais à +2.
+- Initialisation : champs du 5 octobre projetés par `mapFields`
+  (`cellPointInterpolate`).
+- Chaque point de polaire calcule aussi sa sonde à α−1. La marge vaut
+  CL(α) − CL(α−1).
+- Statuts :
+  - `ok` : résidu convergé ;
+  - `cap` : plafond atteint sans convergence des résidus, alors que DAFoam
+    accepte le calcul si le résidu minimal est sous 1e-5 ; le CL est souvent
+    stable, mais il n'est pas certifié ;
+  - `nc` : pas de solution stationnaire, CL donné en plage sur la fin du calcul.
+- Mailleurs :
+  - **snappy** : famille de raffinement de `mesh/snappy_refinement.py`
+    (décalages −1, 0, +1, +2) ;
+  - **Mantle** : prototype `sfhm2d_v7` via `studies/mesh_study/mesh_mantle.py`
+    et `mantle_family.py`. Le décalage k divise par 2^k la taille en paroi, la
+    première cellule, l'épaisseur de couche, la bande de sillage et le
+    gradient de taille.
+- Domaines agrandis :
+  - snappy : blocs `blockMesh` gradués autour du bloc de référence (8–12 × ±6 m) ;
+  - Mantle : anneau `blockMesh` raccordé par `stitchMesh -perfect`.
+
+## Ce qui a été vérifié
+
+### Reproduction
+
+- `g0_bundle`, l'état exact du 5 octobre, donne CL 3,3946921, soit
+  ΔCL = −1,1e-6.
+- Le maillage snappy régénéré est identique octet pour octet, et `g1` donne le
+  même CL.
+- Le solveur natif rhoSimpleFoam, avec le SpalartAllmaras standard, retrouve
+  aussi 3,3946 (`nat_orig_io`).
+
+### Domaine, à 14,82°
+
+| Frontières | snappy base | Mantle base |
+|---|---|---|
+| ±6 m (origine) | 3,395 `ok`, décollement 0,6 % | 2,906 `cap`, décollement 12 % |
+| ±25 m | 2,55–2,57 `nc`, décollement 40 % | 2,26–2,33 `nc`, décollement 54 % |
+| ±50 m | 2,29–2,37 `nc` | 2,15–2,32 `nc` |
+| ±100 m | 2,13–2,26 `nc`, décollement 60 % | 2,22–2,46 `nc` |
+| ±200 m | 2,19–2,39 `nc` | 2,23–2,51 `nc` |
+
+Dès ±25 m, l'élément principal décolle sur 40 à 60 % de sa corde, et aucun
+domaine agrandi ne donne de solution stationnaire.
+
+Le petit domaine bride donc artificiellement l'écoulement et le maintient
+attaché. On ne peut pas ajuster de loi en 1/L sur des cas non convergés.
+
+### Raffinement, à 14,82°
+
+| Maillage | Domaine d'origine | ±100 m |
+|---|---|---|
+| snappy −1 | 2,216 `ok`, décollement 51 % | 2,05–2,07 `nc` |
+| snappy base | 3,395 `ok` | 2,13–2,26 `nc` |
+| snappy +1 | 3,010 `cap`, marge −0,18, décollement 11 % | 2,64–2,78 `nc` |
+| snappy +2 | diverge | diverge |
+| Mantle −1 | plante : une cellule en pointe de flèche au bord de fuite émoussé du principal | plante, même cause |
+| Mantle base | 2,906 `cap` | 2,22–2,46 `nc` |
+| Mantle +1 | diverge | diverge |
+
+Seul le maillage snappy de base, dans le domaine d'origine, tient l'écoulement
+attaché à 14,82°.
+
+### Polaire de 8 à 13°
+
+Le graphique correspondant est `figures/polar_8_13.png`.
+
+Domaine d'origine (±6 m) :
+
+| α | snappy base | snappy +1 | Mantle base | Mantle +1 |
+|---:|---:|---:|---:|---:|
+| 8 | 2,986 | 2,960 | 2,891 | 2,892 |
+| 9 | 3,063 | 3,039 | 2,973 | 2,969 |
+| 10 | 3,137 | 3,113 | 3,052 | 3,035 |
+| 11 | 3,206 | 3,179 | 3,125 | 3,081 `cap` |
+| 12 | 3,270 | 3,231 | 3,176 | 3,103 `cap` |
+| 13 | 3,327 | 3,253 `cap` | 3,129 (marge −0,047) | 3,114 `cap` |
+
+Domaine ±100 m :
+
+| α | snappy base | snappy +1 | Mantle base | Mantle +1 |
+|---:|---:|---:|---:|---:|
+| 8 | 3,284 | 3,248 | 3,191 | 3,126 `cap` |
+| 9 | 3,352 | 3,291 | 3,216 (marge +0,025) | 3,144 `cap` |
+| 10 | 3,409 | 3,274 `cap` (marge −0,017) | 3,098 `cap` (marge −0,12) | 3,155 `cap` (marge +0,011) |
+| 11 | 3,446 (marge +0,037) | — | 3,001 `cap` | — |
+| 13 | 2,881 `cap`, décollement 19 % | — | `nc` | — |
+
+Les cas sans mention sont `ok`. À 17 et 19°, aucun cas n'a de solution
+stationnaire, dans aucun domaine et avec aucun des deux mailleurs.
+
+- **Le grand domaine relève la portance en régime attaché.** À 8°, le CL passe
+  de 2,99 à 3,28 avec snappy et de 2,89 à 3,19 avec Mantle, soit environ
+  +10 %. En même temps, le décrochage arrive plus tôt.
+- **Mantle est le moins sensible au maillage à basse incidence.** Entre base et
+  +1, dans le domaine d'origine, ΔCL vaut 0,001 à 8° et 0,004 à 9°. Avec
+  snappy, il vaut environ 0,025.
+- **Les deux mailleurs ne convergent pas vers la même valeur.** À +1, snappy
+  reste au-dessus de Mantle d'environ 0,07 (2,3 %) dans le domaine d'origine,
+  et de 0,12 à 0,15 (4 %) dans le domaine ±100 m.
+- **Le pic de snappy base dans le grand domaine (3,45 à 11°) dépend du
+  maillage.** En +1, snappy plafonne à 3,29 vers 9–10°. Les trois autres
+  maillages placent le maximum vers 9–10°.
+- **Mantle converge moins bien en stationnaire.** Dans le domaine ±100 m en
+  +1, tous ses cas atteignent le plafond, même à 8°, alors que le CL est
+  stable.
+
+### Condition de frontière
+
+Condition `freestream` (vitesse et pression de champ lointain) au lieu de
+`inletOutlet` avec pression fixée, dans le domaine d'origine, solveur natif :
+
+- snappy : CL 3,395 → 3,356 et CD 0,300 → 0,242 ;
+- Mantle : CL 2,898 → 2,764.
+
+La condition de frontière modifie surtout la traînée. Elle ne remplace pas
+l'agrandissement du domaine.
+
+### Instationnaire, à 14,82°, domaine ±100 m
+
+Solveur rhoPimpleFoam natif, SpalartAllmaras standard, 0,4 s, soit environ 20
+temps convectifs, à partir de l'état stationnaire non convergé :
+
+| Maillage | Évolution de CL | Moyenne sur la 2ᵉ moitié | Écart-type | CD |
+|---|---|---:|---:|---:|
+| snappy +1 | 2,78 → 2,39, stabilisé de 0,34 à 0,40 s | 2,42 | 0,037 | ≈ 0,26 |
+| Mantle base | 2,10–2,17 | 2,12 | 0,016 | ≈ 0,34 |
+
+Aucune oscillation périodique n'est visible à cet échantillonnage. Les deux
+calculs confirment un élément principal décroché. Ils ne sont pas au même
+niveau de maillage, donc ils ne comparent pas les mailleurs. Une durée plus
+longue serait nécessaire pour exclure une dérive lente.
+
+### y+ et extrados
+
+Ces observations portent sur 14,82° et 13°, dans le domaine d'origine.
+
+- **Première cellule en paroi.** Avec snappy, celle de l'extrados du volet est
+  épaisse (y+ de 150 à 165), parce que les couches y sont minces ou effondrées.
+  Avec Mantle, elle est régulière (y+ de 50 à 90).
+- **Décollement à 14,82°.** Mantle et snappy +1 montrent le même bulbe
+  décollé, de x ≈ 0,68 jusqu'au bord de fuite du principal, avec un y+
+  d'environ 1 vers x/c ≈ 0,87. snappy base reste attaché. À 13°, aucun
+  maillage ne décolle.
+- Figures : `figures/yplus_profiles_aref.png`, `figures/extrados_aref.png`.
+
+### Niveau +2 : le solveur stationnaire diverge
+
+À +2 (domaine ±100 m, 8 à 10°), tous les essais divergent avant environ 130
+itérations :
+
+- le maillage snappy +2 (178 732 cellules), aux trois angles ;
+- trois variantes de maillage snappy :
+  - qualité plus stricte : concavité 50, non-orthogonalité 55, lissage 10 ;
+  - 5 couches au lieu de 3 ;
+  - les deux à la fois ;
+- un maillage Mantle +2 sain (173 375 cellules, raccord à l'anneau correct) ;
+- sur snappy +2, avec le solveur natif à 8° :
+  - correction de non-orthogonalité, gradient limité ;
+  - relaxation divisée par trois, convection d'ordre 1 ;
+  - sans loi de paroi, mode transonique ;
+  - départ d'un champ uniforme.
+
+Borner la pression permet d'atteindre 300 itérations, mais les coefficients
+deviennent absurdes (CD ≈ −7) : les bornes masquent l'explosion sans
+l'empêcher.
+
+Signature de la divergence :
+
+- une onde de pression naît vers x ≈ 0,6 sur l'extrados du principal, à 2 à
+  15 mm de la paroi ;
+- elle remonte vers le bord d'attaque en doublant d'amplitude toutes les 10
+  itérations ;
+- le solveur finit par planter dans la loi de paroi de Spalding.
+
+Les deux mailleurs divergent de la même façon. Le défaut tient donc au solveur
+compressible stationnaire à cette finesse (première cellule de 0,19 mm,
+cellules d'environ 1 mm en paroi, survitesse à Mach 0,5), pas à snappy.
+
+Les divergences de Mantle +1 à 14,82°, et de `m_nat_d100_p1`, pourraient avoir
+la même origine. Elles avaient été attribuées à un sillage instationnaire ;
+cette attribution est à revoir.
+
+## Interprétation
+
+Ces points sont des explications, pas des mesures.
+
+- Avec une pression fixée sur une frontière proche, le domaine d'origine se
+  comporte comme une veine confinée. Ce confinement réduit la portance en
+  régime attaché et stabilise artificiellement l'écoulement près du maximum.
+  C'est cohérent avec les deux effets mesurés : CL plus bas à 8°, décrochage
+  plus tardif.
+- La référence à 14,82° résulte probablement de deux artefacts qui
+  s'additionnent : le confinement du domaine et la dissipation du maillage
+  snappy de base, notamment la première cellule épaisse sur le volet.
+- L'écart persistant entre mailleurs à +1 vient sans doute de la topologie
+  proche paroi : couches snappy minces ou effondrées contre couches Mantle
+  continues. La finesse seule ne l'explique pas. Il n'a pas pu être tranché,
+  faute de niveau +2 utilisable.
+
+## Ce qui reste ouvert
+
+- Lever l'écart entre mailleurs. Pistes possibles :
+  - un calcul pseudo-instationnaire à +2 (rhoPimpleFoam, qui fonctionnait à
+    +1), environ 5 à 8 h par cas ;
+  - un diagnostic du couplage compressible à +2 (simpleFoam incompressible,
+    SIMPLEC).
+- Revoir l'attribution des divergences de Mantle +1 à 14,82°, à la lumière du
+  diagnostic +2.
+- Relancer `checkMesh` sur les maillages Mantle en anneau construits avant le
+  correctif `0/meshPhi`, du 4 décembre.
+- Choix du mailleur de référence : décision de l'utilisateur. snappy reste la
+  référence active.
+
+## Reproduire
+
+Le `README.md` décrit le plan initial et les commandes de lancement. Les
+scripts `quick_*.sh` et `launch_*.sh` sont les compléments lancés ensuite,
+chacun documenté en tête de fichier :
+
+- Mantle : `run_mantle_plan.sh`, `quick_mantle.sh`, `quick_mp1.sh` ;
+- polaires : `quick_polar.sh` avec les fichiers `list_*.txt` ;
+- instationnaire Mantle : `quick_munsteady.sh` ;
+- y+ : `quick_yplus.sh`, `plot_yplus.py` ;
+- captures : `render_extrados.py`, `compose_shots.py` ;
+- essais +2 : `quick_p2*.sh`, `quick_sfix.sh`, `quick_mfix.sh`,
+  `quick_sdiag*.sh`.
+
+Données sur jony3 : `/home/jony/dafoamRuns/codex_cfd_validity_20261202T150820Z/`
+(`results.csv`, `results.json`, `cases/*/result.json`, `diag/`). Le dossier
+local `results/` n'est pas versionné.
+
+Dépendance : les scripts Mantle importent `studies/mesh_study/`, pas encore
+versionné.

@@ -1,0 +1,16 @@
+pol_orig_p1_a8 polar_p1 orig_p1 8 orig 1
+pol_orig_p1_a9 polar_p1 orig_p1 9 orig 1
+pol_orig_p1_a10 polar_p1 orig_p1 10 orig 1
+pol_orig_p1_a11 polar_p1 orig_p1 11 orig 1
+pol_orig_p1_a12 polar_p1 orig_p1 12 orig 1
+pol_orig_p1_a13 polar_p1 orig_p1 13 orig 1
+pol_orig_a8 polar orig_o0 8 orig 0
+pol_orig_a9 polar orig_o0 9 orig 0
+pol_orig_a10 polar orig_o0 10 orig 0
+pol_orig_a12 polar orig_o0 12 orig 0
+pol_d100_a8 polar d100_o0 8 100 0
+pol_d100_p1_a8 polar_p1 d100_p1 8 100 1
+pol_d100_a9 polar d100_o0 9 100 0
+pol_d100_p1_a9 polar_p1 d100_p1 9 100 1
+pol_d100_a10 polar d100_o0 10 100 0
+pol_d100_p1_a10 polar_p1 d100_p1 10 100 1

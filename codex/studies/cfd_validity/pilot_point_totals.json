@@ -1,0 +1,49 @@
+{
+ "purpose": "pilot base point + full Jacobian (physical units)",
+ "legs": [
+  {
+   "label": "base",
+   "increments": {
+    "patchV": [
+     0.0,
+     0.0
+    ],
+    "flapRotation": [
+     0.0
+    ],
+    "flapTranslation": [
+     0.0,
+     0.0
+    ],
+    "mainShape": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flapShape": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ]
+}

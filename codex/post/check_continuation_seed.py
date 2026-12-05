@@ -26,6 +26,7 @@ from pathlib import Path
 
 from validate_primary_capture import field_angle_deg, load_json
 from validation_recovery import content_digest
+import flow_model
 
 ROOT = Path(__file__).resolve().parents[1]
 FAIRNESS_ROOT = "reference/analytic_cad"
@@ -137,6 +138,14 @@ def check_cumulative_curvature(case_dir, candidate_dir, reference_dir, limit):
                  max_ratio=max(ratios.values()), limit_ratio=limit, satisfied=current["satisfied"])
 
 
+def seed_flow_model(record):
+    """Flow model of a seed record: explicit ``flow_model``, else inferred (T present -> compressible)."""
+    model = record.get("flow_model")
+    if model:
+        return model
+    return "compressible" if "T" in record.get("primary_fields", {}) else "incompressible"
+
+
 def check_continuation_seed(case_dir, record, seed_source_root, fairness_root,
                             handoff_candidate=None, lineage_reference=None, curvature_limit=3.5,
                             mesh_backend="snappy"):
@@ -158,8 +167,9 @@ def check_continuation_seed(case_dir, record, seed_source_root, fairness_root,
     checks["record"] = check(
         record.get("restartable") is True and record.get("mesh_backend") == mesh_backend
         and record.get("fairness_reference") == FAIRNESS_ROOT and bool(record.get("mesh_digest"))
-        and set(record.get("primary_fields", {})) >= {"U", "p", "T", "nuTilda", "nut", "alphat"},
+        and set(record.get("primary_fields", {})) >= set(flow_model.seed_fields(seed_flow_model(record))),
         restartable=record.get("restartable"), mesh_backend=record.get("mesh_backend"),
+        flow_model=seed_flow_model(record),
         fairness_reference=record.get("fairness_reference"), validated_cl=record.get("validated_cl"),
         aoa_deg=record.get("aoa_deg"))
 

@@ -141,5 +141,24 @@ class ContinuationSeedTests(unittest.TestCase):
                                     HANDOFF_CANDIDATE, REFERENCE, mesh_backend="body_fitted_full_quad")
 
 
+
+class SeedFlowModelTest(unittest.TestCase):
+    def test_flow_model_explicit_and_inferred(self):
+        from check_continuation_seed import seed_flow_model
+        comp = {"primary_fields": {k: {} for k in ("U", "p", "T", "nuTilda", "nut", "alphat")}}
+        inc = {"primary_fields": {k: {} for k in ("U", "p", "nuTilda", "nut")}}
+        self.assertEqual(seed_flow_model(comp), "compressible")
+        self.assertEqual(seed_flow_model(inc), "incompressible")
+        self.assertEqual(seed_flow_model({**inc, "flow_model": "compressible"}), "compressible")
+
+    def test_required_fields_follow_the_model(self):
+        import flow_model
+        from check_continuation_seed import seed_flow_model
+        inc = {"primary_fields": {k: {} for k in ("U", "p", "nuTilda", "nut")}}
+        self.assertTrue(set(inc["primary_fields"]) >= set(flow_model.seed_fields(seed_flow_model(inc))))
+        broken = {"flow_model": "compressible", "primary_fields": inc["primary_fields"]}
+        self.assertFalse(set(broken["primary_fields"]) >= set(flow_model.seed_fields(seed_flow_model(broken))))
+
+
 if __name__ == "__main__":
     unittest.main()

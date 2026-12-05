@@ -1301,5 +1301,16 @@ class PrimalStoppingTests(unittest.TestCase):
         self.assertEqual(policy_from_log(POLICY_PREFIX + json.dumps(policy) + "\n" + native_scenario()), policy)
 
 
+class ResidualToleranceSettingTest(unittest.TestCase):
+    def test_policy_tolerance_follows_primal_min_res_tol(self):
+        _, policy = stopping_settings("derivative_point", {"PRIMAL_STOP_POLICY": "residual",
+                                                           "PRIMAL_MIN_RES_TOL": "1.0e-8"}, 16000)
+        self.assertEqual(policy["residual_tolerance"], 1e-8)
+
+    def test_default_tolerance_unchanged(self):
+        _, policy = stopping_settings("run_model", {}, 4000)
+        self.assertEqual(policy["residual_tolerance"], 1e-7)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -205,6 +205,11 @@ def stopping_settings(task, env, end_time):
             raise ValueError("PRIMAL_ANGLE_CHANGE_RULE must be residual or none")
     elif name == "legacy" and cold:
         std, slope = 2e-3, 1e-5
+    # Must equal the primalMinResTol runScript.py passes to DAFoam (same variable),
+    # otherwise every residual stop fails the tolerance-match check.
+    residual_tolerance = float(env.get("PRIMAL_MIN_RES_TOL", "1.0e-7"))
+    if not math.isfinite(residual_tolerance) or residual_tolerance <= 0:
+        raise ValueError("PRIMAL_MIN_RES_TOL must be finite and positive")
     if not math.isfinite(end_time) or minimum >= end_time:
         raise ValueError("Primal minimum iterations must be below the finite iteration limit")
     # Optional floors a native CL stop must also meet, taken from the solver's
@@ -225,7 +230,7 @@ def stopping_settings(task, env, end_time):
         "min_iterations": minimum, "end_time": end_time,
         "std_tolerance": std, "slope_tolerance_per_iteration": slope,
         "window_fraction": fraction, "minimum_window_samples": 8,
-        "normalization": "abs(mean(CL))", "residual_tolerance": 1e-7,
+        "normalization": "abs(mean(CL))", "residual_tolerance": residual_tolerance,
         "cold_start": cold,
         # "residual": a transition solve (angle, operating input, mesh
         # coordinates, owner or unknown/unaccepted state) must end on the

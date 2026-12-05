@@ -1,5 +1,20 @@
 # Start here: two-element maximum-lift tool
 
+## Flow model switch — December 2026: incompressible `DASimpleFoam` is the default
+
+User decision: the chain now runs incompressible steady RANS (`FLOW_MODEL=incompressible`, same Re,
+`nu = 1.4605e-5`). `FLOW_MODEL=compressible` restores `DARhoSimpleFoam` with the original dictionaries.
+Findings section 27 has the verified DAFoam unit facts and the smoke test.
+- Model files: `flow_models/<model>/`; `workflow.sh` runs `post/flow_model.py prepare` before every stage;
+  `runScript.py` refuses a case whose files or `0/` fields belong to the other model. Results carry a
+  `flow_model` record (`logs/flow_model.json`).
+- **All archived checkpoints, including the October 5 reference, are compressible.** They restart only
+  with `FLOW_MODEL=compressible`. Incompressible CLs are a separate result family.
+- Smoke test (jony1, 6 ranks, Mantle +1 ±100 m mesh, AOA 8°, cold start): `run_model` converged to
+  1e-7 in 3,984 + 2,107 iterations, 582 s; CL 3.10979 (compressible on the same mesh: 3.12638), margin
+  0.0518; the CL adjoint converged (GMRES 505, reason 2).
+- DAFoam refuses an `empty` (true 2-D) `sym` patch in its mesh check; the symmetry mesh stays.
+
 ## Cross-machine audit — November 30, 2026
 
 See [the DAFoam audit](docs/AUDIT_DAFOAM_20261130.md) for the local, jony1,

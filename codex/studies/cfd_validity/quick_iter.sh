@@ -7,12 +7,16 @@
 #   e_csw  e_c + nuTilda smoothSolver relTol 0.01, nSweeps 4
 #   e_warm9 restart at 9 deg from the converged e_c fields (inlet direction changed only)
 #   e_csym  e_c with the symmetry z faces kept (4000 iterations, timing comparison); e_c2 = rerun of e_c
+#   np_<m1|m2|s2>_a<deg>  native polar point (true 2-D, variant c); +2 capped at 12000 (CL converged, residual plateau)
 #   e_d25 / e_d100  e_c on the base Mantle meshes m_d25_o0 / m_d100_o0 (domain effect on the count)
 STUDY_LIB_ONLY=1 source /root_study/study/run_study.sh
 e="$1" aoa=8 mesh=m_d100_p1 var=c sweeps=1 warm= sym=empty endt=20000
 case $e in
   e_c) ;; e_csym) sym=keep; endt=4000;; e_c2) ;; e_b9) var=b9;; e_csw) sweeps=4;; e_warm9) aoa=9 warm="$ROOT/diag/iter_e_c";;
-  e_d25) mesh=m_d25_o0;; e_d100) mesh=m_d100_o0;; *) echo bad; exit 2;;
+  e_d25) mesh=m_d25_o0;; e_d100) mesh=m_d100_o0;;
+  np_*) t=${e#np_}; t=${t%_a*}; aoa=${e##*_a}
+        case $t in m1) mesh=m_d100_p1; endt=20000;; m2) mesh=m_d100_p2_g0.20; endt=12000;; s2) mesh=d100_p2; endt=12000;; *) echo bad; exit 2;; esac ;;
+  *) echo bad; exit 2;;
 esac
 d="$ROOT/diag/iter_$e"; rm -rf "$d"; mkdir -p "$d/constant" "$d/logs" "$d/0"
 cp -a "$SRC/system" "$d/system"

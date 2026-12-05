@@ -1,0 +1,6 @@
+ip_m2_a10 ipolar_m2 m_d100_p2_g0.20 10 100 2
+ip_m2_a12 ipolar_m2 m_d100_p2_g0.20 12 100 2
+ip_s2_a10 ipolar_s2 d100_p2 10 100 2
+ip_s2_a12 ipolar_s2 d100_p2 12 100 2
+ip_s2_a11 ipolar_s2 d100_p2 11 100 2
+ip_s2_a13 ipolar_s2 d100_p2 13 100 2

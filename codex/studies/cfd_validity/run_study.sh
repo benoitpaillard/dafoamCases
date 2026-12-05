@@ -134,8 +134,11 @@ dafoam() {
             cp -a "$ROOT/meshes/$meshkey/constant/polyMesh" constant/polyMesh
             cp -a 0.orig 0
             $CFDV setu --file 0/U --aoa "$aoa"
-            mapFields "$ROOT/seedcase" -sourceTime 0 -mapMethod cellPointInterpolate \
-                -noFunctionObjects > logs/mapFields.log 2>&1
+            # DAFOAM_SEED=none: cold start from 0.orig (incompressible chain; the Oct 5 seed is compressible)
+            if [[ "${DAFOAM_SEED:-oct5}" != none ]]; then
+                mapFields "$ROOT/seedcase" -sourceTime 0 -mapMethod cellPointInterpolate \
+                    -noFunctionObjects > logs/mapFields.log 2>&1
+            fi
         fi
         foamDictionary system/controlDict -entry endTime -set "$CAP" > /dev/null
         # optional study-only case edits (recorded), e.g. relaxation variants

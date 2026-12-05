@@ -1,0 +1,9 @@
+ip_m1_a8 ipolar_m1 m_d100_p1 8 100 1
+ip_m1_a9 ipolar_m1 m_d100_p1 9 100 1
+ip_m1_a10 ipolar_m1 m_d100_p1 10 100 1
+ip_m1_a11 ipolar_m1 m_d100_p1 11 100 1
+ip_m1_a12 ipolar_m1 m_d100_p1 12 100 1
+ip_m1_a13 ipolar_m1 m_d100_p1 13 100 1
+ip_m2_a9 ipolar_m2 m_d100_p2_g0.20 9 100 2
+ip_m2_a11 ipolar_m2 m_d100_p2_g0.20 11 100 2
+ip_m2_a13 ipolar_m2 m_d100_p2_g0.20 13 100 2

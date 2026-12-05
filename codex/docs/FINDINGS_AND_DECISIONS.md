@@ -10,6 +10,10 @@ Snapshot as of October 9, 2026. Numbers are copied from the cited sections.
 - Location: jony3 (section 12); candidate `/home/jony/dafoamRuns/multi-element-snappy-control-20261005T170812Z/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/`; local evidence `logs/analysis/snappy_control_20261005/` and `logs/latest_validated_snappy_control.json` (section 13).
 - Fairness reference kept immutable; maximum cumulative curvature ratio 1.98368, limit 3.5 (section 13).
 
+**Flow model (section 27).** Default `FLOW_MODEL=incompressible` (`DASimpleFoam`, same Re). The
+October 5 reference and all archived checkpoints are compressible: they are restarted or reproduced only
+with `FLOW_MODEL=compressible`, and incompressible CLs are a separate result family (never mixed).
+
 **Stopping policy and validation (sections 16–19)**
 - Rule (a)+(c) (section 18): solves with an inlet-angle change stop on the 1e-7 residual; same-angle warm solves may stop on native CL (std 1e-4, slope 1e-7, trailing 25%, >100 iterations). Default `PRIMAL_STOP_POLICY=residual_or_cl`.
 - Section 17: the CL-only pilot falsely converged on the stall probe (CL 0.0259 below the converged value); it is not to be used as the sole criterion, which led to rule (a)+(c) in section 18.
@@ -52,8 +56,10 @@ supersede the proposal in section 14.
   0.32 m, origin approximately (0.76, -0.040) m, initial downward deflection
   15 degrees. Fresh joint startup incidence is 10 degrees; the older standalone
   baseline default is 2 degrees.
-- Model: DAFoam 5.1.0 / OpenFOAM v2506, `DARhoSimpleFoam`, compressible steady
-  RANS, Spalart--Allmaras with wall functions. MPhys/OpenMDAO, pyGeo,
+- Model: DAFoam 5.1.0 / OpenFOAM v2506, steady RANS, Spalart--Allmaras with
+  wall functions. Since December 2026 the production chain is incompressible
+  `DASimpleFoam` (section 27); every earlier result in this document is
+  compressible `DARhoSimpleFoam` (`FLOW_MODEL=compressible` reproduces it). MPhys/OpenMDAO, pyGeo,
   IDWarp, pyOptSparse/UNO, compiled GeoGrad and a custom native DAFoam
   reverse-AD wall-shear function.
 - One cell across the span with symmetry-type patches. Validate the actual

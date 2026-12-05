@@ -107,6 +107,20 @@ class SeedPrimaryStateTests(unittest.TestCase):
             self.assertFalse(summary["record_verified"])
             self.assertEqual(set(summary["fields"]), {f"{n}.gz" for n in REQUIRED_FIELDS})
 
+    def test_flow_model_decides_the_required_fields_and_never_crosses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state, _ = self.make_state(root, fields=("U", "nuTilda", "nut"))
+            (state / "0/p").write_text("FoamFile { class volScalarField; }\ndimensions [0 2 -2 0 0 0 0];\n")
+            summary = verify_seed_state(state, expected_model="incompressible")
+            self.assertEqual(summary["flow_model"], "incompressible")
+            with self.assertRaisesRegex(ValueError, "never crosses flow models"):
+                verify_seed_state(state, expected_model="compressible")
+            compressible, _ = self.make_state(root / "c")
+            self.assertEqual(verify_seed_state(compressible)["flow_model"], "compressible")
+            with self.assertRaisesRegex(ValueError, "never crosses flow models"):
+                verify_seed_state(compressible, expected_model="incompressible")
+
 
 if __name__ == "__main__":
     unittest.main()

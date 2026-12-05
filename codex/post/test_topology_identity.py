@@ -112,7 +112,8 @@ POLICY = {"reference": {"checkpoint": "snappy_control_20261005", "cl": {"value":
 def make_case(root):
     """A minimal working case: real dictionaries and snappy generator, synthetic policy/solver records."""
     root = Path(root)
-    for name in ident.FLOW_FILES + ("system/decomposeParDict",) + ident.RECIPE_INPUT_FILES + ("system/snappyHexMeshDict",):
+    properties = tuple(name for name in ident.FLOW_PROPERTY_FILES if (ROOT / name).is_file())
+    for name in ident.FLOW_FILES + properties + ("system/decomposeParDict",) + ident.RECIPE_INPUT_FILES + ("system/snappyHexMeshDict",):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, root / name)
     shutil.copytree(ROOT / "0.orig", root / "0.orig")

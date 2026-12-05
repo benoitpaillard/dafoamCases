@@ -14,34 +14,44 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+import flow_model
 from validation_recovery import content_digest
 
 ROOT = Path(__file__).resolve().parents[1]
+# Compressible set (all archived checkpoints before December 2026); an
+# incompressible state needs flow_model.seed_fields("incompressible").
 REQUIRED_FIELDS = ("U", "p", "T", "nuTilda", "nut", "alphat")
 
 
-def verify_seed_state(state_dir, record=None):
+def verify_seed_state(state_dir, record=None, expected_model=None):
     """Check a primary ``case_state`` against a restart-checkpoint record.
 
     Returns the verification summary, or raises ``ValueError`` when the state
-    is incomplete or does not match the record's mesh digest or field hashes.
+    is incomplete, belongs to another flow model than ``expected_model`` (when
+    given), or does not match the record's mesh digest or field hashes.
     """
     state_dir = Path(state_dir)
     mesh_dir = state_dir / "polyMesh"
     fields_dir = state_dir / "0"
     if not mesh_dir.is_dir() or not fields_dir.is_dir():
         raise ValueError(f"Seed state needs polyMesh and 0 directories: {state_dir}")
-    missing = [name for name in REQUIRED_FIELDS
+    model = flow_model.fields_model(fields_dir)
+    if expected_model is not None and model != expected_model:
+        raise ValueError(f"Seed state belongs to the {model} flow model, FLOW_MODEL={expected_model}; "
+                         "a seed never crosses flow models")
+    required = flow_model.seed_fields(model) if model == "incompressible" else REQUIRED_FIELDS
+    missing = [name for name in required
                if not (fields_dir / f"{name}.gz").is_file()
                and not (fields_dir / name).is_file()]
     if missing:
         raise ValueError("Seed state is missing primary fields: " + ", ".join(missing))
     summary = {"state_dir": str(state_dir), "mesh_digest": content_digest(mesh_dir),
-               "fields": {}, "record_verified": False}
+               "flow_model": model, "fields": {}, "record_verified": False}
     for item in sorted(fields_dir.iterdir()):
         if item.is_file():
             summary["fields"][item.name] = {
@@ -101,10 +111,11 @@ def seed_mesh_compatibility(summary, record, refinement_offset=0, allow_mismatch
     return result
 
 
-def seed_root_case(state_dir, case_dir=ROOT, record=None, refinement_offset=0, allow_mismatch=False):
+def seed_root_case(state_dir, case_dir=ROOT, record=None, refinement_offset=0, allow_mismatch=False,
+                   expected_model=None):
     """Replace root ``constant/polyMesh`` and ``0`` with the verified seed."""
     case_dir = Path(case_dir)
-    summary = verify_seed_state(state_dir, record)
+    summary = verify_seed_state(state_dir, record, expected_model)
     summary["mesh_refinement"] = seed_mesh_compatibility(summary, record, refinement_offset, allow_mismatch)
     state_dir = Path(state_dir)
     replaced = {}
@@ -134,11 +145,15 @@ def main():
                         help="MESH_REFINEMENT_LEVEL_OFFSET of the validation mesh the seed will be mapped onto")
     parser.add_argument("--allow-mesh-mismatch", action="store_true",
                         help="record, instead of refusing, a seed generated at another refinement offset")
+    parser.add_argument("--flow-model", choices=sorted(flow_model.MODELS),
+                        help="flow model the seed must belong to (default: $FLOW_MODEL when set; otherwise "
+                             "unchecked here and enforced by runScript.py before any solve)")
     args = parser.parse_args()
     record = json.loads(args.record.read_text()) if args.record else None
     try:
+        expected = args.flow_model or (flow_model.selected() if os.environ.get("FLOW_MODEL") else None)
         summary = seed_root_case(args.state_dir, args.case_dir, record,
-                                 args.mesh_refinement_offset, args.allow_mesh_mismatch)
+                                 args.mesh_refinement_offset, args.allow_mesh_mismatch, expected)
     except ValueError as error:
         raise SystemExit(str(error)) from None
     text = json.dumps(summary, indent=2) + "\n"

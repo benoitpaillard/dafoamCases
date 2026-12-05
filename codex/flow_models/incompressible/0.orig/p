@@ -1,0 +1,19 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    location "0";
+    object p;
+}
+
+// Kinematic gauge pressure (p/rho, m^2/s^2) for DASimpleFoam; farfield reference 0.
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 0;
+
+boundaryField
+{
+    "(main|flap)" { type zeroGradient; }
+    sym { type symmetry; }
+    inout { type fixedValue; value $internalField; }
+}

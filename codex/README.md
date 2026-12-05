@@ -60,6 +60,18 @@ for example, `BASELINE_AOA=8 ./launch.sh primal`.
 ./status.sh
 ```
 
+**Flow model.** The chain solves incompressible steady RANS with
+`DASimpleFoam` by default (user decision, December 2026; same Reynolds number,
+`nu = mu/rho0 = 1.4605e-5`). `FLOW_MODEL=compressible ./launch.sh ...` restores
+the previous `DARhoSimpleFoam` model with its original dictionaries. The
+model-specific files live in `flow_models/<model>/`; `workflow.sh` copies them
+into the case before every stage (`python3 post/flow_model.py prepare`) and
+`runScript.py` refuses to start when the case, including `0/`, belongs to the
+other model (for example compressible checkpoint fields such as the October 5
+reference). `FLOW_MODEL_PREPARE=0` keeps deliberate local dictionary edits;
+they are recorded in `logs/flow_model.json`. Every result JSON carries a
+`flow_model` record.
+
 `launch.sh` starts a daemon-owned detached container and returns immediately. `all` runs
 CAD generation, meshing, a baseline primal check, then optimization.  Other
 useful stages are:

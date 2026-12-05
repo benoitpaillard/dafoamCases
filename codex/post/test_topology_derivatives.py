@@ -373,7 +373,8 @@ def populate_repo(repo, design):
         shutil.copyfile(ROOT / spec["source"], target)
     for rel in ("system/controlDict", "handoff/environment.json", "post/topology/__init__.py", "post/topology/identity.py",
                 "post/topology/derivatives.py",
-                "post/seed_primary_state.py", "post/validation_recovery.py", "post/extract_primal_history.py",
+                "post/seed_primary_state.py", "post/flow_model.py", "post/validation_recovery.py",
+                "post/extract_primal_history.py",
                 "post/primal_stopping.py", "studies/adaptive_topology/policy_frozen.json", "migration/hosts.json"):
         target = repo / rel
         target.parent.mkdir(parents=True, exist_ok=True)

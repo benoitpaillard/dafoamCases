@@ -1,0 +1,18 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "constant";
+    object transportProperties;
+}
+
+// Same Reynolds number as the compressible model: nu = mu/rho0 with
+// mu = 1.7894e-5 Pa s and rho0 = 101325/(287*288.15) = 1.22522 kg/m^3.
+// Pr (always) and Prt (only when an alphat field exists) are read by DAFoam's
+// incompressible DATurbulenceModel. No energy equation is solved: the case
+// must not carry a T field (DASimpleFoam solves T whenever 0/T is readable).
+transportModel Newtonian;
+nu 1.4605e-5;
+Pr 0.72;
+Prt 0.9;

@@ -21,7 +21,7 @@ from pygeo.mphys import OM_DVGEOCOMP
 from pygeo.constraints.baseConstraint import GeometricConstraint
 from pygeo.constraints.areaConstraint import TriangulatedSurfaceConstraint
 
-from post import dafoam_context, geograd_sensitivity
+from post import dafoam_context, flow_model, geograd_sensitivity
 from post.cumulative_curvature import (
     build_profile_layout,
     complex_step_coordinate_jacobian,
@@ -144,6 +144,29 @@ C_REF = 1.0
 SPAN = 0.1
 A_REF = C_REF * SPAN
 RHO0 = P0 / (287.0 * T0)
+# Flow model (post/flow_model.py): incompressible DASimpleFoam by default,
+# FLOW_MODEL=compressible restores DARhoSimpleFoam. Both use the same Reynolds
+# number (nu = mu/RHO0). DAFoam's force and wall-shear integrals contain the
+# density only in the compressible model (DATurbulenceModel::rho() is one and p
+# is kinematic in incompressible mode), so SOLVER_DENSITY carries it into the
+# coefficient scales and the Pa-valued separation reference.
+FLOW_MODEL = flow_model.selected(os.environ)
+FLOW_COEFFICIENTS = flow_model.coefficients(FLOW_MODEL)
+COMPRESSIBLE = FLOW_MODEL == "compressible"
+SOLVER_DENSITY = FLOW_COEFFICIENTS["density_factor"]
+FORCE_COEFFICIENT_SCALE = 1.0 / (0.5 * SOLVER_DENSITY * U0**2 * A_REF)
+if MPI.COMM_WORLD.rank == 0:
+    _flow_problems = flow_model.verify(".", FLOW_MODEL)
+else:
+    _flow_problems = None
+_flow_problems = MPI.COMM_WORLD.bcast(_flow_problems, root=0)
+if _flow_problems:
+    raise flow_model.FlowModelError(
+        f"Case does not match FLOW_MODEL={FLOW_MODEL}: " + "; ".join(_flow_problems)
+        + ". Run `python3 post/flow_model.py prepare` (static files); fields of another model must be "
+        "regenerated from 0.orig or restored from a checkpoint of this model."
+    )
+FLOW_PROVENANCE = flow_model.provenance(".", FLOW_MODEL) if MPI.COMM_WORLD.rank == 0 else None
 # The previous 6/4 mm limits were fully active on almost every FFD degree of
 # freedom while thickness, volume, clearance, and mesh constraints retained
 # margin. They were therefore artificial lift limits. The larger envelopes
@@ -215,7 +238,10 @@ ENABLE_STALL_SLOPE_CONSTRAINT = (
     and args.task != "run_primary"
 )
 STALL_PROBE_DELTA_DEG = float(os.environ.get("STALL_PROBE_DELTA_DEG", "1.0"))
+# Physical reference wall shear in Pa; DAFoam receives it in solver units
+# (Pa in the compressible model, m^2/s^2 = Pa/RHO0 in the incompressible one).
 SEPARATION_TAU_REF = float(os.environ.get("SEPARATION_TAU_REF", 1.0))
+SEPARATION_TAU_REF_SOLVER = SEPARATION_TAU_REF * FLOW_COEFFICIENTS["tau_to_solver"]
 SEPARATION_SOFTPLUS_BETA = float(os.environ.get("SEPARATION_SOFTPLUS_BETA", 10.0))
 SEPARATION_MEASURE_MODE = os.environ.get(
     "SEPARATION_MEASURE_MODE", "separatedAreaFraction"
@@ -382,6 +408,12 @@ if MPI.COMM_WORLD.rank == 0:
         json.dumps(PRIMAL_STOPPING_POLICY, indent=2, allow_nan=False) + "\n"
     )
     print(POLICY_PREFIX + json.dumps(PRIMAL_STOPPING_POLICY, allow_nan=False), flush=True)
+    Path(flow_model.RECORD).write_text(json.dumps(FLOW_PROVENANCE, indent=2, allow_nan=False) + "\n")
+    print(
+        f"Flow model: {FLOW_MODEL} ({FLOW_COEFFICIENTS['solver']}), force scale "
+        f"{FORCE_COEFFICIENT_SCALE:.6g}, separation tauRef {SEPARATION_TAU_REF_SOLVER:.6g} solver units",
+        flush=True,
+    )
     # Context of the state this process leaves behind (bound to the archived
     # fields by `primal_stopping.py bind-seed-certificate` in the workflow).
     Path(DEFAULT_STATE_PROVENANCE).write_text(
@@ -423,7 +455,7 @@ if not (
 
 da_options = {
     "designSurfaces": ["main", "flap"],
-    "solverName": "DARhoSimpleFoam",
+    "solverName": FLOW_COEFFICIENTS["solver"],
     "primalMinResTol": PRIMAL_MIN_RES_TOL,
     "primalMinResTolDiff": 1.0e2,
     # The dedicated MPI regression task reaches the complete OpenMDAO-to-C++
@@ -433,8 +465,12 @@ da_options = {
     **PRIMAL_HISTORY_OPTIONS,
     "primalBC": {
         "U0": {"variable": "U", "patches": ["inout"], "value": [U0, 0.0, 0.0]},
-        "p0": {"variable": "p", "patches": ["inout"], "value": [P0]},
-        "T0": {"variable": "T", "patches": ["inout"], "value": [T0]},
+        "p0": {"variable": "p", "patches": ["inout"], "value": [FLOW_COEFFICIENTS["p_reference"]]},
+        **(
+            {"T0": {"variable": "T", "patches": ["inout"], "value": [T0]}}
+            if COMPRESSIBLE
+            else {}
+        ),
         "nuTilda0": {"variable": "nuTilda", "patches": ["inout"], "value": [NU_TILDA0]},
         "useWallFunction": True,
     },
@@ -445,7 +481,7 @@ da_options = {
             "patches": ["main", "flap"],
             "directionMode": "normalToFlow",
             "patchVelocityInputName": "patchV",
-            "scale": 1.0 / (0.5 * RHO0 * U0**2 * A_REF),
+            "scale": FORCE_COEFFICIENT_SCALE,
         },
         "CD": {
             "type": "force",
@@ -453,7 +489,7 @@ da_options = {
             "patches": ["main", "flap"],
             "directionMode": "parallelToFlow",
             "patchVelocityInputName": "patchV",
-            "scale": 1.0 / (0.5 * RHO0 * U0**2 * A_REF),
+            "scale": FORCE_COEFFICIENT_SCALE,
         },
         "skewness": {
             "type": "meshQualityKS",
@@ -481,8 +517,8 @@ da_options = {
     },
     "normalizeStates": {
         "U": U0,
-        "p": P0,
-        "T": T0,
+        "p": FLOW_COEFFICIENTS["p_normalization"],
+        **({"T": T0} if COMPRESSIBLE else {}),
         "nuTilda": NU_TILDA0 * 10.0,
         "phi": 1.0,
     },
@@ -519,7 +555,7 @@ if ENABLE_SEPARATION_CONSTRAINT:
         "patchVelocityInputName": "patchV",
         "surfaceMode": "suction",
         "sideSharpness": 20.0,
-        "tauRef": SEPARATION_TAU_REF,
+        "tauRef": SEPARATION_TAU_REF_SOLVER,
         "coeffSoftplus": SEPARATION_SOFTPLUS_BETA,
         "measureMode": SEPARATION_MEASURE_MODE,
         "scale": 1.0,
@@ -1112,6 +1148,7 @@ elif args.task == "run_driver":
     MPI.COMM_WORLD.Barrier()
     if MPI.COMM_WORLD.rank == 0:
         settings = {
+            "flow_model": FLOW_PROVENANCE,
             "primal_stopping": PRIMAL_STOPPING_POLICY,
             "uno_primal_tolerance": UNO_PRIMAL_TOL,
             "uno_dual_tolerance": UNO_DUAL_TOL,
@@ -1180,6 +1217,7 @@ elif args.task in {"run_model", "run_primary"}:
             "primal_stopping": PRIMAL_STOPPING_POLICY,
             "primal_stops": PRIMAL_STOP_RECORDS,
             "field_scenario": "high_lift",
+            "flow_model": FLOW_PROVENANCE,
             "stall_probe_enabled": ENABLE_STALL_SLOPE_CONSTRAINT,
             "mesh_skewness": float(np.ravel(problem.get_val("high_lift.aero_post.skewness"))[0]),
             "mesh_skewness_limit": MESH_SKEWNESS_MAX,
@@ -1217,6 +1255,7 @@ elif args.task in {"run_model", "run_primary"}:
                     "optimizer_main_separation_limit": OPT_MAIN_SEPARATION_LIMIT,
                     "optimizer_flap_separation_limit": OPT_FLAP_SEPARATION_LIMIT,
                     "separation_tau_ref_pa": SEPARATION_TAU_REF,
+                    "separation_tau_ref_solver": SEPARATION_TAU_REF_SOLVER,
                     "separation_softplus_beta": SEPARATION_SOFTPLUS_BETA,
                     "separation_measure_mode": SEPARATION_MEASURE_MODE,
                 }
@@ -1273,6 +1312,8 @@ elif args.task in {"derivative_point", "derivative_totals"}:
         "constants": {
             "U0": U0,
             "AOA0": AOA0,
+            "flow_model": FLOW_MODEL,
+            "flow_solver": FLOW_COEFFICIENTS["solver"],
             "mpi_ranks": MPI.COMM_WORLD.size,
             "opt_stage": OPT_STAGE,
             "checkMeshThreshold": da_options["checkMeshThreshold"],
@@ -1333,6 +1374,7 @@ elif args.task == "benchmark_iteration":
             "total_seconds": total_elapsed,
             "cells": 15467,
             "optimization_stage": OPT_STAGE,
+            "flow_model": FLOW_MODEL,
         }
         output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))

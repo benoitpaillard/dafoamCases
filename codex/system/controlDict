@@ -7,7 +7,7 @@ FoamFile
     object controlDict;
 }
 
-application DARhoSimpleFoam;
+application DASimpleFoam;
 startFrom startTime;
 startTime 0;
 stopAt endTime;

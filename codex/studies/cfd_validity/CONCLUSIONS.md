@@ -306,6 +306,56 @@ Incompressible, critère 1e-7 sur la vitesse, la pression et `nuTilda` :
   d'algorithme (SIMPLE ségrégé), sans incidence sur la qualité de l'adjoint,
   pourvu que le primal soit convergé.
 
+## Polaire incompressible 9–13° et choix du maillage (5 décembre 2026)
+
+Conditions : DASimpleFoam (incompressible) ou `simpleFoam` natif en 2-D vrai,
+SA, ±100 m en anneau, U0 = 50 m/s. Départ à froid. Serveur jony1, 6 rangs.
+
+DAFoam de production sur Mantle +1 (63 475 cellules), sonde à α−1 incluse,
+statut `ok` et arrêt sur résidu pour tous les angles :
+
+| α | CL | CL(α−1) | marge | séparation principal | itérations |
+|---|---|---|---|---|---|
+| 8 | 3,1098 | 3,0580 | +0,052 | 0,003 | 3984 + 2107 |
+| 9 | 3,1336 | 3,1099 | +0,024 | 0,004 | 4295 + 2443 |
+| 10 | 3,1468 | 3,1338 | +0,013 | 0,019 | 4455 + 2583 |
+| 11 | 3,1512 | 3,1468 | +0,004 | 0,058 | 4570 + 2457 |
+| 12 | 3,1287 | 3,1508 | −0,022 | 0,112 | 4597 + 2515 |
+| 13 | 3,0331 | 3,1287 | −0,096 | 0,186 | 7237 + 3722 |
+
+Le champ `solver` des `result.json` porte encore l'étiquette fixe
+« DARhoSimpleFoam » de `run_study.sh`. Le `logs/flow_model.json` de chaque
+cas confirme DASimpleFoam.
+
+`simpleFoam` natif en 2-D vrai, CL :
+
+| α | Mantle +1 | Mantle +2 | snappy +2 | Mantle +2 / +1 |
+|---|---|---|---|---|
+| 9 | 3,1314 | 3,1414 | 3,0850 | +0,3 % |
+| 10 | 3,1442 | 3,2002 | 3,0923 | +1,8 % |
+| 11 | 3,1487 | 3,2453 | 3,10–3,12 (oscille) | +3,1 % |
+| 12 | 3,1255 | 3,2724 | 3,0537 | +4,7 % |
+| 13 | 3,0254 | 3,2630 | 2,9600 | +7,9 % |
+
+- Mantle +1 converge à 1e-7 en 4300 à 6600 itérations. Les cas +2 atteignent
+  le plafond de 12 000 itérations sans 1e-7. Leur CL est pourtant stable à
+  1e-4 près sur les 2000 dernières itérations, sauf snappy +2 à 11°, qui
+  oscille entre 3,088 et 3,117.
+- DAFoam et natif s'accordent sur Mantle +1 à 0,1–0,25 % près.
+
+Lecture :
+
+- Le maximum de portance n'est pas convergé en maillage.
+  - Mantle +1 plafonne vers 11° à 3,15.
+  - Mantle +2 plafonne vers 12° à 3,27 (+4 %), avec un décrochage plus tardif
+    et plus doux.
+  - snappy +2 plafonne vers 11° à 3,11.
+- À +2, les deux mailleurs s'accordent à 8° (3,071 contre 3,076) mais
+  s'écartent de 5 à 10 % au-delà de 10°. La séparation SA sur le principal
+  dépend de la topologie proche paroi, pas seulement de la finesse.
+- Aucun niveau ne fournit donc un CLmax « juste ». Mantle +1 en donne une
+  estimation basse et prudente, avec une marge qui s'annule entre 11 et 12°.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

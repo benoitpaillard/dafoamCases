@@ -26,6 +26,10 @@ t0=$SECONDS; rc=0
     cp -a 0.orig 0
     $CFDV setu --file 0/U --aoa "$aoa"
     foamDictionary system/controlDict -entry endTime -set "$CAP" > /dev/null
+    # writeInterval must follow the cap: an intermediate write (default 4000) survives
+    # deletePrevPrimalSolTime and makes the second scenario's adjoint renameSolution
+    # fail ("0.0001 already exists"), as in the first pilot_totals (2026-12-05).
+    foamDictionary system/controlDict -entry writeInterval -set "$CAP" > /dev/null
     touch twoElement.foam
     printf '{"case":"%s","task":"%s","mesh":"%s","aoa_deg":%s,"res_tol":%s,"cap":%s,"ranks":%s,"flow_model":"%s","ffd":"separated_snappy_control_20261005"}\n' \
         "$name" "$task" "$mesh" "$aoa" "$tol" "$CAP" "$NP" "${FLOW_MODEL:-incompressible}" > meta.json

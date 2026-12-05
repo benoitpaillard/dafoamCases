@@ -10,6 +10,11 @@ case "$mesh_backend" in
     body_fitted_full_quad)
         exec "$case_dir/mesh/generate_body_fitted_mesh.sh"
         ;;
+    mantle)
+        # Mantle 2-D mesh of the reference block + stitched graded ring
+        # (MANTLE_REFINEMENT_OFFSET, MESH_DOMAIN_HALF; see the script header).
+        exec "$case_dir/mesh/generate_mantle_mesh.sh"
+        ;;
     *)
         echo "Unsupported MESH_BACKEND=$mesh_backend" >&2
         exit 2
@@ -45,7 +50,7 @@ mkdir -p logs constant/triSurface
 # A snappy exploration mesh must not inherit the previous body-fitted preview
 # or quality summary.  Those generated artifacts would otherwise be archived
 # and displayed as if they belonged to the current exploration mesh.
-rm -rf -- logs/body_fitted_mesh_current
+rm -rf -- logs/body_fitted_mesh_current logs/mantle_mesh_current
 rm -f -- logs/active_mesh_summary.json
 printf 'snappy\n' > logs/active_mesh_backend.txt
 if [[ "${MESH_GEOMETRY_MODE:-analytic}" == "preserve" ]]; then

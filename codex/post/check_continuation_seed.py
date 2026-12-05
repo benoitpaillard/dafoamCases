@@ -9,7 +9,9 @@ baseline cache. This checker proves, before any Docker launch, that the root
 mesh/fields, root CAD/FFD, the report and its candidate directory are all the
 same explicitly recorded checkpoint, that cumulative thickness/volume metadata
 is carried by the CAD, and that cumulative fairness is measured against the
-immutable analytic reference. It never launches a solve.
+immutable analytic reference. The record, the report and the active mesh must
+all name the continuation's mesh backend (``--mesh-backend``: snappy by
+default, or mantle). It never launches a solve.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ SHAPE_REFERENCE_SIZES = {"main_thickness_ratio": 50, "flap_thickness_ratio": 36,
 ANGLE_TOLERANCE_DEG = 1.0e-9
 CL_TOLERANCE = 1.0e-12
 RATIO_TOLERANCE = 1.0e-9
+CONTINUATION_BACKENDS = ("snappy", "mantle")
 
 
 def sha256(path):
@@ -135,7 +138,10 @@ def check_cumulative_curvature(case_dir, candidate_dir, reference_dir, limit):
 
 
 def check_continuation_seed(case_dir, record, seed_source_root, fairness_root,
-                            handoff_candidate=None, lineage_reference=None, curvature_limit=3.5):
+                            handoff_candidate=None, lineage_reference=None, curvature_limit=3.5,
+                            mesh_backend="snappy"):
+    if mesh_backend not in CONTINUATION_BACKENDS:
+        raise ValueError(f"continuation mesh backend must be one of {CONTINUATION_BACKENDS}: {mesh_backend}")
     case_dir = Path(case_dir)
     source_root = Path(seed_source_root)
     checks = {}
@@ -150,7 +156,7 @@ def check_continuation_seed(case_dir, record, seed_source_root, fairness_root,
         return {"consistent": False, "checks": {"record_paths": check(False, reason=str(error))}}
 
     checks["record"] = check(
-        record.get("restartable") is True and record.get("mesh_backend") == "snappy"
+        record.get("restartable") is True and record.get("mesh_backend") == mesh_backend
         and record.get("fairness_reference") == FAIRNESS_ROOT and bool(record.get("mesh_digest"))
         and set(record.get("primary_fields", {})) >= {"U", "p", "T", "nuTilda", "nut", "alphat"},
         restartable=record.get("restartable"), mesh_backend=record.get("mesh_backend"),
@@ -170,7 +176,7 @@ def check_continuation_seed(case_dir, record, seed_source_root, fairness_root,
     strict = report.get("strict_residual") or {}
     checks["report_restartable"] = check(
         all(report.get(k) is True for k in ("validated", "restartable", "adjoint_succeeded", "strict_converged"))
-        and report.get("validation_tier") == "full" and report.get("mesh_backend") == "snappy"
+        and report.get("validation_tier") == "full" and report.get("mesh_backend") == mesh_backend
         and report.get("adjoint_scope") == record.get("adjoint_scope"),
         **{k: report.get(k) for k in ("validated", "restartable", "adjoint_succeeded", "strict_converged",
                                       "validation_tier", "mesh_backend", "adjoint_scope", "baseline_only")})
@@ -268,7 +274,7 @@ def check_continuation_seed(case_dir, record, seed_source_root, fairness_root,
 
     backend_file = case_dir / "logs/active_mesh_backend.txt"
     checks["active_mesh_backend"] = check(
-        backend_file.is_file() and backend_file.read_text().strip() == "snappy",
+        backend_file.is_file() and backend_file.read_text().strip() == mesh_backend,
         value=backend_file.read_text().strip() if backend_file.is_file() else None)
 
     failed = sorted(name for name, item in checks.items() if not item["passed"])
@@ -292,12 +298,15 @@ def main():
                         help="fairness reference archived by the restored lineage (00_initial/fairness_reference/cad)")
     parser.add_argument("--curvature-limit", type=float,
                         default=float(os.environ.get("PROFILE_MAX_CURVATURE_VARIATION_RATIO", 3.5)))
+    parser.add_argument("--mesh-backend", choices=CONTINUATION_BACKENDS, default="snappy",
+                        help="mesh backend the seed and the continuation use (default snappy)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     record = json.loads(args.record.read_text())
     source_root = args.seed_source_root or Path(record["remote_directory"])
     report = check_continuation_seed(args.case_dir, record, source_root, args.fairness_root,
-                                     args.handoff_candidate, args.lineage_reference, args.curvature_limit)
+                                     args.handoff_candidate, args.lineage_reference, args.curvature_limit,
+                                     args.mesh_backend)
     text = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

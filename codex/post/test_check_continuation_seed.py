@@ -119,6 +119,27 @@ class ContinuationSeedTests(unittest.TestCase):
         self.assertIn("fairness_reference", report["failed_checks"])
         self.assertIn("cumulative_curvature", report["failed_checks"])
 
+    def test_snappy_seed_cannot_start_a_mantle_continuation(self):
+        report = check_continuation_seed(self.case, self.record, self.source, "reference/analytic_cad",
+                                         HANDOFF_CANDIDATE, REFERENCE, mesh_backend="mantle")
+        self.assertEqual(report["failed_checks"], ["active_mesh_backend", "record", "report_restartable"])
+
+    def test_mantle_seed_passes_only_as_mantle(self):
+        for path in (self.source / STAGE / "validation.json", self.case / STAGE / "validation.json"):
+            report = json.loads(path.read_text())
+            report["mesh_backend"] = "mantle"
+            path.write_text(json.dumps(report, indent=2))
+        shutil.copy(self.case / STAGE / "validation.json", self.case / "logs/validated_result.json")
+        (self.case / "logs/active_mesh_backend.txt").write_text("mantle\n")
+        self.record["mesh_backend"] = "mantle"
+        mantle = check_continuation_seed(self.case, self.record, self.source, "reference/analytic_cad",
+                                         HANDOFF_CANDIDATE, REFERENCE, mesh_backend="mantle")
+        self.assertTrue(mantle["consistent"], mantle["failed_checks"])
+        self.assertEqual(self.run_check()["failed_checks"], ["active_mesh_backend", "record", "report_restartable"])
+        with self.assertRaises(ValueError):
+            check_continuation_seed(self.case, self.record, self.source, "reference/analytic_cad",
+                                    HANDOFF_CANDIDATE, REFERENCE, mesh_backend="body_fitted_full_quad")
+
 
 if __name__ == "__main__":
     unittest.main()

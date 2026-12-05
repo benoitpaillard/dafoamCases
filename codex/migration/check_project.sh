@@ -2,7 +2,7 @@
 set -euo pipefail
 case_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$case_dir"
-python3 -m py_compile runScript.py cad/*.py post/*.py post/topology/*.py mesh/structured/*.py migration/*.py migration/topology/*.py tasks/*.py
+python3 -m py_compile runScript.py cad/*.py post/*.py post/topology/*.py mesh/structured/*.py mesh/mantle/*.py migration/*.py migration/topology/*.py tasks/*.py
 for script in ./*.sh legacy/*.sh mesh/*.sh mesh/structured/*.sh docker/*/*.sh migration/*.sh tasks/*.sh; do
     bash -n "$script"
 done

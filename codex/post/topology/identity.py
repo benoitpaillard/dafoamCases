@@ -200,6 +200,67 @@ def _load_snappy_refinement(case_dir):
     return module
 
 
+def _load_mantle_recipe(case_dir):
+    path = Path(case_dir) / "mesh/mantle/recipe.py"
+    spec = importlib.util.spec_from_file_location("_identity_mantle_recipe", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def mantle_recipe_identity(case_dir, offset=None, archived_record=None, domain_half=None):
+    """Effective Mantle recipe: offset, settings, domain and backend source bytes (mesh/mantle/recipe.py).
+
+    ``archived_record`` is the mesher's own ``mesh_refinement.json`` (its
+    ``recipe_sha256`` was taken when the mesh was made) and is preferred.
+    Without it, the record is derived from the current backend files with the
+    offset and ``domain_half`` (default: the ``MESH_DOMAIN_HALF`` environment,
+    else 100 m) and ``MANTLE_GRADE``. Any missing or conflicting value leaves
+    the digest unknown.
+    """
+    root = Path(case_dir)
+    result = {"backend": "mantle", "offset": None, "recipe_sha256": None, "domain_half_m": None,
+              "basis": None, "unknown": [], "sha256": None}
+    record = archived_record or {}
+    if record:
+        try:
+            if record.get("mesh_backend") != "mantle":
+                raise KeyError("mesh_backend")
+            recorded_offset = int(record["mesh_refinement_level_offset"])
+            digest = record["recipe_sha256"]
+            if not digest:
+                raise KeyError("recipe_sha256")
+        except (KeyError, TypeError, ValueError):
+            result["unknown"].append("archived record is not a Mantle recipe record")
+            return result
+        if offset is not None and int(offset) != recorded_offset:
+            result["unknown"].append("archived recipe offset conflicts with the requested offset")
+            result["offset"] = int(offset)
+            return result
+        result.update(offset=recorded_offset, recipe_sha256=digest, basis="archived_mesh_record",
+                      domain_half_m=(record.get("domain") or {}).get("half_size_m"))
+    else:
+        if offset is None:
+            result["unknown"].append("recipe offset")
+            return result
+        if domain_half is None:
+            domain_half = os.environ.get("MESH_DOMAIN_HALF", "") or "100"
+        try:
+            module = _load_mantle_recipe(root)
+            built = module.recipe_record(root, offset, domain_half, os.environ.get("MANTLE_GRADE", ""))
+        except (OSError, ValueError, KeyError, AttributeError, ImportError, SyntaxError) as error:
+            result["unknown"].append(f"Mantle recipe unavailable: {type(error).__name__}")
+            return result
+        if built["recipe_sha256"] is None:
+            result["unknown"].append("Mantle recipe sources missing: " + ", ".join(built["missing_sources"]))
+            return result
+        result.update(offset=built["mesh_refinement_level_offset"], recipe_sha256=built["recipe_sha256"],
+                      basis="derived_from_current_backend", domain_half_m=built["domain"]["half_size_m"])
+    result["sha256"] = json_digest({"backend": "mantle", "offset": result["offset"],
+                                    "recipe_sha256": result["recipe_sha256"]})
+    return result
+
+
 def recipe_identity(case_dir, backend="snappy", offset=None, archived_record=None):
     """Effective mesher recipe: refinement offset, effective dictionary and fixed mesh inputs.
 
@@ -207,15 +268,18 @@ def recipe_identity(case_dir, backend="snappy", offset=None, archived_record=Non
     effective dictionary hash was taken when the mesh was made and is preferred.
     Without it, the hash is derived from the current template and the offset. At
     offset 0 the effective dictionary is the template itself, so a template
-    edit changes the recipe although the offset stays 0. A backend without a
-    defined recipe digest gets ``sha256 = None`` (unknown, never matching).
+    edit changes the recipe although the offset stays 0. Mantle has its own
+    digest (``mantle_recipe_identity``). Any other backend gets
+    ``sha256 = None`` (unknown, never matching).
     """
+    if backend == "mantle":
+        return mantle_recipe_identity(case_dir, offset, archived_record)
     root = Path(case_dir)
     result = {"backend": backend, "offset": None, "effective_dict_sha256": None, "template_sha256": None,
               "basis": None, "inputs": {name: file_sha256(root / name) for name in RECIPE_INPUT_FILES},
               "unknown": [], "sha256": None}
     if backend != "snappy":
-        result["unknown"].append("recipe digest is defined for snappy only")
+        result["unknown"].append("recipe digest is defined for snappy and mantle only")
         return result
     record = archived_record or {}
     try:
@@ -475,11 +539,12 @@ def wall_geometry(poly_dir, cad_dir=None, radius_m=WINDOW_RADIUS_M):
     return out
 
 
-def family_fingerprint(*, mesh_log=None, poly_dir=None, cad_dir=None, offset=None):
+def family_fingerprint(*, mesh_log=None, poly_dir=None, cad_dir=None, offset=None, backend=None):
     """Coarse diagnostics of one mesh from its snappy/checkMesh log and/or its polyMesh.
 
     Every field is None when unavailable. The fingerprint flags a topology
-    switch; it never proves equivalence or accuracy.
+    switch; it never proves equivalence or accuracy. ``backend`` (recorded only
+    when given) keeps a non-snappy mesh out of the snappy family table.
     """
     text = None
     if mesh_log is not None:
@@ -491,6 +556,8 @@ def family_fingerprint(*, mesh_log=None, poly_dir=None, cad_dir=None, offset=Non
     fingerprint = {"schema_version": SCHEMA_VERSION, "offset": offset, "sources": [], "unknown": [], "conflicts": [],
                    "wall_faces_2d": None, "cells": None, "cell_types": None, "quality": None, "layers": None,
                    "refinement": None, "te_slot_resolution": None, "cad_fit": None, "mesh": None}
+    if backend is not None:
+        fingerprint["backend"] = backend
     from_log, from_poly = {}, {}
     if text is not None:
         fingerprint["sources"].append("mesh_log")
@@ -561,6 +628,10 @@ def classify_family(fingerprint):
     result = {"label": None, "state": "unclassified", "reasons": [], "caveats": [],
               "table": FAMILY_TABLE_SOURCE, "diagnostic_only": True,
               "proves_equivalence": False, "proves_accuracy": False}
+    backend = fingerprint.get("backend")
+    if backend not in (None, "snappy"):
+        result["reasons"].append(f"family table is defined for snappy meshes, not {backend}")
+        return result
     offset = fingerprint.get("offset")
     if offset is not None and int(offset) != 0:
         result["reasons"].append(f"family table is defined at offset 0, not {offset}")

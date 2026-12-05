@@ -908,7 +908,7 @@ them):
 
 | Setting | Value |
 | --- | --- |
-| Mesh backends | `MESH_BACKEND`, `EXPLORATION_MESH_BACKEND`, `VALIDATION_MESH_BACKEND`, `RECOVERY_VALIDATION_MESH_BACKEND` = `snappy`; no cross-mesh audit |
+| Mesh backends | `MESH_BACKEND`, `EXPLORATION_MESH_BACKEND`, `VALIDATION_MESH_BACKEND`, `RECOVERY_VALIDATION_MESH_BACKEND` = `snappy` (or all `mantle` with `CONTINUATION_MESH_BACKEND=mantle` and a Mantle seed, section 15); no cross-mesh audit |
 | Optimizer cycle | `JOINT_START_MODE=current`, `REMESH_MAX_MAJOR=3`, `VALIDATION_BASELINE_ONLY=0` |
 | MPI | `N_PROCS=16`, `MPI_BIND_TO_CORES=1` |
 | Container | `DAFOAM_MEMORY_LIMIT=48g` = swap limit (no swap), 8 GiB shm, name `dafoam-two-element-continuation-<label>`, `AUTO_DASHBOARD=0` |
@@ -1407,3 +1407,57 @@ the FFD or the scenario context must be re-verified with this tool before the st
 The repaired defaults are `IDWARP_USE_ROTATIONS=0` and `ENABLE_SKEWNESS_CONSTRAINT=0`. The old warp needs
 an explicit `IDWARP_USE_ROTATIONS=1`. `cad/generate_geometry.py --ffd-only --cad-dir DIR --ffd-output FILE`
 regenerates only a separated FFD.
+
+## 15. Mantle mesh backend (December 5)
+
+`MESH_BACKEND=mantle` is a third production mesher, next to `snappy` (the active reference) and
+`body_fitted_full_quad`. It is selected like the others (`MESH_BACKEND`, `EXPLORATION_MESH_BACKEND`,
+`VALIDATION_MESH_BACKEND`, `AUDIT_MESH_BACKEND`); `mesh/generate_mesh.sh` hands over to
+`mesh/generate_mantle_mesh.sh`. Choosing it for a run is a user decision; the reference stays snappy.
+
+- **Mesher.** The Mantle 2-D prototype `sfhm2d_v7.py` is vendored unmodified in `mesh/mantle/vendor/` with its
+  Apache-2.0 `LICENSE`/`NOTICE` and `PROVENANCE.json` (upstream commit `b7e598e`, file SHA-256). The backend
+  refuses to run if a vendored digest differs. `mesh/mantle/mesh_mantle.py` replaces geometry input, polyMesh
+  writer and square quadtree at run time (port of `studies/mesh_study/mesh_mantle.py` and
+  `studies/cfd_validity/mantle_family.py`). It needs numpy and scipy only.
+- **Geometry.** Mantle reads `cad/main.dat` and `cad/flap.dat` after `cad/generate_geometry.py`; these are the
+  contours snappy receives as STL. With `MESH_GEOMETRY_MODE=preserve` they are the candidate's deformed
+  profiles.
+- **Domain.** Mantle meshes the reference block −8..12 × ±6 m (5 × 3 roots of 4 m, far-field cell 0.25 m).
+  `mesh/mantle/ring_blockmesh.py` builds a graded blockMesh ring out to ±`MESH_DOMAIN_HALF` m (default 100;
+  `reference` keeps the block alone). The ring is joined with `stitchMesh -perfect`; a face-count mismatch
+  rejects the mesh, because integral stitching crashes on these one-cell meshes. Final patches: `main`, `flap`
+  (wall), `sym` (symmetry), `inout` (patch).
+- **Refinement.** `MANTLE_REFINEMENT_OFFSET` 0, 1 or 2 divides all near-body sizes by 2^k. The base grade is
+  0.18, or 0.20 at +2 so that the outer edge still reaches 0.25 m. −1 is refused (arrowhead cell at the blunt
+  main trailing edge). `MANTLE_GRADE` overrides the base grade.
+- **Records.** `logs/mesh_refinement.json` holds the offset, all effective settings, the domain, the SHA-256 of
+  every backend file and `recipe_sha256`. It is archived with each candidate, like the snappy record. Step
+  logs, `mantle_info.json` and `meshinfo.json` are kept in `logs/mantle_mesh_current/`. `mesh.log` concatenates
+  all steps and contains the `Mantle : sfhm2d_v7` marker that proves the backend.
+- **Provenance and certificates.** `post/validation_recovery.py` proves Mantle from that marker. As for snappy,
+  the cache needs the exact active mesh, plus the same `MANTLE_REFINEMENT_OFFSET`. `post/topology/identity.py`
+  gives Mantle a real recipe digest: the archived record when present, otherwise one derived from the current
+  backend files, offset, `MESH_DOMAIN_HALF` and `MANTLE_GRADE`. Mantle meshes are never labelled with the
+  snappy wall-face family table. Snappy records are unchanged.
+- **Continuation.** `CONTINUATION_MESH_BACKEND=mantle` (with `CONTINUATION_MANTLE_REFINEMENT_OFFSET`,
+  `CONTINUATION_MESH_DOMAIN_HALF`) needs an explicit `SEED_NAME`/`SEED_RECORD` whose record says
+  `mesh_backend: mantle`. No such checkpoint exists yet. The seed checks still require the handoff CAD.
+- **Verified on jony1** (exact image, one core per mesh, October 5 CAD, `preserve`):
+
+  | Run | Cells | Main/flap wall faces | Time |
+  | --- | --- | --- | --- |
+  | Base | 30 170 | 422/155 | about 1.2 min |
+  | +1 | 63 475 | 843/313 | about 4 min |
+  | `preserve` remesh of the +3 mm main perturbation | 30 177 | 422/155 | about 1.2 min |
+
+  The base and +1 counts equal the CFD-validity study meshes `m_d100_o0`/`m_d100_p1`. The base points are
+  byte-identical to `m_d100_o0`; face order differs because renumbering now succeeds. Repeated runs give
+  identical mesh digests. checkMesh fails the same two checks as snappy and the study: small determinant on
+  every cell (2-D extrusion, findings section 22) and concave cells (884 at base). Max non-orthogonality is
+  40° at base and 53° at +1; max skewness is 1.74 and 1.44. Evidence:
+  `jony1:/home/jony/dafoamRuns/codex_mantle_backend_20261204T234017Z/`.
+- **Not established.** This backend has not yet run a DAFoam primal, an adjoint or an IDWarp deformation on a
+  Mantle mesh. The study ran the same meshes. In that study, Mantle +1 at 14.82° diverged with the
+  compressible model. The T07/T08 derivative study keeps its snappy reference bounding box and does not apply
+  to Mantle meshes.

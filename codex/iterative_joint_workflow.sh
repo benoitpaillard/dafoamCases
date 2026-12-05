@@ -94,14 +94,16 @@ if [[ "$start_mode" != "analytic" && "$start_mode" != "current" ]]; then
 fi
 for backend_name in exploration_mesh_backend validation_mesh_backend; do
     backend_value="${!backend_name}"
-    if [[ "$backend_value" != "snappy" && "$backend_value" != "body_fitted_full_quad" ]]; then
-        echo "$backend_name must be snappy or body_fitted_full_quad; got $backend_value" >&2
+    if [[ "$backend_value" != "snappy" && "$backend_value" != "body_fitted_full_quad" \
+          && "$backend_value" != "mantle" ]]; then
+        echo "$backend_name must be snappy, body_fitted_full_quad or mantle; got $backend_value" >&2
         exit 2
     fi
 done
 if [[ -n "$audit_mesh_backend" ]] && \
-   [[ "$audit_mesh_backend" != "snappy" && "$audit_mesh_backend" != "body_fitted_full_quad" ]]; then
-    echo "AUDIT_MESH_BACKEND must be empty, snappy, or body_fitted_full_quad; got $audit_mesh_backend" >&2
+   [[ "$audit_mesh_backend" != "snappy" && "$audit_mesh_backend" != "body_fitted_full_quad" \
+      && "$audit_mesh_backend" != "mantle" ]]; then
+    echo "AUDIT_MESH_BACKEND must be empty, snappy, body_fitted_full_quad or mantle; got $audit_mesh_backend" >&2
     exit 2
 fi
 if [[ ! "$audit_mesh_interval" =~ ^[1-9][0-9]*$ ]]; then
@@ -393,6 +395,11 @@ workflow_fingerprint() {
             "$trust_translation" "$exploration_mesh_backend" \
             "$validation_mesh_backend" "$audit_mesh_backend" \
             "$audit_mesh_interval"
+        # Mantle settings enter only Mantle runs, so snappy fingerprints are unchanged.
+        if [[ " $exploration_mesh_backend $validation_mesh_backend $audit_mesh_backend " == *" mantle "* ]]; then
+            printf 'mantle %s %s %s\n' "${MANTLE_REFINEMENT_OFFSET:-0}" "${MESH_DOMAIN_HALF:-100}" \
+                "${MANTLE_GRADE:-}"
+        fi
     } | sha256sum | awk '{print $1}'
 }
 

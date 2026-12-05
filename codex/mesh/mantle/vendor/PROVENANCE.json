@@ -1,0 +1,17 @@
+{
+  "product": "mantle",
+  "license": "Apache-2.0 (LICENSE and NOTICE copied unchanged from the upstream tree)",
+  "upstream_url": "https://github.com/Syphonicc/mantle",
+  "upstream_commit": "b7e598e8a0e67656af21d3a63d22c7d79b01c415",
+  "upstream_archive": "https://codeload.github.com/Syphonicc/mantle/tar.gz/b7e598e8a0e67656af21d3a63d22c7d79b01c415",
+  "upstream_archive_sha256": "af05da93f4171945e61188da34e13ae1b9aa6de3fb38da8789acfc4af6c5d5c6",
+  "upstream_path": "proto2d/sfhm2d_v7.py",
+  "vendored_on": "2026-12-05",
+  "unmodified": true,
+  "note": "Byte-identical to the copy used by the December 2026 mesh and CFD-validity studies (~/meshers/sources/mantle on the laptop and on jony3). mesh/mantle/mesh_mantle.py replaces geometry input, polyMesh writer and square quadtree at run time without editing this file; it refuses to run if a digest below differs.",
+  "files": {
+    "sfhm2d_v7.py": "3643dcf6446ba2668418b00fd06c2f19c76b0d4553c689d60a193b429ee138cb",
+    "LICENSE": "0f0786d43c8efb5dca6d3c6999064dfb3fe77ce5856214b77a049b9f2c81eb40",
+    "NOTICE": "d0715f6ee2a38d3149c899c83eda7813909239f1b56a7fece552a3fd145333e9"
+  }
+}

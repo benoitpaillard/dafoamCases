@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Push a fresh checksummed source snapshot to the solver host and launch the
-# bounded snappy joint-optimization continuation there, starting from the
-# explicitly recorded primary checkpoint (default: the October 5 control).
+# bounded joint-optimization continuation there (snappy by default;
+# CONTINUATION_MESH_BACKEND=mantle with an explicit Mantle SEED_NAME/SEED_RECORD),
+# starting from the explicitly recorded primary checkpoint (default: the
+# October 5 snappy control).
 # Returns as soon as the detached container and its resource monitor are
 # confirmed; the user resumes analysis afterwards.
 #
@@ -25,6 +27,19 @@ label="${1:?label such as joint_continuation_c1}"
 purpose="${2:?one-line purpose recorded in the snapshot manifest}"
 shift 2
 requested_host="${REMOTE_HOST:-auto}"
+continuation_backend="${CONTINUATION_MESH_BACKEND:-snappy}"
+case "$continuation_backend" in
+    snappy) ;;
+    mantle)
+        # The default seed is the snappy October 5 control: a Mantle
+        # continuation must name its own Mantle-validated checkpoint.
+        [[ -n "${SEED_NAME:-}" && -n "${SEED_RECORD:-}" ]] \
+            || { echo "CONTINUATION_MESH_BACKEND=mantle needs SEED_NAME and SEED_RECORD of a Mantle-validated checkpoint." >&2; exit 2; }
+        python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("mesh_backend") != "mantle")' "$SEED_RECORD" \
+            || { echo "SEED_RECORD does not record mesh_backend mantle." >&2; exit 3; }
+        ;;
+    *) echo "CONTINUATION_MESH_BACKEND must be snappy or mantle." >&2; exit 2 ;;
+esac
 seed_name="${SEED_NAME:-snappy_control_20261005}"
 seed_record="${SEED_RECORD:-logs/analysis/snappy_control_20261005/restart_checkpoint.json}"
 # The optimizer/adjoint peak is unmeasured (baseline-only runs reached 8 GiB),
@@ -32,7 +47,7 @@ seed_record="${SEED_RECORD:-logs/analysis/snappy_control_20261005/restart_checkp
 required_ram_gib="${REQUIRED_RAM_GIB:-32}"
 [[ "$label" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "Label must be alphanumeric/underscore/dash." >&2; exit 2; }
 [[ -f "$seed_record" ]] || { echo "Seed record is missing: $seed_record" >&2; exit 3; }
-pinned=" DAFOAM_IMAGE DAFOAM_CONTAINER_NAME DAFOAM_MEMORY_LIMIT DAFOAM_MEMORY_SWAP_LIMIT DAFOAM_SHM_SIZE N_PROCS MPI_BIND_TO_CORES MESH_BACKEND EXPLORATION_MESH_BACKEND VALIDATION_MESH_BACKEND RECOVERY_VALIDATION_MESH_BACKEND AUDIT_MESH_BACKEND MESH_REFINEMENT_LEVEL_OFFSET REMESH_MAX_MAJOR JOINT_START_MODE VALIDATION_BASELINE_ONLY PROFILE_FAIRNESS_ROOT_DIR AUTO_DASHBOARD PRIMAL_STOP_POLICY PRIMAL_CL_STD_TOL PRIMAL_CL_SLOPE_TOL PRIMAL_CL_WINDOW_FRACTION PRIMAL_CL_MIN_ITERS PRIMAL_ANGLE_CHANGE_RULE PRIMAL_CL_CONTINUITY_MAX PRIMAL_CL_FIELD_RESIDUAL_MAX CONTINUATION_LABEL CONTINUATION_SEED_RECORD "
+pinned=" DAFOAM_IMAGE DAFOAM_CONTAINER_NAME DAFOAM_MEMORY_LIMIT DAFOAM_MEMORY_SWAP_LIMIT DAFOAM_SHM_SIZE N_PROCS MPI_BIND_TO_CORES MESH_BACKEND EXPLORATION_MESH_BACKEND VALIDATION_MESH_BACKEND RECOVERY_VALIDATION_MESH_BACKEND AUDIT_MESH_BACKEND MESH_REFINEMENT_LEVEL_OFFSET MANTLE_REFINEMENT_OFFSET MESH_DOMAIN_HALF MANTLE_GRADE CONTINUATION_MESH_BACKEND REMESH_MAX_MAJOR JOINT_START_MODE VALIDATION_BASELINE_ONLY PROFILE_FAIRNESS_ROOT_DIR AUTO_DASHBOARD PRIMAL_STOP_POLICY PRIMAL_CL_STD_TOL PRIMAL_CL_SLOPE_TOL PRIMAL_CL_WINDOW_FRACTION PRIMAL_CL_MIN_ITERS PRIMAL_ANGLE_CHANGE_RULE PRIMAL_CL_CONTINUITY_MAX PRIMAL_CL_FIELD_RESIDUAL_MAX CONTINUATION_LABEL CONTINUATION_SEED_RECORD "
 for pair in "$@"; do
     [[ "$pair" =~ ^[A-Z_][A-Z0-9_]*=[^[:space:]]*$ ]] || { echo "Bad VAR=value: $pair" >&2; exit 2; }
     [[ "$pinned" != *" ${pair%%=*} "* ]] || { echo "${pair%%=*} is pinned for the continuation." >&2; exit 2; }
@@ -83,12 +98,15 @@ bash migration/check_project.sh >/dev/null
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 remote_dir="$runs_root/multi-element-${record_label//_/-}-$stamp"
-push_args=(--host "$ssh_name" --remote-dir "$remote_dir" --label "$record_label" --experiment "$purpose" --mesh-backend snappy)
+push_args=(--host "$ssh_name" --remote-dir "$remote_dir" --label "$record_label" --experiment "$purpose" --mesh-backend "$continuation_backend")
 for option in "${ssh_opts[@]}"; do push_args+=("--ssh-option=$option"); done
 python3 migration/push_source_snapshot.py "${push_args[@]}" > "logs/${record_label}_push.json"
 "${SCP[@]}" "$seed_record" "$ssh_name:$remote_dir/logs/seed_checkpoint_record.json"
 
-exports="export CONTINUATION_LABEL=$(printf '%q' "$label")"
+exports="export CONTINUATION_LABEL=$(printf '%q' "$label"); export CONTINUATION_MESH_BACKEND=$continuation_backend"
+for name in CONTINUATION_MANTLE_REFINEMENT_OFFSET CONTINUATION_MESH_DOMAIN_HALF; do
+    [[ -z "${!name:-}" ]] || exports+="; export $name=$(printf '%q' "${!name}")"
+done
 exports+="; export CONTINUATION_MEMORY_LIMIT_GIB=$cap_gib; export CONTINUATION_MIN_AVAILABLE_RAM_GIB=$cap_gib"
 for pair in "$@"; do exports+="; export $pair"; done
 flag=""
@@ -124,7 +142,7 @@ else
     state="$("${SSH[@]}" "docker inspect --format '{{.State.Status}}' \$(cat $remote_dir/logs/container.id)")"
     unit_state="$("${SSH[@]}" "systemctl --user is-active \$(cat $remote_dir/logs/resource_watchdog_unit) || true")"
 fi
-SHARED_HOST_CONTAINERS="$running" SELECTION_JSON="$selection" \
+SHARED_HOST_CONTAINERS="$running" SELECTION_JSON="$selection" CONTINUATION_BACKEND="$continuation_backend" \
 python3 - "$label" "$record_label" "$purpose" "$host" "$remote_dir" "$state" "$unit_state" "$dry_run" "$@" <<'PY'
 import json, os, sys
 from datetime import datetime, timezone
@@ -153,7 +171,7 @@ record = {
     "fairness_reference": check["checks"]["fairness_reference"]["resolved"],
     "host_preflight_passed": host_check["passed"],
     "host_preflight_failed_checks": sorted(k for k, v in host_check["checks"].items() if not v["passed"]),
-    "mesh_backend": "snappy", "baseline_only": False,
+    "mesh_backend": os.environ["CONTINUATION_BACKEND"], "baseline_only": False,
     "shared_host_containers": shared, "timing_comparable": choice["timing_comparable"],
     "launch_evidence": str(d),
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# jony1 host: adjoint-vs-FD pilot, two 6-rank streams (12 physical cores).
+# Host-side launcher: adjoint-vs-FD pilot, two streams of PILOT_NP ranks (default 6; jony3: 8).
 #   stream 1: full-Jacobian base (derivative-totals), then FD AOA / flap rotation
 #   stream 2: FD mainShape[10] at 3 and 1.5 mm + base repeat
 # $1 = study root (holds src/, seed/, study/, meshes/m_d100_p1).
@@ -11,7 +11,7 @@ run() {  # container-name command
     docker rm "$1" >/dev/null 2>&1 || true
     docker run -d --name "$1" --memory 24g --memory-swap 24g --shm-size 8g \
       --user $(id -u):$(id -g) --group-add $gid --env HOME=/home/dafoamuser --env OMP_NUM_THREADS=1 --env MALLOC_ARENA_MAX=2 \
-      --env N_PROCS=6 --env PRIMAL_CAP=16000 --env CASE_TIMEOUT=36000 --env FLOW_MODEL=incompressible \
+      --env N_PROCS=${PILOT_NP:-6} --env PRIMAL_CAP=16000 --env CASE_TIMEOUT=36000 --env FLOW_MODEL=incompressible \
       --env STUDY_ROOT=/root_study --env PILOT_MESH=m_d100_p1 --env PILOT_AOA=10 --env PILOT_RES_TOL=1.0e-8 \
       --volume $R:/root_study --workdir /root_study --entrypoint bash $img -c "$2"
 }

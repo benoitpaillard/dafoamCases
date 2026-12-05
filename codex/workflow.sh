@@ -21,6 +21,20 @@ if [[ ! "$mpi_bind_to_cores" =~ ^[01]$ ]]; then
     exit 2
 fi
 
+# Flow model (post/flow_model.py): incompressible DASimpleFoam by default,
+# FLOW_MODEL=compressible for DARhoSimpleFoam. The model's static case files
+# (0.orig, constant, fvSchemes, fvSolution) are materialized from
+# flow_models/<model>/ before every stage; 0/ and checkpoints are never
+# changed here (runScript.py refuses solution fields of the other model).
+# FLOW_MODEL_PREPARE=0 keeps deliberate local dictionary edits (study hooks);
+# they are then recorded as modified_from_template in logs/flow_model.json.
+export FLOW_MODEL="${FLOW_MODEL:-incompressible}"
+if [[ "${FLOW_MODEL_PREPARE:-1}" == "1" ]]; then
+    python3 post/flow_model.py prepare --case "$case_dir" --model "$FLOW_MODEL"
+else
+    python3 post/flow_model.py verify --case "$case_dir" --model "$FLOW_MODEL" --static-only
+fi
+
 clean_processors() {
     for processor_dir in "$case_dir"/processor[0-9]*; do
         [[ -d "$processor_dir" ]] || continue

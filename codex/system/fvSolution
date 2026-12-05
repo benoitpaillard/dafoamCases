@@ -28,7 +28,7 @@ solvers
         relTol 0;
         tolerance 1e-6;
     }
-    "(U|T|e|h|nuTilda|k|omega|epsilon)"
+    "(U|nuTilda|k|omega|epsilon)"
     {
         solver smoothSolver;
         smoother GaussSeidel;
@@ -39,14 +39,16 @@ solvers
     }
 }
 
+// Incompressible SIMPLE relaxation (native simpleFoam check on jony1,
+// December 2026: residual 1e-7 in ~4000 iterations on a 63k-cell mesh; the
+// compressible 0.15/0.40/0.35 set needs ~11000; SIMPLEC with 0.9 diverged).
 relaxationFactors
 {
-    fields { "(p|p_rgh|rho)" 0.15; }
+    fields { p 0.3; }
     equations
     {
-        U 0.40;
-        "(T|e|h)" 0.30;
-        "(nuTilda|k|epsilon|omega)" 0.35;
+        U 0.7;
+        "(nuTilda|k|epsilon|omega)" 0.7;
     }
 }
 

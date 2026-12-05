@@ -7,8 +7,9 @@ FoamFile
     object p;
 }
 
-dimensions [1 -1 -2 0 0 0 0];
-internalField uniform 101325;
+// Kinematic gauge pressure (p/rho, m^2/s^2) for DASimpleFoam; farfield reference 0.
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 0;
 
 boundaryField
 {

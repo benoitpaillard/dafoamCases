@@ -43,11 +43,18 @@ COORDINATE_DRIFT_TOLERANCE_M = 1e-9
 
 REQUIRED_COMPONENTS = ("cad", "ffd", "mesh", "recipe", "solver", "flow", "policy", "reference")
 SEED_FIELDS = ("U", "p", "T", "nuTilda", "nut", "alphat")
+# Incompressible (DASimpleFoam, default since December 2026) states carry no
+# thermal fields; post/flow_model.py decides which set a state needs.
+INCOMPRESSIBLE_SEED_FIELDS = ("U", "p", "nuTilda", "nut")
 POLY_PARTS = ("points", "faces", "owner", "neighbour", "boundary")
 CAD_FILES = ("cad/main.dat", "cad/flap.dat", "cad/geometry.json")
 FFD_FILE = "FFD/twoElementFFD.xyz"
-FLOW_FILES = ("constant/thermophysicalProperties", "constant/turbulenceProperties",
+FLOW_FILES = ("constant/turbulenceProperties",
               "system/fvSchemes", "system/fvSolution", "system/controlDict")
+# Exactly one per flow model: thermophysicalProperties (compressible) or
+# transportProperties (incompressible). A compressible case hashes the same
+# file set as before the flow-model switch, so its digest is unchanged.
+FLOW_PROPERTY_FILES = ("constant/thermophysicalProperties", "constant/transportProperties")
 RECIPE_INPUT_FILES = ("system/blockMeshDict", "system/surfaceFeatureExtractDict",
                       "system/createPatchDict", "system/extrudeMeshDict")
 WINDOW_RADIUS_M = 0.05
@@ -317,6 +324,9 @@ def flow_identity(case_dir, extra=None):
     """Flow settings (OpenFOAM dictionaries, initial conditions) and optional operating inputs."""
     root = Path(case_dir)
     files = {name: file_sha256(root / name) for name in FLOW_FILES}
+    properties = [name for name in FLOW_PROPERTY_FILES if (root / name).is_file()]
+    for name in properties or FLOW_PROPERTY_FILES[:1]:
+        files[name] = file_sha256(root / name)
     files["0.orig"] = directory_digest(root / "0.orig")
     unknown = [name for name, value in files.items() if value is None]
     decomposition = file_sha256(root / "system/decomposeParDict")
@@ -378,6 +388,16 @@ def solver_identity(case_dir, image_id=None, environ=None):
     return {"image_id": recorded, "basis": "recorded_expected", "unknown": [], "sha256": json_digest(recorded)}
 
 
+def seed_fields_for(fields_dir, stems):
+    """Required primary fields of a state: by its flow model (p dimensions, else thermal fields)."""
+    try:
+        import flow_model
+        model = flow_model.fields_model(fields_dir)
+    except ImportError:
+        model = "compressible" if stems & {"T", "alphat"} else None
+    return INCOMPRESSIBLE_SEED_FIELDS if model == "incompressible" else SEED_FIELDS
+
+
 def state_identity(state_dir):
     """Seed state: primary field hashes plus the mesh it belongs to."""
     state = Path(state_dir)
@@ -389,7 +409,7 @@ def state_identity(state_dir):
                 data = item.read_bytes()
                 fields[item.name] = {"bytes": len(data), "sha256": sha256_bytes(data)}
     stems = {name.split(".")[0] for name in fields}
-    missing = [name for name in SEED_FIELDS if name not in stems]
+    missing = [name for name in seed_fields_for(fields_dir, stems) if name not in stems]
     mesh = mesh_identity(state / "polyMesh")
     sha = None if missing or mesh["sha256"] is None else json_digest({"fields": fields, "mesh": mesh["sha256"]})
     return {"fields": fields, "missing_fields": missing, "mesh": mesh, "sha256": sha}

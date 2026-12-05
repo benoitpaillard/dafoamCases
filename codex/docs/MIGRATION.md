@@ -8,6 +8,16 @@ use every mesher installed in it. See findings sections 15–19 for CL-only
 reporting and native primal stopping, with explicit residual, continuity and
 adjoint diagnostics. Geometry and restart qualification remain separate.
 
+**Flow model (December 2026).** The default is now incompressible
+`DASimpleFoam` (`FLOW_MODEL=incompressible`, findings section 27). Every
+archived checkpoint in `handoff/` and `handoff_20261009/`, including the
+October 5 reference, is a compressible `DARhoSimpleFoam` state (p in Pa, T,
+alphat). Those states can only be restarted or reproduced with
+`FLOW_MODEL=compressible`; `runScript.py` refuses them under the default, and
+`post/seed_primary_state.py` refuses a cross-model seed whenever a model is
+given (`--flow-model` or `FLOW_MODEL`). An incompressible run starts from
+`0.orig` or from an incompressible checkpoint.
+
 ## Package boundary
 
 The branch `codex/two-element-maxlift-handoff-20260918` contains all project

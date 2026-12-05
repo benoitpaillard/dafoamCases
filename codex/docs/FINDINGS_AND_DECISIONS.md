@@ -10,6 +10,10 @@ Snapshot as of October 9, 2026. Numbers are copied from the cited sections.
 - Location: jony3 (section 12); candidate `/home/jony/dafoamRuns/multi-element-snappy-control-20261005T170812Z/stages/current_joint_run_20260901T091641Z/02_joint/remesh_validation/candidates/shape_baseline/`; local evidence `logs/analysis/snappy_control_20261005/` and `logs/latest_validated_snappy_control.json` (section 13).
 - Fairness reference kept immutable; maximum cumulative curvature ratio 1.98368, limit 3.5 (section 13).
 
+**Flow model (section 27).** Default `FLOW_MODEL=incompressible` (`DASimpleFoam`, same Re). The
+October 5 reference and all archived checkpoints are compressible: they are restarted or reproduced only
+with `FLOW_MODEL=compressible`, and incompressible CLs are a separate result family (never mixed).
+
 **Stopping policy and validation (sections 16–19)**
 - Rule (a)+(c) (section 18): solves with an inlet-angle change stop on the 1e-7 residual; same-angle warm solves may stop on native CL (std 1e-4, slope 1e-7, trailing 25%, >100 iterations). Default `PRIMAL_STOP_POLICY=residual_or_cl`.
 - Section 17: the CL-only pilot falsely converged on the stall probe (CL 0.0259 below the converged value); it is not to be used as the sole criterion, which led to rule (a)+(c) in section 18.
@@ -52,8 +56,10 @@ supersede the proposal in section 14.
   0.32 m, origin approximately (0.76, -0.040) m, initial downward deflection
   15 degrees. Fresh joint startup incidence is 10 degrees; the older standalone
   baseline default is 2 degrees.
-- Model: DAFoam 5.1.0 / OpenFOAM v2506, `DARhoSimpleFoam`, compressible steady
-  RANS, Spalart--Allmaras with wall functions. MPhys/OpenMDAO, pyGeo,
+- Model: DAFoam 5.1.0 / OpenFOAM v2506, steady RANS, Spalart--Allmaras with
+  wall functions. Since December 2026 the production chain is incompressible
+  `DASimpleFoam` (section 27); every earlier result in this document is
+  compressible `DARhoSimpleFoam` (`FLOW_MODEL=compressible` reproduces it). MPhys/OpenMDAO, pyGeo,
   IDWarp, pyOptSparse/UNO, compiled GeoGrad and a custom native DAFoam
   reverse-AD wall-shear function.
 - One cell across the span with symmetry-type patches. Validate the actual
@@ -1942,3 +1948,62 @@ maximum of 0.269), so the recorded-bounded farfield clause remains necessary.
 - The T07 derivative design must be re-prepared with the separated FFD, rotations off, skewness
   monitored, the `u_CL_path` policy bump and the 1e-8 diagnostic residual.
 - The main10 pilot and every CFD step come after a user go-ahead.
+
+## 27. December 2026: incompressible flow model (`DASimpleFoam`) by default
+
+**Decision (user).** The production chain moves from compressible `DARhoSimpleFoam` to incompressible
+`DASimpleFoam` at the same Reynolds number (`nu = mu/rho0 = 1.7894e-5/1.22523 = 1.4605e-5` m²/s; M = 0.15).
+`FLOW_MODEL=compressible` reproduces the previous model with byte-identical dictionaries
+(`flow_models/compressible/`). All results before this section are compressible; incompressible CLs are a
+separate result family and are not compared with them as if equal. No global-maximum claim follows from
+either model.
+
+**Verified in the solver image** (`dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh`, id 9ad739b9ae4c,
+sources `/home/dafoamuser/dafoam/repos/dafoam`):
+- `DATurbulenceModel::rho()` returns one for incompressible models and `devRhoReff = -rho*nuEff*dev(twoSymm(grad U))`
+  (`DAModel/DATurbulenceModel/DATurbulenceModel.C` ~284-376). `DAFunctionForce::calcFunction` integrates
+  `p*Sf + Sf & devRhoReff` (`DAFunction/DAFunctionForce.C` ~120-140), so with kinematic p the force is F/rho:
+  CL/CD scale `1/(0.5*U0²*A_ref)` (= 0.008).
+- The custom `DAFunctionWallShearStressSoftplus` uses `n & devRhoReff` divided by `tauRef` (lines ~136-154,
+  identical to `docker/separation_constraint/`): wall shear is kinematic (m²/s²) in incompressible mode.
+  `SEPARATION_TAU_REF` stays in Pa; DAFoam receives `tauRef = SEPARATION_TAU_REF/RHO0` (0.81618), so the
+  softplus argument and the separation measure are unchanged.
+- `DAInputPatchVelocity` only sets the inletOutlet `refValue` of U (model independent). pyDAFoam widens the
+  default `primalVarBounds` p limits to ±50000 for incompressible solvers (`pyDAFoam.py` ~1135); farfield
+  `primalBC` p = 0, no T. `normalizeStates` p = 0.5*U0² = 1250; unknown keys are ignored (`DAPartDeriv.C`).
+- `DASimpleFoam` solves an energy equation whenever `0/T` is readable (`hasTField_`, `DASimpleFoam.C` ~62,
+  `createFieldsSimple.H`), so stale `T`/`alphat` are refused by `post/flow_model.py verify`.
+  `constant/transportProperties` needs `nu` and `Pr` (`Prt` only with alphat; `DATurbulenceModel.C` ~116-131).
+- fvSchemes needs `div((nuEff*dev2(T(grad(U)))))` and `div(pc)`: the adjoint preconditioner uses `div(pc)`
+  (`DAResidualSimpleFoam.C` ~131, `DASpalartAllmarasFv3.C` ~463); its absence only fails at the first adjoint.
+- DAFoam rejects a true 2-D mesh: with patch `sym` of type `empty` the solver aborts in its mesh check,
+  "Mesh geometric directions is less than 3 and not supported!" (`DACheckMesh/DACheckGeometry.C` 278), before
+  the primal. The symmetry-plane one-cell-span mesh stays.
+
+**Smoke test, jony1, 6 ranks** (`/home/jony/dafoamRuns/codex_incomp_smoke_20261204T234816Z/`; Mantle
++1 ±100 m mesh `m_d100_p1`, 63,475 cells; AOA 8°; `PRIMAL_STOP_POLICY=residual`; cold start from `0.orig`;
+relaxation p 0.3 / U 0.7 / nuTilda 0.7):
+
+| Item | Incompressible | Compressible reference, same mesh (`conv_m_d100_p1_a8_v0`, mapped Oct 5 seed) |
+|---|---|---|
+| high_lift iterations to 1e-7 | 3,984 | 9,578 |
+| stall probe (7°) iterations | 2,107 | 7,163 |
+| CL (8°) | 3.10979 | 3.12638 (−0.53%) |
+| CL (7°) | 3.05800 | 3.08649 |
+| lift-slope margin | 0.05179 | 0.03989 |
+| main / flap separation | 0.00278 / 0.02543 | 0.00293 / 0.01210 |
+| wall time `run_model` | 582 s (6 ranks) | 3,181 s |
+
+Both solves ended on the residual criterion (9.99e-8, 9.94e-8). As in the compressible model, the vector
+residual uses the median component, so the symmetry-plane Uz residual (2.8e-4) does not enter.
+CL adjoint (`compute_validation_adjoint`, high_lift only, seeded with the 7° state, 2,497 primal
+iterations): GMRES 505 iterations, PETSc reason 2, 596 s including coloring; finite totals for all 28
+design variables (driver-scaled, e.g. 0.0377 for the AOA entry with `AOA_DV_SCALER` 0.2). This shows that
+the incompressible adjoint runs; it is not a derivative verification (no check_totals or FD was run).
+The first adjoint attempt failed because `div(pc)` had been removed from the incompressible schemes; fixed.
+
+**Not yet done.** No incompressible validation/acceptance certificate, optimization or reference exists.
+The iteration cap in `system/controlDict` (4000) is shared; a cold incompressible high-lift solve needed
+3,984 iterations here, so larger meshes may need a higher cap. `post/check_continuation_seed.py` (owned by
+the mesher work) still requires T/alphat in a seed record, and `mesh/structured/run_trial.sh` copies
+`thermophysicalProperties` (historical Gmsh path).

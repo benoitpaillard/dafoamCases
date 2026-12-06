@@ -231,6 +231,9 @@ ENABLE_SKEWNESS_CONSTRAINT = os.environ.get("ENABLE_SKEWNESS_CONSTRAINT", "0") =
 # Residual stopping target. Production stays at 1e-7; a tighter value (e.g. 1e-8) is for derivative
 # diagnostics only (T09 user decision, November 11, 2026) and is recorded with every result.
 PRIMAL_MIN_RES_TOL = float(os.environ.get("PRIMAL_MIN_RES_TOL", "1.0e-7"))
+ADJ_GMRES_REL_TOL = float(os.environ.get("ADJ_GMRES_REL_TOL", "1.0e-6"))
+if not 1.0e-14 <= ADJ_GMRES_REL_TOL <= 1.0e-3:
+    raise ValueError(f"ADJ_GMRES_REL_TOL must lie in [1e-14, 1e-3]; got {ADJ_GMRES_REL_TOL}")
 if not 1.0e-10 <= PRIMAL_MIN_RES_TOL <= 1.0e-5:
     raise ValueError(f"PRIMAL_MIN_RES_TOL must lie in [1e-10, 1e-5]; got {PRIMAL_MIN_RES_TOL}")
 ENABLE_SEPARATION_CONSTRAINT = os.environ.get("ENABLE_SEPARATION_CONSTRAINT", "1") == "1"
@@ -515,7 +518,7 @@ da_options = {
         "gmresMaxIters": 2000,
         "gmresRestart": 2000,
         "gmresTolDiff": 1.0e3,
-        "gmresRelTol": 1.0e-6,
+        "gmresRelTol": ADJ_GMRES_REL_TOL,
         "pcFillLevel": 1,
         "jacMatReOrdering": "natural",
     },
@@ -1324,6 +1327,8 @@ elif args.task in {"derivative_point", "derivative_totals"}:
             "idwarp_use_rotations": IDWARP_USE_ROTATIONS,
             "skewness_constraint": ENABLE_SKEWNESS_CONSTRAINT,
             "primalMinResTol": da_options["primalMinResTol"],
+            "gmresRelTol": da_options["adjEqnOption"]["gmresRelTol"],
+            "stall_probe_enabled": ENABLE_STALL_SLOPE_CONSTRAINT,
             "MESH_SKEWNESS_MAX": MESH_SKEWNESS_MAX,
             "MESH_NONORTHO_MAX": MESH_NONORTHO_MAX,
             "GEOGRAD_SLOT_KS_MAX": GEOGRAD_SLOT_KS_MAX,

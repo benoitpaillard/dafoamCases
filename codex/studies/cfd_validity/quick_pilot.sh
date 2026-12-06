@@ -31,8 +31,8 @@ t0=$SECONDS; rc=0
     # fail ("0.0001 already exists"), as in the first pilot_totals (2026-12-05).
     foamDictionary system/controlDict -entry writeInterval -set "$CAP" > /dev/null
     touch twoElement.foam
-    printf '{"case":"%s","task":"%s","mesh":"%s","aoa_deg":%s,"res_tol":%s,"cap":%s,"ranks":%s,"flow_model":"%s","ffd":"separated_snappy_control_20261005"}\n' \
-        "$name" "$task" "$mesh" "$aoa" "$tol" "$CAP" "$NP" "${FLOW_MODEL:-incompressible}" > meta.json
+    printf '{"case":"%s","task":"%s","mesh":"%s","aoa_deg":%s,"res_tol":%s,"cap":%s,"ranks":%s,"flow_model":"%s","ffd":"separated_snappy_control_20261005","stall_probe":"%s","gmres_rel_tol":"%s"}\n' \
+        "$name" "$task" "$mesh" "$aoa" "$tol" "$CAP" "$NP" "${FLOW_MODEL:-incompressible}" "${ENABLE_STALL_SLOPE_CONSTRAINT:-1}" "${ADJ_GMRES_REL_TOL:-1.0e-6}" > meta.json
     BASELINE_AOA="$aoa" PRIMAL_STOP_POLICY=residual PRIMAL_MIN_RES_TOL="$tol" N_PROCS="$NP" MPI_BIND_TO_CORES=0 \
     DERIVATIVE_POINT_FILE="$d/logs/derivative_point.json" DERIVATIVE_OUTPUT="$d/derivative.json" \
         timeout "$CASE_TIMEOUT" ./workflow.sh "$task" > logs/run.log 2>&1 </dev/null

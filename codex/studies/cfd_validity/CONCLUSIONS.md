@@ -411,6 +411,35 @@ Deux défauts d'outillage corrigés en route :
 
 Données : jony3, `/home/jony/dafoamRuns/codex_pilot_20261205T102947Z/cases/pilot_{totals,fdA,fdB}/derivative.json`.
 
+### Diagnostic de l'adjoint (6 décembre 2026)
+
+| calcul | dCL/dmain10 à 10° | dCL/dα à 10° | dCL(9°)/dmain10 |
+|---|---|---|---|
+| DF | 0,9288 | 0,00826 | 0,736 (3 mm) / 0,653 (1,5 mm) |
+| pilote : 2 scénarios, GMRES 1e-6 | 0,8810 | 0,01034 | 0,9305 |
+| D1 : sans sonde | 0,8810 | 0,01034 | — |
+| D2 : GMRES 1e-10 | 0,8810 | 0,01034 | 0,9305 |
+| D3 : cas principal seul à 9° | — | — | 0,9279 |
+
+- Pas de mélange entre scénarios : D1 et D3 reproduisent le pilote à 1e-4 près.
+- Pas de défaut de résolution de l'adjoint : D2, avec environ 650 itérations
+  GMRES, donne les mêmes chiffres à 1e-6 près.
+- L'écart vient donc de la cohérence entre le calcul direct et sa
+  linéarisation, ou de la réponse elle-même, qui n'est pas lisse à l'échelle
+  de 1e-4.
+  - Sur le CL à 9°, les DF à 3 et 1,5 mm s'écartent de 12 %. Les accroissements
+    successifs (0,80 ; 0,61 ; 0,70 ; 0,83 /m) ne sont pas monotones.
+  - Le CL à 10° diffère de 7e-5 entre départ à froid et départ à chaud,
+    alors que les deux calculs sont arrêtés à 1e-8.
+  - Le résidu OpenFOAM normalisé (critère de `primalMinResTol`) ne mesure
+    peut-être pas le résidu complet que linéarise l'adjoint.
+- Pistes suivantes :
+  - imprimer le résidu complet de DAFoam (`calcPrimalResidualStatistics`) à
+    l'état convergé ;
+  - refaire les DF avec un résidu de 1e-10 ;
+  - tester un schéma de convection sans limiteur à la place de
+    `bounded Gauss linearUpwindV`.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

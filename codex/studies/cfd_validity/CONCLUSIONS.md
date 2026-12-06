@@ -356,6 +356,61 @@ Lecture :
 - Aucun niveau ne fournit donc un CLmax « juste ». Mantle +1 en donne une
   estimation basse et prudente, avec une marge qui s'annule entre 11 et 12°.
 
+## Pilote adjoint contre différences finies (5–6 décembre 2026)
+
+Conditions : Mantle +1, ±100 m, DASimpleFoam, α = 10°, sonde à 9°, FFD séparé,
+IDWarp sans rotations, arrêt sur résidu 1e-8, 8 rangs sur jony3. Dérivées
+centrées. Le bruit u_R est mesuré entre le point de base à froid et sa
+répétition à chaud. Critère du dépôt : k = 2, plafond de 5 %. Script :
+`pilot_compare.py`.
+
+| sortie | variable | adjoint | DF | écart | 2u_D/\|D\| | statut |
+|---|---|---|---|---|---|---|
+| CL | mainShape[10] (3 mm) | 0,8810 /m | 0,9288 | 5,1 % | 2,5 % | non conclusif |
+| CL | mainShape[10] (1,5 mm) | 0,8810 | 0,9260 | 4,9 % | 5,1 % | non conclusif |
+| CL | AOA | 0,01034 /° | 0,00826 | 25 % | 4,2 % | **échec** |
+| CL | rotation volet | 0,01914 /° | 0,01943 | 1,5 % | 1,4 % | vérifié |
+| sép. principal | mainShape[10] | −0,754 | −0,767 / −0,760 | 1,8 / 0,8 % | ≤ 0,8 % | vérifié |
+| sép. principal | AOA | 0,02843 | 0,02867 | 0,8 % | 0,2 % | vérifié |
+| sép. volet | mainShape[10], rotation | | | 0,3–3,9 % | ≤ 0,9 % | vérifié |
+| sép. volet | AOA | −9,4e-5 | −1,44e-4 | 35 % | 1,4 % | échec (pente faible) |
+| marge | mainShape[10] | −0,050 | +0,193 / +0,273 | signe opposé | 12–17 % | **échec** |
+| marge | AOA | −0,00663 | −0,00795 | 17 % | 4,4 % | **échec** |
+| marge | rotation volet | −0,00461 | −0,00248 | 86 % | 11 % | **échec** |
+
+CL de la sonde, déduit (CL − marge) : adjoint 0,931 /m contre 0,736 en DF sur
+mainShape[10] (+26 %), 0,0170 contre 0,0162 /° sur l'AOA, 0,0238 contre
+0,0219 /° sur la rotation.
+
+Bruit : u_R = 5e-5 sur CL et sur la marge, 7e-6 sur la séparation du principal.
+Les six adjoints convergent (GMRES 498 à 525 itérations, tolérance relative 1e-6).
+L'adjoint de nonOrtho a un second membre nul.
+
+Lecture :
+
+- Les dérivées des séparations sont justes. Le chemin état → adjoint →
+  géométrie et AOA fonctionne donc.
+- Les dérivées du CL sont biaisées.
+  - Sur mainShape[10], l'adjoint est 5 % sous les DF, comme au T09 d'octobre
+    (compressible, snappy : 5,4–5,8 %). Le biais est donc reproductible, pas du
+    bruit.
+  - Sur l'AOA, l'écart atteint 25 %.
+- Le CL de la sonde est le plus faux : +26 % sur mainShape[10]. La marge de
+  décrochage, petite différence entre deux CL, en hérite (signe opposé). Le
+  gradient de la contrainte de marge n'est pas utilisable en l'état.
+- Piste principale : un mélange entre scénarios dans les produits du CL (angle,
+  direction de portance, état ou préconditionneur partagés), malgré le
+  correctif `dafoam_context`. La séparation ne dépend pas de la direction de
+  portance, ce qui expliquerait qu'elle passe.
+
+Deux défauts d'outillage corrigés en route :
+
+- la tolérance de résidu de la politique d'arrêt était figée à 1e-7 ;
+- les deux scénarios renommaient leur solution vers le même dossier `0.0001`
+  au premier adjoint (`post/rename_guard.py`).
+
+Données : jony3, `/home/jony/dafoamRuns/codex_pilot_20261205T102947Z/cases/pilot_{totals,fdA,fdB}/derivative.json`.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

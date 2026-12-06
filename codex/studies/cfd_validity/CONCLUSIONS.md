@@ -440,6 +440,70 @@ Données : jony3, `/home/jony/dafoamRuns/codex_pilot_20261205T102947Z/cases/pilo
   - tester un schéma de convection sans limiteur à la place de
     `bounded Gauss linearUpwindV`.
 
+### Diagnostic de cohérence (6 décembre 2026)
+
+Trois calculs sur jony3 (8 rangs, Mantle +1, sans sonde, GMRES 1e-8,
+`launch_pilot_c.sh`) :
+
+- C2a : 10° ;
+- C2b : 9° ;
+- C3 : 10°, schéma `bounded Gauss linearUpwind grad(U)` sans limiteur V.
+
+C2a et C2b sont arrêtés à un résidu de 1e-10, C3 à 1e-8.
+
+**Résidu complet de DAFoam.** À 1e-10, la norme 2 du résidu de U vaut
+(0,036 ; 0,025), contre (3,65 ; 2,37) à 1e-8 et (37,3 ; 23,8) à 1e-7. Elle
+baisse d'un facteur 10 par décade, sans plancher : l'état direct est bien une
+racine du résidu que linéarise l'adjoint.
+
+**Bruit.** Entre la base et la base répétée, le CL diffère de 1e-6 à 1e-10,
+contre 7e-5 à 1e-8. L'incertitude de répétition u_D devient négligeable
+(moins de 0,1 %).
+
+**Différences finies et adjoint au résidu 1e-10.** DF centrées ; les
+pentes sont en /m pour le point 10 et en /° pour l'angle.
+
+| α | grandeur | variable | adjoint | DF h | DF h/2 | écart (h/2) | verdict |
+|---|---|---|---|---|---|---|---|
+| 10° | CL | point 10 | 0,8869 | 0,9396 | 0,9335 | 5,0 % | échec / limite |
+| 10° | CL | angle (±0,2°) | 0,01042 | 0,00845 | — | 23 % | échec |
+| 10° | séparation principal | point 10 | −0,754 | −0,769 | −0,761 | 0,9 % | vérifié |
+| 10° | séparation principal | angle | 0,0284 | 0,0286 | — | 0,8 % | vérifié |
+| 10° | séparation volet | point 10 | 0,0292 | 0,0304 | 0,0294 | 0,6 % | vérifié |
+| 9° | CL | point 10 | 0,9379 | 0,7353 | 0,6523 | 44 % | échec |
+| 9° | CL | angle | 0,01700 | 0,01623 | — | 4,8 % | vérifié |
+| 9° | séparation principal | angle | 0,00410 | 0,00424 | — | 3,3 % | vérifié |
+| 9° | séparation volet | point 10 | 0,561 | 0,553 | 0,548 | 2,3 % | vérifié |
+| 9° | séparation volet | angle | −0,00869 | −0,00894 | — | 2,8 % | vérifié |
+
+La séparation du volet en angle à 10° (écart de 34 %) n'a pas de signal :
+elle passe par un minimum à la base (0,00232 ; 0,00233 ; 0,00239).
+
+- **La convergence n'était pas la cause.** Les DF à 1e-10 reproduisent celles
+  à 1e-8 à 1e-3 près (CL à 9° : 0,736 et 0,653 à 1e-8 ; 0,735 et 0,652 à
+  1e-10), et l'adjoint ne bouge pas (0,8810 contre 0,8869 au point 10 à 10°).
+- **La non-linéarité du CL est réelle.** À 9°, les accroissements successifs
+  du CL en fonction du point 10 (0,80 ; 0,61 ; 0,70 ; 0,84 /m par pas de
+  1,5 mm) restent non monotones avec un bruit de 1e-6. La réponse change de
+  courbure à l'échelle du millimètre, en même temps que la séparation du
+  volet varie fortement (0,0040 à 0,0073).
+- **L'adjoint du CL sort de l'encadrement des sécantes.**
+  - À 10° en angle, les pentes à gauche et à droite valent 0,00964 et
+    0,00726 /°. L'adjoint, 0,0104, est hors de cet intervalle.
+  - À 9° au point 10, il vaut 0,94 alors que les sécantes vont de 0,61 à
+    0,84.
+  - Pour une réponse lisse, la dérivée locale se trouve entre ces deux
+    pentes.
+- **Les séparations sont vérifiées sur tous les cas qui ont un signal.** Le
+  transposé du jacobien et la résolution GMRES sont donc corrects.
+- **Ce qui reste.** L'erreur porte soit sur les dérivées partielles propres
+  au CL (`force`, `normalToFlow`, dF/dW ou dF/dX), soit sur une réponse non
+  lisse à une échelle plus petite que 1,5 mm (commutations du limiteur
+  `linearUpwindV` ou des bornes `bounded`).
+- **C3 ne conclut pas.** Sans limiteur V, le calcul direct stagne à un
+  résidu de 1,4e-3 jusqu'au plafond de 24 000 itérations (« Primal solution
+  failed »). Le schéma `linearUpwindV` reste nécessaire sur ce maillage.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

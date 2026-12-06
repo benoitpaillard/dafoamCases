@@ -504,6 +504,56 @@ elle passe par un minimum à la base (0,00232 ; 0,00233 ; 0,00239).
   résidu de 1,4e-3 jusqu'au plafond de 24 000 itérations (« Primal solution
   failed »). Le schéma `linearUpwindV` reste nécessaire sur ce maillage.
 
+### Raffinement du pas (6–7 décembre 2026)
+
+Deux calculs C4 à 10° et 9° (`launch_pilot_c4.sh`), au même résidu de 1e-10 et
+avec la même base que C2 (CL identique à 1e-7, base répétée à 1,6e-6 près) :
+
+- point 10 à ±0,75 et ±0,375 mm, angle à ±0,1 et ±0,05° ;
+- adjoint du CD en plus (`DERIVATIVE_EXTRA_OF`).
+
+Pentes de DF centrées en fonction du pas, comparées à l'adjoint ; les pentes
+sont en /m pour le point 10 et en /° pour l'angle.
+
+| α | grandeur | variable | adjoint | pas : 3 / 1,5 / 0,75 / 0,375 mm, ou 0,2 / 0,1 / 0,05° |
+|---|---|---|---|---|
+| 10° | CL | point 10 | 0,887 | 0,940 / 0,934 / 0,838 / 0,767 |
+| 10° | CL | angle | 0,0104 | 0,0084 / 0,0095 / 0,0096 |
+| 10° | CD | point 10 | −0,129 | −0,131 / −0,132 / −0,127 / −0,123 |
+| 10° | CD | angle | 0,00999 | 0,01002 / 0,00992 / 0,00995 |
+| 9° | CL | point 10 | 0,938 | 0,735 / 0,652 / 0,636 / 0,661 |
+| 9° | CL | angle | 0,0170 | 0,0162 / 0,0132 / 0,0137 |
+| 9° | CD | point 10 | −0,112 | −0,107 / −0,103 / −0,102 / −0,103 |
+| 9° | CD | angle | 0,00792 | 0,00794 / 0,00806 / 0,00805 |
+
+- **Les DF du CL ne convergent pas quand le pas diminue : elles errent.**
+  - À 10°, les sécantes successives du CL en fonction du point 10 valent
+    1,10 ; 1,07 ; 1,01 ; 0,79 ; 0,74 ; 0,81 ; 0,99 ; 0,79 /m.
+  - En angle, elles valent 0,0085 ; 0,0097 ; 0,0118 ; 0,0074 ; 0,0092 ;
+    0,0062 /°.
+  - Ces ondulations du CL, d'environ 1e-4, sont 100 fois plus grandes que la
+    reproductibilité (1e-6). La réponse discrète du CL est réellement non
+    lisse sous le millimètre et sous 0,1°.
+- **Pas d'erreur de l'adjoint dans la fonction d'effort.**
+  - Le CD, qui utilise le même code `force` et la même rotation de direction
+    liée à l'angle, est vérifié en angle aux deux incidences (0,3 à 1,8 %).
+  - Au point 10, le CD est vérifié à 10° ; à 9°, l'écart est de 5 à 10 %.
+  - Les séparations sont vérifiées, sauf la séparation du principal au point
+    10 à 9° pour les petits pas (6 à 10 %).
+- **Lecture.** L'adjoint donne la pente de la branche lisse locale. Les DF
+  mesurent la tendance moyenne, qui inclut les petits sauts de la réponse.
+  - À 10°, l'adjoint du CL tombe dans la dispersion des DF (5 à 15 %).
+  - À 9°, il dépasse toutes les sécantes (0,94 contre 0,50 à 0,84 /m), ce qui
+    est cohérent avec des branches de pente ≈ 0,94 séparées par des sauts
+    négatifs.
+  - La marge CL(α) − CL(α−1), d'environ 0,01, est une différence de deux CL
+    ondulants. Son gradient n'est pas exploitable par l'optimiseur.
+  - Les séparations et le CD sont nettement plus lisses.
+- Origine probable des ondulations (non testée) : commutations discrètes du
+  limiteur `linearUpwindV` et des termes `bounded`, la loi de paroi itérative
+  `nutUSpaldingWallFunction`, ou les commutations entrée/sortie
+  `inletOutlet` en champ lointain.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

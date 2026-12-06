@@ -30,6 +30,8 @@ t0=$SECONDS; rc=0
     # deletePrevPrimalSolTime and makes the second scenario's adjoint renameSolution
     # fail ("0.0001 already exists"), as in the first pilot_totals (2026-12-05).
     foamDictionary system/controlDict -entry writeInterval -set "$CAP" > /dev/null
+    # optional study-only case edit (recorded); needs FLOW_MODEL_PREPARE=0 to survive workflow.sh
+    if [[ -n "${PILOT_HOOK:-}" ]]; then echo "$PILOT_HOOK" > logs/pilot_hook.txt; eval "$PILOT_HOOK"; fi
     touch twoElement.foam
     printf '{"case":"%s","task":"%s","mesh":"%s","aoa_deg":%s,"res_tol":%s,"cap":%s,"ranks":%s,"flow_model":"%s","ffd":"separated_snappy_control_20261005","stall_probe":"%s","gmres_rel_tol":"%s"}\n' \
         "$name" "$task" "$mesh" "$aoa" "$tol" "$CAP" "$NP" "${FLOW_MODEL:-incompressible}" "${ENABLE_STALL_SLOPE_CONSTRAINT:-1}" "${ADJ_GMRES_REL_TOL:-1.0e-6}" > meta.json

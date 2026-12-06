@@ -21,7 +21,8 @@ from pygeo.mphys import OM_DVGEOCOMP
 from pygeo.constraints.baseConstraint import GeometricConstraint
 from pygeo.constraints.areaConstraint import TriangulatedSurfaceConstraint
 
-from post import dafoam_context, flow_model, geograd_sensitivity
+from post import dafoam_context, flow_model, geograd_sensitivity, rename_guard
+from dafoam import pyDAFoam
 from post.cumulative_curvature import (
     build_profile_layout,
     complex_step_coordinate_jacobian,
@@ -127,6 +128,9 @@ geograd_sensitivity.install(TriangulatedSurfaceConstraint)
 # Both scenarios share one DAFoam solver, whose Jacobian products keep the last assigned flow angle;
 # restore each scenario's inputs before its reverse products (post/dafoam_context.py).
 dafoam_context.install(DAFoamFunctions, DAFoamSolver)
+# Each scenario's DAFoamSolver numbers its solution renames from 1 in the shared case directory; the
+# second scenario's adjoint would fail on "0.0001 already exists" (post/rename_guard.py, Dec 5, 2026 pilot).
+rename_guard.install(pyDAFoam.PYDAFOAM)
 
 geometry_metadata = json.loads(Path("cad/geometry.json").read_text())
 OPT_STAGE = os.environ.get("OPT_STAGE", "joint").strip().lower()

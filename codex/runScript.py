@@ -1358,6 +1358,18 @@ elif args.task in {"derivative_point", "derivative_totals"}:
             problem.compute_totals(return_format="dict", driver_scaling=False)
         )
         derivative_report["totals_driver_scaling"] = False
+        # Study-only: adjoints of outputs that are not driver responses (e.g. high_lift.aero_post.CD,
+        # to tell a CL-specific force-partial error from a general one), same design variables.
+        derivative_extra_of = [
+            name.strip() for name in os.environ.get("DERIVATIVE_EXTRA_OF", "").split(",") if name.strip()
+        ]
+        if derivative_extra_of:
+            derivative_report["totals"].update(
+                derivative_tools.plain_totals(
+                    problem.compute_totals(of=derivative_extra_of, return_format="dict", driver_scaling=False)
+                )
+            )
+            derivative_report["totals_extra_of"] = derivative_extra_of
     derivative_report["metadata"] = derivative_tools.driver_metadata(problem)
     if MPI.COMM_WORLD.rank == 0:
         derivative_tools.write_json(os.environ["DERIVATIVE_OUTPUT"], derivative_report)

@@ -344,7 +344,7 @@ mesh_m() {
         set -e
         cd "$d"
         HOME="$ROOT/home" PYTHONDONTWRITEBYTECODE=1 python3 "$STUDY/mantle_family.py" "$d/mantle" --offset "$off" ${MANTLE_GRADE:+--grade "$MANTLE_GRADE"} \
-            --mesh-study "$ROOT/mesh_study" > logs/mantle.log 2>&1
+            --mesh-study "${MESH_STUDY:-$ROOT/mesh_study}" > logs/mantle.log 2>&1
         rm -rf constant/polyMesh; cp -a mantle/constant/polyMesh constant/polyMesh
         if [[ "$half" != "orig" ]]; then
             mkdir -p ring/system ring/constant

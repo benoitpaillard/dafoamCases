@@ -582,6 +582,35 @@ sont monotones.
     point de référence de pression en cellule 0.
   - Ce sont deux diagnostics, pas des réglages de production.
 
+### Origine des ondulations du CL, second tour (7 décembre 2026)
+
+- **R5 : convection de U au premier ordre (`bounded Gauss upwind`).** Le
+  calcul converge à 1e-10 sur les 16 points du balayage, et le CL devient
+  lisse.
+
+  | Balayage | écart RMS du CL autour de l'ajustement cubique, référence | R5 |
+  |---|---|---|
+  | point 10 | 3,8e-5 | 3,0e-7 |
+  | angle | 3,2e-5 | 6,3e-7 |
+
+  - Les sécantes du point 10 sont monotones : 1,383 ; 1,349 ; … ; 1,253 /m.
+  - La base répétée est reproduite à 6e-7 près.
+  - Les bascules `inletOutlet` du champ lointain sont toujours présentes
+    dans R5, et la loi de paroi est déjà exclue par R1. **La source des
+    ondulations est donc le limiteur de `linearUpwindV`.**
+  - R5 n'est pas une configuration utilisable : il prédit un CL de 3,026 à
+    10° et un CL qui décroît déjà avec l'angle (dCL/dα ≈ −0,012 /°), ce
+    qui est le décrochage prématuré typique d'un schéma du premier ordre.
+- **R6 : champ lointain U fixé et `fixedGradient 0` sur p.** Le résidu de p
+  reste à 1 et le CL vaut 69 jusqu'au plafond. Ce montage est encore
+  inconsistant ; il n'est plus nécessaire après R5.
+- **Rappel des essais sur le schéma :**
+  - `linearUpwind` sans limiteur stagne à 1,4e-3 (C3) ;
+  - `vanAlbadaV` stagne à 1,1e-5 (R2).
+  - Un schéma du second ordre lisse et convergent reste à trouver. Les pistes
+    sont un limiteur dérivable sur le gradient (`cellLimited<Venkatakrishnan>`
+    ou `cellLimited<cubic>`) avec `linearUpwind`, ou `LUST`.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

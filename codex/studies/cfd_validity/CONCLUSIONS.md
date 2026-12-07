@@ -554,6 +554,34 @@ sont en /m pour le point 10 et en /° pour l'angle.
   `nutUSpaldingWallFunction`, ou les commutations entrée/sortie
   `inletOutlet` en champ lointain.
 
+### Origine des ondulations du CL, premier tour (7 décembre 2026)
+
+Même balayage que le cas de référence C2 + C4 : point 10 de 0 à ±3 mm,
+angle de 0 à ±0,2°, 10°, résidu 1e-10, calcul direct seul
+(`launch_pilot_r.sh`, `pilot_point_sweep.json`). La mesure est l'écart
+quadratique moyen du CL autour d'un ajustement cubique
+(`pilot_roughness.py`). Sur le cas de référence, il vaut 3,8e-5 pour le
+point 10 et 3,2e-5 pour l'angle. Les séparations sont lisses : leurs sécantes
+sont monotones.
+
+| Variante | Résultat |
+|---|---|
+| R1 : `nutUSpaldingWallFunction` à une tolérance de 1e-10 et 100 itérations au maximum (au lieu de 0,01 et 10) | Tous les CL identiques à la référence à 1e-6 près, ondulations comprises. **La loi de paroi est exclue.** |
+| R2 : `bounded Gauss vanAlbadaV`, limiteur lisse | Le calcul direct stagne à un résidu de 1,1e-5 (CL 3,132), avec échec au plafond de 24 000 itérations. |
+| R3 : U et nuTilda imposés en champ lointain, p restée imposée | Diverge dès les premières centaines d'itérations : p et U imposés tous les deux surcontraignent le problème. Erreur de montage. |
+| R4 : R1 + R2 + R3 | Diverge comme R3. |
+
+- **Les ondulations sont déterministes.** Deux calculs indépendants donnent
+  les mêmes CL point par point à 1e-6 près. Ce n'est pas du bruit de
+  convergence : c'est la réponse discrète du schéma.
+- **Second tour** (`launch_pilot_r2.sh`) :
+  - R5 : convection de U au premier ordre (`bounded Gauss upwind`). Il ne
+    reste plus de limiteur, seulement les changements de sens du décentrement.
+  - R6 : U et nuTilda imposés en champ lointain, p à gradient nul
+    (`fixedGradient 0`, car DAFoam refuse `zeroGradient` sur ce patch) et
+    point de référence de pression en cellule 0.
+  - Ce sont deux diagnostics, pas des réglages de production.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

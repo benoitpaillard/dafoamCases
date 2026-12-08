@@ -611,6 +611,76 @@ sont monotones.
     sont un limiteur dérivable sur le gradient (`cellLimited<Venkatakrishnan>`
     ou `cellLimited<cubic>`) avec `linearUpwind`, ou `LUST`.
 
+### Schémas lisses (S1–S3) et validation NLR7301 (7–8 décembre 2026)
+
+**Balayages S sur le cas codex** (10°, résidu 1e-10, `launch_pilot_s.sh`). Les trois
+convergent sur les 16 points.
+
+| Schéma | CL à 10° | pente du CL au point 10 | dCL/dα | écart au cubique, point 10 |
+|---|---|---|---|---|
+| `linearUpwindV` (référence) | 3,147 | +0,9 /m | 0,009 /° | 3,8e-5, sécantes en zigzag |
+| S1 : `linearUpwind` avec `cellLimited<Venkatakrishnan>` | 3,208 | +0,3 /m | 0,013 /° | 6,7e-5, zigzag |
+| S2 : `linearUpwind` avec `cellLimited<cubic>` 1,5 | 3,198 | −0,2 /m | 0,031 /° | 2,6e-5, zigzag |
+| S3 : `LUST` | 3,100 | −0,4 à −1,15 /m | 0,045 /° | 7,2e-5 |
+
+Pour S3, le résidu cubique est dominé par une forte courbure : ses sécantes,
+de −0,37 à −1,15 /m, sont presque monotones.
+
+- Les limiteurs de gradient ne lissent pas le CL.
+- `LUST` est localement plus régulier, mais il décrit un tout autre
+  écoulement : CL plus bas, pente en α cinq fois plus forte.
+- **Le signe de la sensibilité au point 10 dépend du schéma** sur Mantle +1.
+
+**Validation NLR7301** (`nlr7301/`, données copiées du projet multifoil avec
+leurs empreintes).
+
+- Montage : Mantle +1 (68 254 cellules), même famille de maillage que le cas
+  codex ; `simpleFoam` natif incompressible, SA standard, Re 2,51e6, départ à
+  froid ; seul le schéma de convection de U change.
+- L'essai est à Mach 0,185 : la colonne « essai, incompressible » le
+  ramène par Prandtl–Glauert (× 0,983).
+
+| α | essai | essai, incompressible | `linearUpwindV` | `LUST` | cubique |
+|---|---|---|---|---|---|
+| 6 | 2,423 | 2,381 | 2,370 | 2,335 | 2,372 |
+| 10 | 2,874 | 2,824 | 2,793 | 2,773 | 2,794 |
+| 12 | 3,059 | 3,006 | 2,959 | 2,952 | 2,915 |
+| 13,1 | 3,147 | 3,093 | **3,027** | décroché (≈1,94 ± 0,30) | décroché (≈1,94 ± 0,60) |
+| 14,1 | 3,192 (CL max mesuré) | 3,137 | décroché | décroché | décroché |
+| 15,1 | décroché (2,03) | — | décroché | décroché | décroché |
+
+- **Pente dCL/dα (/°).**
+
+  | Intervalle | essai | `linearUpwindV` | `LUST` | cubique |
+  |---|---|---|---|---|
+  | 6–10° | 0,113 | 0,106 | 0,110 | 0,106 |
+  | 10–12° | 0,093 | 0,083 | 0,090 | 0,060 |
+  | 12–13,1° | 0,080 | 0,062 | décroché | décroché |
+
+- **Cp mesurés, écart moyen |ΔCp|.**
+  - À 6°, les trois schémas sont proches : 0,036 à 0,045 sur le principal et
+    0,027 à 0,032 sur le volet.
+  - À 13,1°, seul `linearUpwindV` est attaché : écart de 0,072 sur le
+    principal et 0,027 sur le volet. Il prédit un pic de −Cp de 11,5, pour
+    12,3 mesuré.
+  - `LUST` et le cubique ont décroché : écart d'environ 1 sur le principal.
+- **Lecture.**
+  - Loin du décrochage, les schémas sont équivalents (à 1 à 2 % près).
+  - Près du CL maximal, **`linearUpwindV` est le seul fidèle à l'essai** :
+    il reste attaché à 13,1°, avec une pente et des Cp corrects. `LUST` et
+    le limiteur cubique décrochent environ 1° trop tôt par rapport à
+    `linearUpwindV`, et 2° trop tôt par rapport à l'essai.
+  - Sur Mantle +1, tous les schémas décrochent avant le CL maximal mesuré
+    (14,1°).
+  - Le signe de sensibilité donné par `linearUpwindV` sur le cas codex
+    (point 10 : +) est donc le plus crédible des quatre. Ce n'est pas une
+    validation directe de cette dérivée : aucun essai ne mesure ce point.
+- **En cours.** Mantle +2 (190 235 cellules), `linearUpwindV` et `LUST` à
+  6, 10, 13,1 et 14,1°.
+- La première extraction des Cp avait échoué (p non chargé, il manquait
+  `-fields '(p)'`). Elle a été refaite par `post_cp.sh` sur les champs
+  convergés.
+
 ## Interprétation
 
 Ces points sont des explications, pas des mesures.

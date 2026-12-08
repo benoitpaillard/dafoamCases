@@ -58,7 +58,7 @@ functions
     }
 }
 EOD
-    postProcess -dict system/cpSample -latestTime > logs/cpSample.log 2>&1
+    postProcess -dict system/cpSample -latestTime -fields '(p)' > logs/cpSample.log 2>&1
     python3 - <<'PY'
 import glob, json
 out = {}

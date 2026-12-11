@@ -1,0 +1,84 @@
+{
+ "margin_deg": 0.5,
+ "table": [
+  {
+   "job": "aoa_10",
+   "status": "completed",
+   "problems": [],
+   "aoa_deg": 10.0,
+   "CL": 3.147201438787528,
+   "mainCfMargin": 0.10040387228677226,
+   "flapCfMargin": 0.03875995873988617,
+   "mainSeparation": 0.018572502817043732
+  },
+  {
+   "job": "aoa_10.5",
+   "status": "completed",
+   "problems": [],
+   "aoa_deg": 10.5,
+   "CL": 3.1489026383810974,
+   "mainCfMargin": 0.11836228051213127,
+   "flapCfMargin": 0.024161974743059828,
+   "mainSeparation": 0.037064527920935446
+  },
+  {
+   "job": "aoa_10.75",
+   "status": "completed",
+   "problems": [],
+   "aoa_deg": 10.75,
+   "CL": 3.1501822906293944,
+   "mainCfMargin": 0.12782778906475845,
+   "flapCfMargin": 0.018269257537754515,
+   "mainSeparation": 0.04791799593352917
+  },
+  {
+   "job": "aoa_11",
+   "status": "completed",
+   "problems": [],
+   "aoa_deg": 11.0,
+   "CL": 3.151647382766221,
+   "mainCfMargin": 0.1375842613840823,
+   "flapCfMargin": 0.013300415383826892,
+   "mainSeparation": 0.057960164627460314
+  },
+  {
+   "job": "aoa_11.25",
+   "status": "completed",
+   "problems": [],
+   "aoa_deg": 11.25,
+   "CL": 3.1507610660835024,
+   "mainCfMargin": 0.14823109559917325,
+   "flapCfMargin": 0.009329746741656604,
+   "mainSeparation": 0.0697628708300533
+  },
+  {
+   "job": "aoa_11.5",
+   "status": "completed",
+   "problems": [],
+   "aoa_deg": 11.5,
+   "CL": 3.1432288993149524,
+   "mainCfMargin": 0.16080850073880842,
+   "flapCfMargin": 0.006142753608859547,
+   "mainSeparation": 0.08371738516683652
+  },
+  {
+   "job": "aoa_12",
+   "status": "completed",
+   "problems": [],
+   "aoa_deg": 12.0,
+   "CL": 3.1293087526782077,
+   "mainCfMargin": 0.1879862828426494,
+   "flapCfMargin": 0.0025696675942460186,
+   "mainSeparation": 0.1115993103086096
+  }
+ ],
+ "flags": [],
+ "alpha_clmax_deg": 11.0,
+ "CLmax": 3.151647382766221,
+ "alpha_calibration_deg": 10.5,
+ "caps": {
+  "main": 0.11836228051213127,
+  "flap": 0.11836228051213127
+ },
+ "flap_rule": "same low-friction area fraction as the main element (not calibrated by this polar)"
+}

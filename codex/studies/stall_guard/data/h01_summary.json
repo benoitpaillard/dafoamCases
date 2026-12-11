@@ -1,0 +1,974 @@
+{
+ "script_sha256": "542639d04351f21bad80b2e829b485f4f935d424ad34361ee83470ca733e414f",
+ "edge_levels": [
+  0.98,
+  0.99,
+  0.995
+ ],
+ "ray_length_m": 0.5,
+ "min_cells": 8,
+ "edge_spread_limit": 0.1,
+ "no_cfd": true,
+ "states": [
+  {
+   "family": "codex_capture_a10",
+   "case": "native",
+   "aoa_deg": 10.0,
+   "model": "DASimpleFoam SA-Fv3",
+   "mesh": "Mantle +1 (m_d100_p1)",
+   "scheme": "linearUpwindV",
+   "source_label": "residual stop 9.99098128455e-11",
+   "role": "exploration",
+   "CL": 3.147266020226224,
+   "time": "8102",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 414,
+     "resolved": 368,
+     "unresolved_reasons": {
+      "under-resolved": 46
+     },
+     "aft_s0.90_0.97_resolved": 30,
+     "aft_H_varying_mean": 2.4151502018039124,
+     "aft_H_classic_mean": 2.415468744393142,
+     "H_varying_max": 3.0682414493053205,
+     "s_at_H_varying_max": 0.9949494836070043
+    },
+    "flap": {
+     "stations": 154,
+     "resolved": 65,
+     "unresolved_reasons": {
+      "under-resolved": 74,
+      "integrals not stabilised with respect to the edge level": 6,
+      "non-monotonic layer (merged wake or jet)": 9
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.5223429517786398,
+     "s_at_H_varying_max": 0.8941878332366653
+    }
+   }
+  },
+  {
+   "family": "codex_capture_a10p5",
+   "case": "native",
+   "aoa_deg": 10.5,
+   "model": "DASimpleFoam SA-Fv3",
+   "mesh": "Mantle +1 (m_d100_p1)",
+   "scheme": "linearUpwindV",
+   "source_label": "residual stop 9.98679565035e-11",
+   "role": "exploration",
+   "CL": 3.148902222472017,
+   "time": "8699",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 414,
+     "resolved": 369,
+     "unresolved_reasons": {
+      "under-resolved": 45
+     },
+     "aft_s0.90_0.97_resolved": 30,
+     "aft_H_varying_mean": 2.6161830448457715,
+     "aft_H_classic_mean": 2.6178233103809707,
+     "H_varying_max": 3.340259096713376,
+     "s_at_H_varying_max": 0.9949494836070043
+    },
+    "flap": {
+     "stations": 154,
+     "resolved": 55,
+     "unresolved_reasons": {
+      "under-resolved": 74,
+      "integrals not stabilised with respect to the edge level": 9,
+      "non-monotonic layer (merged wake or jet)": 16
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.518123075835707,
+     "s_at_H_varying_max": 0.48427103213326533
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a10_cubic",
+   "aoa_deg": 10,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "cubic",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.794439819629194,
+   "time": "4000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 404,
+     "unresolved_reasons": {
+      "under-resolved": 83
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 1.793722977274521,
+     "aft_H_classic_mean": 1.792330059013762,
+     "H_varying_max": 2.464488739792456,
+     "s_at_H_varying_max": 0.2168098785690898
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 50,
+     "unresolved_reasons": {
+      "under-resolved": 101,
+      "integrals not stabilised with respect to the edge level": 7
+     },
+     "aft_s0.90_0.97_resolved": 9,
+     "aft_H_varying_mean": 1.49220708293548,
+     "aft_H_classic_mean": 1.4937498576607775,
+     "H_varying_max": 1.5479999427145548,
+     "s_at_H_varying_max": 0.9474436254021843
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a10_lust",
+   "aoa_deg": 10,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "lust",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.77281404359695,
+   "time": "8000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 392,
+     "unresolved_reasons": {
+      "under-resolved": 95
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 1.881008707361491,
+     "aft_H_classic_mean": 1.8782204727786664,
+     "H_varying_max": 1.987721431113383,
+     "s_at_H_varying_max": 0.9943351642911629
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 54,
+     "unresolved_reasons": {
+      "non-positive momentum thickness": 12,
+      "under-resolved": 92
+     },
+     "aft_s0.90_0.97_resolved": 12,
+     "aft_H_varying_mean": 1.6967091012014175,
+     "aft_H_classic_mean": 1.6950355656129137,
+     "H_varying_max": 2.016352691224583,
+     "s_at_H_varying_max": 0.9929311843620439
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a10_luv",
+   "aoa_deg": 10,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "luv",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.79349589433687,
+   "time": "4000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 440,
+     "unresolved_reasons": {
+      "under-resolved": 47
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 1.9545251465574125,
+     "aft_H_classic_mean": 1.9526632861400333,
+     "H_varying_max": 2.0578454652297404,
+     "s_at_H_varying_max": 0.9943351642911629
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 13,
+     "unresolved_reasons": {
+      "under-resolved": 109,
+      "integrals not stabilised with respect to the edge level": 8,
+      "non-monotonic layer (merged wake or jet)": 28
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.4957233690101757,
+     "s_at_H_varying_max": 0.647628071626892
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a12_cubic",
+   "aoa_deg": 12,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "cubic",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.91493664689497,
+   "time": "6000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 430,
+     "unresolved_reasons": {
+      "under-resolved": 57
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 2.060508014067757,
+     "aft_H_classic_mean": 2.0571523911448306,
+     "H_varying_max": 3.448578126493333,
+     "s_at_H_varying_max": 0.22284673355569956
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 18,
+     "unresolved_reasons": {
+      "under-resolved": 108,
+      "integrals not stabilised with respect to the edge level": 6,
+      "non-monotonic layer (merged wake or jet)": 26
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.5196247982621414,
+     "s_at_H_varying_max": 0.5840143979738496
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a12_lust",
+   "aoa_deg": 12,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "lust",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.9521414611429884,
+   "time": "10000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 403,
+     "unresolved_reasons": {
+      "under-resolved": 84
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 2.0870618389787623,
+     "aft_H_classic_mean": 2.0826257889775186,
+     "H_varying_max": 2.21884402516522,
+     "s_at_H_varying_max": 0.9943351642911629
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 47,
+     "unresolved_reasons": {
+      "under-resolved": 97,
+      "non-positive momentum thickness": 7,
+      "integrals not stabilised with respect to the edge level": 4,
+      "non-monotonic layer (merged wake or jet)": 3
+     },
+     "aft_s0.90_0.97_resolved": 9,
+     "aft_H_varying_mean": 1.5605483447682575,
+     "aft_H_classic_mean": 1.5556554465732453,
+     "H_varying_max": 1.6258957716038887,
+     "s_at_H_varying_max": 0.9474436254021843
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a12_luv",
+   "aoa_deg": 12,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "luv",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.959263160529576,
+   "time": "6000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 442,
+     "unresolved_reasons": {
+      "under-resolved": 45
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 2.2279550276334454,
+     "aft_H_classic_mean": 2.224672695692729,
+     "H_varying_max": 2.3579376862735004,
+     "s_at_H_varying_max": 0.9943351642911629
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 6,
+     "unresolved_reasons": {
+      "under-resolved": 107,
+      "integrals not stabilised with respect to the edge level": 9,
+      "non-monotonic layer (merged wake or jet)": 36
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.4854836306775365,
+     "s_at_H_varying_max": 0.647628071626892
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a13.1_cubic",
+   "aoa_deg": 13.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "cubic",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 1.9378061277455927,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 36,
+     "unresolved_reasons": {
+      "under-resolved": 30,
+      "non-monotonic layer (merged wake or jet)": 67,
+      "non-positive momentum thickness": 354
+     },
+     "aft_s0.90_0.97_resolved": 8,
+     "aft_H_varying_mean": 23.4465861438548,
+     "aft_H_classic_mean": 29.196677522758385,
+     "H_varying_max": 32.757456939725714,
+     "s_at_H_varying_max": 0.12020279909839449
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 19,
+     "unresolved_reasons": {
+      "non-positive momentum thickness": 13,
+      "under-resolved": 14,
+      "integrals not stabilised with respect to the edge level": 19,
+      "non-monotonic layer (merged wake or jet)": 80,
+      "edge at the end of the usable normal": 13
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.434746607476634,
+     "s_at_H_varying_max": 0.28812318195345255
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a13.1_lust",
+   "aoa_deg": 13.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "lust",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 1.940842482587152,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 20,
+     "unresolved_reasons": {
+      "under-resolved": 38,
+      "non-monotonic layer (merged wake or jet)": 207,
+      "non-positive momentum thickness": 222
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 20.46912451238759,
+     "s_at_H_varying_max": 0.1665021071834316
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 27,
+     "unresolved_reasons": {
+      "under-resolved": 57,
+      "non-positive momentum thickness": 18,
+      "edge at the end of the usable normal": 47,
+      "non-monotonic layer (merged wake or jet)": 9
+     },
+     "aft_s0.90_0.97_resolved": 12,
+     "aft_H_varying_mean": 1.7169695218147207,
+     "aft_H_classic_mean": 1.6739125471033116,
+     "H_varying_max": 2.027798140407811,
+     "s_at_H_varying_max": 0.9929311843620439
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a13.1_luv",
+   "aoa_deg": 13.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "luv",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 3.02732617735305,
+   "time": "6000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 445,
+     "unresolved_reasons": {
+      "under-resolved": 42
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 2.494871959163794,
+     "aft_H_classic_mean": 2.4905050614508397,
+     "H_varying_max": 2.6404331769177087,
+     "s_at_H_varying_max": 0.9943351642911629
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 5,
+     "unresolved_reasons": {
+      "under-resolved": 103,
+      "integrals not stabilised with respect to the edge level": 6,
+      "non-monotonic layer (merged wake or jet)": 44
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.4783680168370554,
+     "s_at_H_varying_max": 0.6346688195408388
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a14.1_cubic",
+   "aoa_deg": 14.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "cubic",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 2.138442849726819,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 9,
+     "unresolved_reasons": {
+      "under-resolved": 23,
+      "non-monotonic layer (merged wake or jet)": 172,
+      "non-positive momentum thickness": 141,
+      "edge at the end of the usable normal": 142
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 10.470763411061482,
+     "s_at_H_varying_max": 0.07200822630400383
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 30,
+     "unresolved_reasons": {
+      "non-positive momentum thickness": 18,
+      "under-resolved": 66,
+      "non-monotonic layer (merged wake or jet)": 6,
+      "edge not found at every tested level": 1,
+      "no edge": 37
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 16.6559226561791,
+     "s_at_H_varying_max": 0.6095113349992415
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a14.1_lust",
+   "aoa_deg": 14.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "lust",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 2.004131877878318,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 91,
+     "unresolved_reasons": {
+      "under-resolved": 38,
+      "non-positive momentum thickness": 150,
+      "integrals not stabilised with respect to the edge level": 12,
+      "non-monotonic layer (merged wake or jet)": 140,
+      "edge at the end of the usable normal": 56
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 9.356940887436414,
+     "s_at_H_varying_max": 0.2630396688313301
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 4,
+     "unresolved_reasons": {
+      "under-resolved": 102,
+      "edge at the end of the usable normal": 52
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.4203328812250893,
+     "s_at_H_varying_max": 0.465153185781188
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a14.1_luv",
+   "aoa_deg": 14.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "luv",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 2.2583751797347817,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 28,
+     "unresolved_reasons": {
+      "non-positive momentum thickness": 121,
+      "non-monotonic layer (merged wake or jet)": 107,
+      "edge at the end of the usable normal": 231
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 4.144902367915664,
+     "s_at_H_varying_max": 0.22687054668695356
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 30,
+     "unresolved_reasons": {
+      "under-resolved": 128
+     },
+     "aft_s0.90_0.97_resolved": 6,
+     "aft_H_varying_mean": 1.6334117749056924,
+     "aft_H_classic_mean": 1.6269403966379608,
+     "H_varying_max": 14.909816367192896,
+     "s_at_H_varying_max": 0.3425330105714978
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a15.1_cubic",
+   "aoa_deg": 15.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "cubic",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 2.13017000487255,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 9,
+     "unresolved_reasons": {
+      "under-resolved": 23,
+      "non-monotonic layer (merged wake or jet)": 31,
+      "non-positive momentum thickness": 181,
+      "edge at the end of the usable normal": 243
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 6.359492437323753,
+     "s_at_H_varying_max": 0.07200822630400383
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 40,
+     "unresolved_reasons": {
+      "under-resolved": 96,
+      "edge at the end of the usable normal": 22
+     },
+     "aft_s0.90_0.97_resolved": 7,
+     "aft_H_varying_mean": 1.3206632139283019,
+     "aft_H_classic_mean": 1.3371720342259652,
+     "H_varying_max": 2.2865843697093027,
+     "s_at_H_varying_max": 0.7503350706699574
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a15.1_lust",
+   "aoa_deg": 15.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "lust",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 1.868840777007306,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 27,
+     "unresolved_reasons": {
+      "under-resolved": 38,
+      "non-monotonic layer (merged wake or jet)": 108,
+      "non-positive momentum thickness": 170,
+      "edge at the end of the usable normal": 144
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 13.279200372079387,
+     "s_at_H_varying_max": 0.19871003443208535
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 41,
+     "unresolved_reasons": {
+      "non-positive momentum thickness": 11,
+      "under-resolved": 101,
+      "non-monotonic layer (merged wake or jet)": 5
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.6938313840138208,
+     "s_at_H_varying_max": 0.6794296101854975
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a15.1_luv",
+   "aoa_deg": 15.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "luv",
+   "source_label": "not_converged",
+   "role": "exploration",
+   "CL": 2.266615642014624,
+   "time": "20000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 3,
+     "unresolved_reasons": {
+      "non-positive momentum thickness": 125,
+      "edge at the end of the usable normal": 273,
+      "non-monotonic layer (merged wake or jet)": 86
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 2.2741295267313624,
+     "s_at_H_varying_max": 0.2751705831629544
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 17,
+     "unresolved_reasons": {
+      "under-resolved": 79,
+      "edge at the end of the usable normal": 54,
+      "non-monotonic layer (merged wake or jet)": 3,
+      "non-positive momentum thickness": 4,
+      "edge not found at every tested level": 1
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 4.103591940923055,
+     "s_at_H_varying_max": 0.32419169245941765
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a6_cubic",
+   "aoa_deg": 6,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "cubic",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.37244494209538,
+   "time": "4000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 353,
+     "unresolved_reasons": {
+      "under-resolved": 134
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 1.6162164090510505,
+     "aft_H_classic_mean": 1.6159957340795978,
+     "H_varying_max": 1.9317841818386785,
+     "s_at_H_varying_max": 0.24501963417648748
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 57,
+     "unresolved_reasons": {
+      "under-resolved": 101
+     },
+     "aft_s0.90_0.97_resolved": 12,
+     "aft_H_varying_mean": 1.5947024073622351,
+     "aft_H_classic_mean": 1.5995014827065273,
+     "H_varying_max": 1.8381770047108767,
+     "s_at_H_varying_max": 0.9929311843620439
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a6_lust",
+   "aoa_deg": 6,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "lust",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.334898992536732,
+   "time": "6000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 363,
+     "unresolved_reasons": {
+      "under-resolved": 124
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 1.684196824087222,
+     "aft_H_classic_mean": 1.6830472436978863,
+     "H_varying_max": 1.7625249977056017,
+     "s_at_H_varying_max": 0.9943351642911629
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 52,
+     "unresolved_reasons": {
+      "non-positive momentum thickness": 8,
+      "under-resolved": 98
+     },
+     "aft_s0.90_0.97_resolved": 12,
+     "aft_H_varying_mean": 1.7873172755436482,
+     "aft_H_classic_mean": 1.7860114220987136,
+     "H_varying_max": 2.191460352232484,
+     "s_at_H_varying_max": 0.9929311843620439
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p1_a6_luv",
+   "aoa_deg": 6,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +1 (nlr_m_d100_p1)",
+   "scheme": "luv",
+   "source_label": "converged",
+   "role": "exploration",
+   "CL": 2.369779044277752,
+   "time": "4000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 487,
+     "resolved": 426,
+     "unresolved_reasons": {
+      "under-resolved": 61
+     },
+     "aft_s0.90_0.97_resolved": 35,
+     "aft_H_varying_mean": 1.6952918259650651,
+     "aft_H_classic_mean": 1.694779371073095,
+     "H_varying_max": 1.767223258949108,
+     "s_at_H_varying_max": 0.9943351642911629
+    },
+    "flap": {
+     "stations": 158,
+     "resolved": 29,
+     "unresolved_reasons": {
+      "under-resolved": 110,
+      "non-monotonic layer (merged wake or jet)": 19
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.494330834603868,
+     "s_at_H_varying_max": 0.647628071626892
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p2_g0.20_a10_luv",
+   "aoa_deg": 10,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +2 (nlr_m_d100_p2_g0.20)",
+   "scheme": "luv",
+   "source_label": "converged",
+   "role": "transfer_reserved",
+   "CL": 2.787517967906124,
+   "time": "8000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 974,
+     "resolved": 920,
+     "unresolved_reasons": {
+      "under-resolved": 54
+     },
+     "aft_s0.90_0.97_resolved": 70,
+     "aft_H_varying_mean": 1.8441109062303305,
+     "aft_H_classic_mean": 1.8412503710787893,
+     "H_varying_max": 1.9354321172516697,
+     "s_at_H_varying_max": 0.9940401127132183
+    },
+    "flap": {
+     "stations": 315,
+     "resolved": 169,
+     "unresolved_reasons": {
+      "under-resolved": 144,
+      "non-monotonic layer (merged wake or jet)": 2
+     },
+     "aft_s0.90_0.97_resolved": 22,
+     "aft_H_varying_mean": 1.6924668157921063,
+     "aft_H_classic_mean": 1.697990554132597,
+     "H_varying_max": 2.042378565989233,
+     "s_at_H_varying_max": 0.9887349101348943
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p2_g0.20_a13.1_luv",
+   "aoa_deg": 13.1,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +2 (nlr_m_d100_p2_g0.20)",
+   "scheme": "luv",
+   "source_label": "converged",
+   "role": "transfer_reserved",
+   "CL": 3.052447995296514,
+   "time": "10000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 974,
+     "resolved": 924,
+     "unresolved_reasons": {
+      "under-resolved": 50
+     },
+     "aft_s0.90_0.97_resolved": 70,
+     "aft_H_varying_mean": 2.2015131081613717,
+     "aft_H_classic_mean": 2.1970715209856717,
+     "H_varying_max": 2.3251218375005283,
+     "s_at_H_varying_max": 0.9940401127132183
+    },
+    "flap": {
+     "stations": 315,
+     "resolved": 109,
+     "unresolved_reasons": {
+      "under-resolved": 141,
+      "integrals not stabilised with respect to the edge level": 17,
+      "non-monotonic layer (merged wake or jet)": 48
+     },
+     "aft_s0.90_0.97_resolved": 0,
+     "aft_H_varying_mean": null,
+     "aft_H_classic_mean": null,
+     "H_varying_max": 1.520166396729664,
+     "s_at_H_varying_max": 0.4085879537001157
+    }
+   }
+  },
+  {
+   "family": "nlr7301",
+   "case": "nlr_nlr_m_d100_p2_g0.20_a6_luv",
+   "aoa_deg": 6,
+   "model": "native simpleFoam, standard SA",
+   "mesh": "Mantle +2 (nlr_m_d100_p2_g0.20)",
+   "scheme": "luv",
+   "source_label": "converged",
+   "role": "transfer_reserved",
+   "CL": 2.345477427471386,
+   "time": "6000",
+   "snapshot": true,
+   "patches": {
+    "main": {
+     "stations": 974,
+     "resolved": 914,
+     "unresolved_reasons": {
+      "under-resolved": 60
+     },
+     "aft_s0.90_0.97_resolved": 70,
+     "aft_H_varying_mean": 1.6603741179539673,
+     "aft_H_classic_mean": 1.6590228331269818,
+     "H_varying_max": 1.728576488989832,
+     "s_at_H_varying_max": 0.9940401127132183
+    },
+    "flap": {
+     "stations": 315,
+     "resolved": 168,
+     "unresolved_reasons": {
+      "under-resolved": 146,
+      "integrals not stabilised with respect to the edge level": 1
+     },
+     "aft_s0.90_0.97_resolved": 22,
+     "aft_H_varying_mean": 1.7529391389940494,
+     "aft_H_classic_mean": 1.7579672055716598,
+     "H_varying_max": 2.192901230424822,
+     "s_at_H_varying_max": 0.9912577649402283
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+ "schema_version": 1,
+ "name": "baseline calibration polar for the Cf-margin caps",
+ "frozen": "2026-12-08, before launch",
+ "image": {
+  "tag": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh-cfmargin-20261208",
+  "id": "sha256:58f9c4090743f977f0d77ce6de05af6fb21675e226fbbb885f4890b2354789db"
+ },
+ "base_state": {
+  "source_case": "/home/jony/dafoamRuns/codex_stall_capture_20261208T133421Z/case",
+  "time": "8699",
+  "aoa_deg": 10.5,
+  "mesh": "Mantle +1 (m_d100_p1), fixed connectivity, IDWarp rotations off",
+  "model": "DASimpleFoam, SpalartAllmarasFv3, bounded Gauss linearUpwindV grad(U)"
+ },
+ "seed": "every incidence starts from the converged 10.5 deg base fields, as an optimizer step would",
+ "environment": {
+  "FLOW_MODEL": "incompressible",
+  "BASELINE_AOA": "10.5",
+  "PRIMAL_STOP_POLICY": "residual",
+  "PRIMAL_MIN_RES_TOL": "1e-8",
+  "ENABLE_STALL_SLOPE_CONSTRAINT": "0",
+  "ENABLE_SEPARATION_CONSTRAINT": "1",
+  "SEPARATION_MEASURE_MODE": "separatedAreaFraction",
+  "SEPARATION_TAU_REF": "1",
+  "SEPARATION_SOFTPLUS_BETA": "10",
+  "IDWARP_USE_ROTATIONS": "0",
+  "PROFILE_FAIRNESS_REFERENCE_DIR": "reference/analytic_cad",
+  "ENABLE_CF_MARGIN_RESPONSE": "1",
+  "CF_MARGIN_THRESHOLD": "0.001",
+  "CF_MARGIN_WIDTH": "0.0003",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MALLOC_ARENA_MAX": "2",
+  "HOME": "/home/dafoamuser"
+ },
+ "primal": {
+  "residual_target": 1e-08,
+  "iteration_cap": 8000,
+  "timeout_s_per_solve": 7200,
+  "mpi_ranks": 8,
+  "rule": "an incidence that does not converge is recorded as failed; it is not a physical stall label"
+ },
+ "adjoint": {
+  "timeout_s_total": 0
+ },
+ "budget": {
+  "primal_solves": 7,
+  "adjoint_right_hand_sides": 0,
+  "deadline_s": 36000,
+  "cpus": 8,
+  "memory": "16g",
+  "swap": "none"
+ },
+ "jobs": [
+  {
+   "id": "aoa_10",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "baseline polar point from the seed",
+   "legs": [
+    {
+     "label": "aoa_10",
+     "increments": {
+      "patchV": [
+       0.0,
+       -0.5
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_10.5",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "baseline polar point from the seed",
+   "legs": [
+    {
+     "label": "aoa_10.5",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_10.75",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "baseline polar point from the seed",
+   "legs": [
+    {
+     "label": "aoa_10.75",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.25
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_11",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "baseline polar point from the seed",
+   "legs": [
+    {
+     "label": "aoa_11",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.5
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_11.25",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "baseline polar point from the seed",
+   "legs": [
+    {
+     "label": "aoa_11.25",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.75
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_11.5",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "baseline polar point from the seed",
+   "legs": [
+    {
+     "label": "aoa_11.5",
+     "increments": {
+      "patchV": [
+       0.0,
+       1.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_12",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "baseline polar point from the seed",
+   "legs": [
+    {
+     "label": "aoa_12",
+     "increments": {
+      "patchV": [
+       0.0,
+       1.5
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  }
+ ]
+}

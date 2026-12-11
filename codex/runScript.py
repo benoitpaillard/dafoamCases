@@ -116,6 +116,7 @@ parser.add_argument(
         "solver_input_check",
         "derivative_point",
         "derivative_totals",
+        "function_values",
     ),
     default="run_driver",
 )
@@ -260,6 +261,65 @@ OPT_MAIN_SEPARATION_LIMIT = float(
 )
 OPT_FLAP_SEPARATION_LIMIT = float(
     os.environ.get("OPT_FLAP_SEPARATION_LIMIT", FLAP_SEPARATION_LIMIT)
+)
+# Optional low-friction responses (Cf-margin study, December 2026): the same
+# native function in measureMode=cfMargin. Disabled by default; the historical
+# mainSeparation/flapSeparation witnesses are unchanged. Threshold and width
+# have no default on purpose: they are part of the definition under study.
+ENABLE_CF_MARGIN_RESPONSE = os.environ.get("ENABLE_CF_MARGIN_RESPONSE", "0") == "1"
+CF_MARGIN_OPTIONS = None
+if ENABLE_CF_MARGIN_RESPONSE:
+    CF_MARGIN_OPTIONS = {
+        "threshold": float(os.environ["CF_MARGIN_THRESHOLD"]),
+        "width": float(os.environ["CF_MARGIN_WIDTH"]),
+        "direction_mode": os.environ.get("CF_MARGIN_DIRECTION", "geometricTangent").strip(),
+        "chordwise_mask": os.environ.get("CF_MARGIN_CHORDWISE_MASK", "none").strip(),
+        # Solver units: U0^2/2 for the kinematic incompressible stress,
+        # rho U0^2/2 for the compressible one. U0 is fixed in this study; a
+        # varying speed would have to differentiate this normalisation.
+        "reference_pressure_solver": 0.5 * SOLVER_DENSITY * U0**2,
+    }
+    if not (
+        np.isfinite(CF_MARGIN_OPTIONS["threshold"])
+        and np.isfinite(CF_MARGIN_OPTIONS["width"])
+        and CF_MARGIN_OPTIONS["threshold"] >= 0.0
+        and CF_MARGIN_OPTIONS["width"] > 0.0
+    ):
+        raise ValueError("CF_MARGIN_THRESHOLD must be finite and >= 0, CF_MARGIN_WIDTH finite and > 0")
+    if CF_MARGIN_OPTIONS["direction_mode"] not in {"parallelToFlow", "geometricTangent"}:
+        raise ValueError("CF_MARGIN_DIRECTION must be parallelToFlow or geometricTangent")
+    if CF_MARGIN_OPTIONS["chordwise_mask"] not in {"none", "smoothWindow"}:
+        raise ValueError("CF_MARGIN_CHORDWISE_MASK must be none or smoothWindow")
+    if CF_MARGIN_OPTIONS["chordwise_mask"] == "smoothWindow":
+        CF_MARGIN_OPTIONS["window_start"] = float(os.environ["CF_MARGIN_WINDOW_START"])
+        CF_MARGIN_OPTIONS["window_width"] = float(os.environ["CF_MARGIN_WINDOW_WIDTH"])
+        if "CF_MARGIN_WINDOW_END" in os.environ:
+            CF_MARGIN_OPTIONS["window_end"] = float(os.environ["CF_MARGIN_WINDOW_END"])
+        if not (
+            np.isfinite(CF_MARGIN_OPTIONS["window_start"])
+            and np.isfinite(CF_MARGIN_OPTIONS["window_width"])
+            and CF_MARGIN_OPTIONS["window_width"] > 0.0
+            and np.isfinite(CF_MARGIN_OPTIONS.get("window_end", 0.0))
+        ):
+            raise ValueError("CF_MARGIN_WINDOW_START/END must be finite and CF_MARGIN_WINDOW_WIDTH > 0")
+# Low-friction constraint for stall-limited lift optimization: the two Cf-margin
+# responses bounded by caps calibrated on a baseline polar. Caps have no default.
+ENABLE_CF_MARGIN_CONSTRAINT = os.environ.get("ENABLE_CF_MARGIN_CONSTRAINT", "0") == "1"
+CF_MARGIN_CAPS = None
+if ENABLE_CF_MARGIN_CONSTRAINT:
+    if not ENABLE_CF_MARGIN_RESPONSE:
+        raise ValueError("ENABLE_CF_MARGIN_CONSTRAINT=1 requires ENABLE_CF_MARGIN_RESPONSE=1")
+    CF_MARGIN_CAPS = {
+        "main": float(os.environ["CF_MARGIN_MAIN_CAP"]),
+        "flap": float(os.environ["CF_MARGIN_FLAP_CAP"]),
+    }
+    if not all(np.isfinite(value) and 0.0 < value < 1.0 for value in CF_MARGIN_CAPS.values()):
+        raise ValueError("CF_MARGIN_MAIN_CAP and CF_MARGIN_FLAP_CAP must lie in (0, 1)")
+# The historical reversed-shear witnesses can stay as recorded functions without
+# being optimizer constraints (no adjoint right-hand side spent on them).
+ENABLE_SEPARATION_OPT_CONSTRAINT = (
+    ENABLE_SEPARATION_CONSTRAINT
+    and os.environ.get("ENABLE_SEPARATION_OPT_CONSTRAINT", "1") == "1"
 )
 THICKNESS_RATIO_MIN = float(os.environ.get("THICKNESS_RATIO_MIN", 0.60))
 THICKNESS_RATIO_MAX = float(os.environ.get("THICKNESS_RATIO_MAX", 1.80))
@@ -576,6 +636,29 @@ if ENABLE_SEPARATION_CONSTRAINT:
         "patches": ["flap"],
     }
 
+if ENABLE_CF_MARGIN_RESPONSE:
+    common_cf_margin_options = {
+        "type": "wallShearStressSoftplus",
+        "source": "patchToFace",
+        "directionMode": CF_MARGIN_OPTIONS["direction_mode"],
+        "patchVelocityInputName": "patchV",
+        "surfaceMode": "suction",
+        "sideSharpness": 20.0,
+        "measureMode": "cfMargin",
+        "CfThreshold": CF_MARGIN_OPTIONS["threshold"],
+        "CfWidth": CF_MARGIN_OPTIONS["width"],
+        "CfReferencePressure": CF_MARGIN_OPTIONS["reference_pressure_solver"],
+        "chordwiseMask": CF_MARGIN_OPTIONS["chordwise_mask"],
+        "scale": 1.0,
+    }
+    if CF_MARGIN_OPTIONS["chordwise_mask"] == "smoothWindow":
+        common_cf_margin_options["chordWindowStart"] = CF_MARGIN_OPTIONS["window_start"]
+        common_cf_margin_options["chordWindowWidth"] = CF_MARGIN_OPTIONS["window_width"]
+        if "window_end" in CF_MARGIN_OPTIONS:
+            common_cf_margin_options["chordWindowEnd"] = CF_MARGIN_OPTIONS["window_end"]
+    da_options["function"]["mainCfMargin"] = {**common_cf_margin_options, "patches": ["main"]}
+    da_options["function"]["flapCfMargin"] = {**common_cf_margin_options, "patches": ["flap"]}
+
 # IDWarp's warp derivative omits the rotation term: with useRotations=True it disagrees with finite
 # differences of the warp by 150-1400% and moves the mesh up to ~10x the surface motion (November 11, 2026
 # chain check); with False it is exact. Default off after the no-CFD audit (44 trust-window designs pass
@@ -764,6 +847,7 @@ class Top(Multipoint):
     def setup(self):
         builder = DAFoamBuilder(da_options, mesh_options, scenario="aerodynamic")
         builder.initialize(self.comm)
+        self.aero_builder = builder
         builder.DASolver.solver = _ContiguousCythonBoundary(
             builder.DASolver.solver, "solver"
         )
@@ -1021,7 +1105,20 @@ class Top(Multipoint):
         self.add_constraint(
             "high_lift.aero_post.nonOrtho", upper=MESH_NONORTHO_MAX, scaler=0.02
         )
-        if ENABLE_SEPARATION_CONSTRAINT:
+        if ENABLE_CF_MARGIN_CONSTRAINT:
+            # Smoothed low-friction area fraction of each element, kept below
+            # the value calibrated on the baseline polar.
+            self.add_constraint(
+                "high_lift.aero_post.mainCfMargin",
+                upper=CF_MARGIN_CAPS["main"],
+                scaler=1.0 / CF_MARGIN_CAPS["main"],
+            )
+            self.add_constraint(
+                "high_lift.aero_post.flapCfMargin",
+                upper=CF_MARGIN_CAPS["flap"],
+                scaler=1.0 / CF_MARGIN_CAPS["flap"],
+            )
+        if ENABLE_SEPARATION_OPT_CONSTRAINT:
             # Broad catastrophic-separation guard. Fresh-mesh strict primal
             # and adjoint restartability remain authoritative.
             self.add_constraint(
@@ -1124,6 +1221,42 @@ if os.environ.get("WRITE_N2", "0") == "1":
 if args.task == "setup_only":
     if MPI.COMM_WORLD.rank == 0:
         print("DAFoam/MPhys model setup completed successfully.")
+elif args.task == "function_values":
+    # Evaluate every DAFoam function on the fields and mesh read from disk,
+    # in the original and in the ADR library. No primal solution, no adjoint:
+    # used to compare binaries and the offline reconstruction on frozen states.
+    frozen_solver = problem.model.aero_builder.get_solver()
+    frozen_patch_velocity = np.array([U0, AOA0], dtype=float)
+    for frozen_library in (frozen_solver.solver, frozen_solver.solverAD):
+        frozen_library.setSolverInput("patchV", "patchVelocity", 2, frozen_patch_velocity, np.zeros(2))
+        # DAFoam resets boundary conditions (primalBC, wall-function nut) at
+        # initialisation: make boundary values and intermediate variables
+        # consistent with the states read from disk, as the adjoint does.
+        frozen_library.updateStateBoundaryConditions()
+    frozen_values = {
+        name: {
+            "original": float(frozen_solver.solver.calcFunction(name)),
+            "ADR": float(frozen_solver.solverAD.calcFunction(name)),
+        }
+        for name in da_options["function"]
+    }
+    if MPI.COMM_WORLD.rank == 0:
+        frozen_report = {
+            "task": "function_values",
+            "no_primal": True,
+            "aoa_deg": AOA0,
+            "U0": U0,
+            "mpi_ranks": MPI.COMM_WORLD.size,
+            "flow_model": FLOW_PROVENANCE,
+            "functions": {name: dict(options) for name, options in da_options["function"].items()},
+            "values": frozen_values,
+            "cf_margin_options": CF_MARGIN_OPTIONS,
+        }
+        Path("logs").mkdir(exist_ok=True)
+        Path(os.environ.get("FUNCTION_VALUES_OUTPUT", "logs/function_values.json")).write_text(
+            json.dumps(frozen_report, indent=2) + "\n"
+        )
+        print(json.dumps(frozen_values, indent=2))
 elif args.task == "geometry_only":
     # Evaluate the FFD and GeoGrad constraint without a primal CFD solution.
     problem.final_setup()
@@ -1169,6 +1302,10 @@ elif args.task == "run_driver":
             "optimizer_flap_separation_limit": OPT_FLAP_SEPARATION_LIMIT,
             "separation_measure_mode": SEPARATION_MEASURE_MODE,
             "stall_slope_constraint": ENABLE_STALL_SLOPE_CONSTRAINT,
+            "separation_optimizer_constraint": ENABLE_SEPARATION_OPT_CONSTRAINT,
+            "cf_margin_constraint": ENABLE_CF_MARGIN_CONSTRAINT,
+            "cf_margin_caps": CF_MARGIN_CAPS,
+            "cf_margin_options": CF_MARGIN_OPTIONS,
             "skewness_constraint": ENABLE_SKEWNESS_CONSTRAINT,
             "idwarp_use_rotations": IDWARP_USE_ROTATIONS,
             "stall_probe_delta_deg": STALL_PROBE_DELTA_DEG,
@@ -1267,6 +1404,18 @@ elif args.task in {"run_model", "run_primary"}:
                     "separation_measure_mode": SEPARATION_MEASURE_MODE,
                 }
             )
+        if ENABLE_CF_MARGIN_RESPONSE:
+            result.update(
+                {
+                    "main_cf_margin": float(
+                        np.ravel(problem.get_val("high_lift.aero_post.mainCfMargin"))[0]
+                    ),
+                    "flap_cf_margin": float(
+                        np.ravel(problem.get_val("high_lift.aero_post.flapCfMargin"))[0]
+                    ),
+                    "cf_margin_options": CF_MARGIN_OPTIONS,
+                }
+            )
         Path("logs").mkdir(exist_ok=True)
         result_path = (
             Path("logs/primary_state.json")
@@ -1334,6 +1483,7 @@ elif args.task in {"derivative_point", "derivative_totals"}:
             "GEOGRAD_SLOT_KS_MAX": GEOGRAD_SLOT_KS_MAX,
             "flap_axis_point_m": list(flap_point(0.015)),
             "profile_fairness_reference_dir": str(PROFILE_FAIRNESS_REFERENCE_DIR),
+            "cf_margin_options": CF_MARGIN_OPTIONS,
         },
         "legs": [],
     }
@@ -1347,16 +1497,36 @@ elif args.task in {"derivative_point", "derivative_totals"}:
             problem.run_model()
         except om.AnalysisError as error:
             derivative_record["analysis_error"] = str(error) or "AnalysisError"
-        derivative_record.update(derivative_tools.collect_point(problem))
+        derivative_record.update(
+            derivative_tools.collect_point(
+                problem,
+                extra_values=(
+                    ("high_lift.aero_post.mainCfMargin", "high_lift.aero_post.flapCfMargin")
+                    if ENABLE_CF_MARGIN_RESPONSE
+                    else ()
+                ),
+            )
+        )
         derivative_report["legs"].append(derivative_record)
         if derivative_record["analysis_error"]:
             break  # never start a later leg from a failed state
     if args.task == "derivative_totals" and not any(
         leg["analysis_error"] for leg in derivative_report["legs"]
     ):
-        derivative_report["totals"] = derivative_tools.plain_totals(
-            problem.compute_totals(return_format="dict", driver_scaling=False)
-        )
+        # Study-only: DERIVATIVE_TOTALS_OF restricts the adjoint right-hand sides to the listed
+        # outputs (bounded pilots); without it the complete optimizer Jacobian is computed.
+        derivative_only_of = [
+            name.strip() for name in os.environ.get("DERIVATIVE_TOTALS_OF", "").split(",") if name.strip()
+        ]
+        if derivative_only_of:
+            derivative_report["totals"] = derivative_tools.plain_totals(
+                problem.compute_totals(of=derivative_only_of, return_format="dict", driver_scaling=False)
+            )
+            derivative_report["totals_only_of"] = derivative_only_of
+        else:
+            derivative_report["totals"] = derivative_tools.plain_totals(
+                problem.compute_totals(return_format="dict", driver_scaling=False)
+            )
         derivative_report["totals_driver_scaling"] = False
         # Study-only: adjoints of outputs that are not driver responses (e.g. high_lift.aero_post.CD,
         # to tell a CL-specific force-partial error from a general one), same design variables.

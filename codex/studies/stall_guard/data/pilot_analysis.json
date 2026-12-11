@@ -1,0 +1,2918 @@
+{
+ "missing_jobs": [],
+ "rows": [
+  {
+   "response": "high_lift.aero_post.mainCfMargin",
+   "direction": "main10",
+   "unit": "m (FFD control-point displacement)",
+   "fd": [
+    {
+     "h": 0.00075,
+     "D": -2.6070454044982982
+    },
+    {
+     "h": 0.0015,
+     "D": -2.6014374719870124
+    },
+    {
+     "h": 0.003,
+     "D": -2.6013056548764313
+    }
+   ],
+   "adjoint": -2.6070526671328302,
+   "status": "inconclusive",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": -2.6070526671328302,
+    "u_R": 2.2729398932441747e-07,
+    "levels": [
+     {
+      "h": 0.00075,
+      "fd": -2.6070454044982982,
+      "u_noise": 0.0002142948282323178,
+      "e_trunc": null,
+      "u_D": 0.0002142948282323178,
+      "meaningful": true,
+      "abs_difference": 7.262634531990386e-06,
+      "truncation_available": false,
+      "noise_to_signal": 8.219834908228492e-05,
+      "e_rel": 2.7857721693144095e-06,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.0015,
+      "fd": -2.6014374719870124,
+      "u_noise": 0.0001071474141161589,
+      "e_trunc": 0.0074772433483811795,
+      "u_D": 0.007478011009570819,
+      "meaningful": true,
+      "abs_difference": 0.005615195145817875,
+      "truncation_available": true,
+      "noise_to_signal": 4.118777224897828e-05,
+      "e_rel": 0.0021584970641362043,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.003,
+      "fd": -2.6013056548764313,
+      "u_noise": 5.357370705807945e-05,
+      "e_trunc": 0.0001757561474414378,
+      "u_D": 0.00018373993972841434,
+      "meaningful": true,
+      "abs_difference": 0.005747012256398953,
+      "truncation_available": true,
+      "noise_to_signal": 2.0594929687578115e-05,
+      "e_rel": 0.002209279884363282,
+      "above_target": false,
+      "status": "verified"
+     }
+    ],
+    "taylor": {
+     "floor": 9.6432672704543e-07,
+     "points": [
+      {
+       "h": 0.00075,
+       "remainder": 2.0769259634138316e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.00075,
+       "remainder": 2.0758365682340373e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.0015,
+       "remainder": 7.375684263091938e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.0015,
+       "remainder": 5.6911257193465944e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.003,
+       "remainder": 0.00014102705704653953,
+       "resolved": true
+      },
+      {
+       "h": -0.003,
+       "remainder": 0.00010654498350814653,
+       "resolved": true
+      }
+     ],
+     "order": 1.2807870462693074,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "inconclusive",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.005747012256398953
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapCfMargin",
+   "direction": "main10",
+   "unit": "m (FFD control-point displacement)",
+   "fd": [
+    {
+     "h": 0.00075,
+     "D": 1.3191274974331026
+    },
+    {
+     "h": 0.0015,
+     "D": 1.3151579427964366
+    },
+    {
+     "h": 0.003,
+     "D": 1.3215551420976326
+    }
+   ],
+   "adjoint": 1.31697558958184,
+   "status": "inconclusive",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 1.31697558958184,
+    "u_R": 2.146414637659022e-07,
+    "levels": [
+     {
+      "h": 0.00075,
+      "fd": 1.3191274974331026,
+      "u_noise": 0.00020236591273690145,
+      "e_trunc": null,
+      "u_D": 0.00020236591273690145,
+      "meaningful": true,
+      "abs_difference": 0.0021519078512626244,
+      "truncation_available": false,
+      "noise_to_signal": 0.00015340891091322588,
+      "e_rel": 0.0016313114960078033,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.0015,
+      "fd": 1.3151579427964366,
+      "u_noise": 0.00010118295636845072,
+      "e_trunc": 0.005292739515554719,
+      "u_D": 0.005293706600310775,
+      "meaningful": true,
+      "abs_difference": 0.001817646785403415,
+      "truncation_available": true,
+      "noise_to_signal": 7.693597329709627e-05,
+      "e_rel": 0.0013820749023790483,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.003,
+      "fd": 1.3215551420976326,
+      "u_noise": 5.059147818422536e-05,
+      "e_trunc": 0.008529599068261302,
+      "u_D": 0.008529749103165282,
+      "meaningful": true,
+      "abs_difference": 0.004579552515792562,
+      "truncation_available": true,
+      "noise_to_signal": 3.8281776198853315e-05,
+      "e_rel": 0.0034652753940510477,
+      "above_target": false,
+      "status": "verified"
+     }
+    ],
+    "taylor": {
+     "floor": 9.106466073160566e-07,
+     "points": [
+      {
+       "h": 0.00075,
+       "remainder": 4.020160278499002e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.00075,
+       "remainder": 7.922985016050547e-07,
+       "resolved": false
+      },
+      {
+       "h": 0.0015,
+       "remainder": 1.3244260805570212e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.0015,
+       "remainder": 1.8697201161780187e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.003,
+       "remainder": 0.00016201016995333242,
+       "resolved": true
+      },
+      {
+       "h": -0.003,
+       "remainder": 0.00013453285485857686,
+       "resolved": true
+      }
+     ],
+     "order": 2.689389802802535,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "inconclusive",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.004579552515792562
+   }
+  },
+  {
+   "response": "high_lift.aero_post.mainSeparation",
+   "direction": "main10",
+   "unit": "m (FFD control-point displacement)",
+   "fd": [
+    {
+     "h": 0.00075,
+     "D": -1.6033440070224076
+    },
+    {
+     "h": 0.0015,
+     "D": -1.5978694093111516
+    },
+    {
+     "h": 0.003,
+     "D": -1.6096458727610403
+    }
+   ],
+   "adjoint": -1.601497284678879,
+   "status": "verified",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": -1.601497284678879,
+    "u_R": 2.5600106248746535e-07,
+    "levels": [
+     {
+      "h": 0.00075,
+      "fd": -1.6033440070224076,
+      "u_noise": 0.00024136011636779713,
+      "e_trunc": null,
+      "u_D": 0.00024136011636779713,
+      "meaningful": true,
+      "abs_difference": 0.0018467223435285618,
+      "truncation_available": false,
+      "noise_to_signal": 0.00015053545297245995,
+      "e_rel": 0.0011517942097517397,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.0015,
+      "fd": -1.5978694093111516,
+      "u_noise": 0.00012068005818389857,
+      "e_trunc": 0.0072994636150080314,
+      "u_D": 0.007300461132234688,
+      "meaningful": true,
+      "abs_difference": 0.0036278753677274622,
+      "truncation_available": true,
+      "noise_to_signal": 7.552560771278817e-05,
+      "e_rel": 0.0022704454735706188,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.003,
+      "fd": -1.6096458727610403,
+      "u_noise": 6.034002909194928e-05,
+      "e_trunc": 0.01570195126651826,
+      "u_D": 0.01570206720451881,
+      "meaningful": true,
+      "abs_difference": 0.008148588082161234,
+      "truncation_available": true,
+      "noise_to_signal": 3.7486524280304886e-05,
+      "e_rel": 0.005062348321487562,
+      "above_target": false,
+      "status": "verified"
+     }
+    ],
+    "taylor": {
+     "floor": 1.0861205236550871e-06,
+     "points": [
+      {
+       "h": 0.00075,
+       "remainder": 4.988124326987028e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.00075,
+       "remainder": 5.265132678516308e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.0015,
+       "remainder": 0.00018536301686026234,
+       "resolved": true
+      },
+      {
+       "h": -0.0015,
+       "remainder": 0.00017447939075707943,
+       "resolved": true
+      },
+      {
+       "h": 0.003,
+       "remainder": 0.0005071073653462772,
+       "resolved": true
+      },
+      {
+       "h": -0.003,
+       "remainder": 0.0005559988938392442,
+       "resolved": true
+      }
+     ],
+     "order": 1.686565530005677,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "verified",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.008148588082161234
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapSeparation",
+   "direction": "main10",
+   "unit": "m (FFD control-point displacement)",
+   "fd": [
+    {
+     "h": 0.00075,
+     "D": 0.004539391012655866
+    },
+    {
+     "h": 0.0015,
+     "D": 0.004565721070941738
+    },
+    {
+     "h": 0.003,
+     "D": 0.004810249806558887
+    }
+   ],
+   "adjoint": 0.004515132044985194,
+   "status": "verified",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.004515132044985194,
+    "u_R": 8.070537168246295e-10,
+    "levels": [
+     {
+      "h": 0.00075,
+      "fd": 0.004539391012655866,
+      "u_noise": 7.608975412646709e-07,
+      "e_trunc": null,
+      "u_D": 7.608975412646709e-07,
+      "meaningful": true,
+      "abs_difference": 2.4258967670671983e-05,
+      "truncation_available": false,
+      "noise_to_signal": 0.00016762106175548241,
+      "e_rel": 0.005344101797584246,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.0015,
+      "fd": 0.004565721070941738,
+      "u_noise": 3.8044877063233543e-07,
+      "e_trunc": 3.5106744381162056e-05,
+      "u_D": 3.510880576595179e-05,
+      "meaningful": true,
+      "abs_difference": 5.058902595654353e-05,
+      "truncation_available": true,
+      "noise_to_signal": 8.332720390075495e-05,
+      "e_rel": 0.011080183211040727,
+      "above_target": true,
+      "status": "verified"
+     },
+     {
+      "h": 0.003,
+      "fd": 0.004810249806558887,
+      "u_noise": 1.9022438531616772e-07,
+      "e_trunc": 0.00032603831415619944,
+      "u_D": 0.00032603836964862487,
+      "meaningful": true,
+      "abs_difference": 0.0002951177615736931,
+      "truncation_available": true,
+      "noise_to_signal": 3.954563545884714e-05,
+      "e_rel": 0.06135185768757648,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 3.4240389356910192e-09,
+     "points": [
+      {
+       "h": 0.00075,
+       "remainder": 2.3377470259973968e-07,
+       "resolved": true
+      },
+      {
+       "h": -0.00075,
+       "remainder": 1.973862510937316e-07,
+       "resolved": true
+      },
+      {
+       "h": 0.0015,
+       "remainder": 9.76678268002386e-07,
+       "resolved": true
+      },
+      {
+       "h": -0.0015,
+       "remainder": 8.249111901327543e-07,
+       "resolved": true
+      },
+      {
+       "h": 0.003,
+       "remainder": 5.0145896129682665e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.003,
+       "remainder": 3.243883043526109e-06,
+       "resolved": true
+      }
+     ],
+     "order": 2.115392327307935,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "verified",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.0002951177615736931
+   }
+  },
+  {
+   "response": "high_lift.aero_post.CL",
+   "direction": "main10",
+   "unit": "m (FFD control-point displacement)",
+   "fd": [
+    {
+     "h": 0.00075,
+     "D": 1.1675062508128182
+    },
+    {
+     "h": 0.0015,
+     "D": 1.1341925836944415
+    },
+    {
+     "h": 0.003,
+     "D": 1.1667039176518716
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  },
+  {
+   "response": "high_lift.aero_post.CD",
+   "direction": "main10",
+   "unit": "m (FFD control-point displacement)",
+   "fd": [
+    {
+     "h": 0.00075,
+     "D": -0.1598743555316362
+    },
+    {
+     "h": 0.0015,
+     "D": -0.15813098761403854
+    },
+    {
+     "h": 0.003,
+     "D": -0.16059383121745188
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  },
+  {
+   "response": "high_lift.aero_post.mainCfMargin",
+   "direction": "aoa",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.05,
+     "D": 0.03966203030842663
+    },
+    {
+     "h": 0.1,
+     "D": 0.03893169323074423
+    },
+    {
+     "h": 0.2,
+     "D": 0.03768397747940619
+    }
+   ],
+   "adjoint": 0.03980770782274765,
+   "status": "inconclusive",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.03980770782274765,
+    "u_R": 2.2729398932441747e-07,
+    "levels": [
+     {
+      "h": 0.05,
+      "fd": 0.03966203030842663,
+      "u_noise": 3.214422423484767e-06,
+      "e_trunc": null,
+      "u_D": 3.214422423484767e-06,
+      "meaningful": true,
+      "abs_difference": 0.0001456775143210201,
+      "truncation_available": false,
+      "noise_to_signal": 8.104533223559732e-05,
+      "e_rel": 0.003672971685720015,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.1,
+      "fd": 0.03893169323074423,
+      "u_noise": 1.6072112117423835e-06,
+      "e_trunc": 0.0009737827702431996,
+      "u_D": 0.000973784096579113,
+      "meaningful": true,
+      "abs_difference": 0.0008760145920034199,
+      "truncation_available": true,
+      "noise_to_signal": 4.128284896874647e-05,
+      "e_rel": 0.02250132268358762,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.2,
+      "fd": 0.03768397747940619,
+      "u_noise": 8.036056058711917e-07,
+      "e_trunc": 0.0016636210017840583,
+      "u_D": 0.0016636211958733164,
+      "meaningful": true,
+      "abs_difference": 0.0021237303433414637,
+      "truncation_available": true,
+      "noise_to_signal": 2.1324861642069283e-05,
+      "e_rel": 0.05635632131725095,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 9.6432672704543e-07,
+     "points": [
+      {
+       "h": 0.05,
+       "remainder": 1.9924449107228993e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.05,
+       "remainder": 3.449220053933135e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.1,
+       "remainder": 8.232949087238865e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.1,
+       "remainder": 9.287342752829601e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.2,
+       "remainder": 0.000395717136212944,
+       "resolved": true
+      },
+      {
+       "h": -0.2,
+       "remainder": 0.00045377500112364286,
+       "resolved": true
+      }
+     ],
+     "order": 2.0073732135996702,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "inconclusive",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.0021237303433414637
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapCfMargin",
+   "direction": "aoa",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.05,
+     "D": -0.025728204410099403
+    },
+    {
+     "h": 0.1,
+     "D": -0.025788186699734882
+    },
+    {
+     "h": 0.2,
+     "D": -0.02552663844726452
+    }
+   ],
+   "adjoint": -0.025743151201440845,
+   "status": "inconclusive",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": -0.025743151201440845,
+    "u_R": 2.146414637659022e-07,
+    "levels": [
+     {
+      "h": 0.05,
+      "fd": -0.025728204410099403,
+      "u_noise": 3.0354886910535216e-06,
+      "e_trunc": null,
+      "u_D": 3.0354886910535216e-06,
+      "meaningful": true,
+      "abs_difference": 1.4946791341442084e-05,
+      "truncation_available": false,
+      "noise_to_signal": 0.0001179829203262224,
+      "e_rel": 0.0005809496497771465,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.1,
+      "fd": -0.025788186699734882,
+      "u_noise": 1.5177443455267608e-06,
+      "e_trunc": 7.997638618063851e-05,
+      "u_D": 7.99907863095057e-05,
+      "meaningful": true,
+      "abs_difference": 4.50354982940368e-05,
+      "truncation_available": true,
+      "noise_to_signal": 5.8854248388947956e-05,
+      "e_rel": 0.001746361573165584,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.2,
+      "fd": -0.02552663844726452,
+      "u_noise": 7.588721727633804e-07,
+      "e_trunc": 0.00034873100329381457,
+      "u_D": 0.0003487318289822211,
+      "meaningful": true,
+      "abs_difference": 0.00021651275417632412,
+      "truncation_available": true,
+      "noise_to_signal": 2.972863717763443e-05,
+      "e_rel": 0.00848183573499573,
+      "above_target": false,
+      "status": "verified"
+     }
+    ],
+    "taylor": {
+     "floor": 9.106466073160566e-07,
+     "points": [
+      {
+       "h": 0.05,
+       "remainder": 7.651859435281634e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.05,
+       "remainder": 6.157180301137426e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.1,
+       "remainder": 9.401926036398285e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.1,
+       "remainder": 0.00010302636002279021,
+       "resolved": true
+      },
+      {
+       "h": 0.2,
+       "remainder": 0.00037141234858972805,
+       "resolved": true
+      },
+      {
+       "h": -0.2,
+       "remainder": 0.0002848072469191984,
+       "resolved": true
+      }
+     ],
+     "order": 2.7831599576674004,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "inconclusive",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.00021651275417632412
+   }
+  },
+  {
+   "response": "high_lift.aero_post.mainSeparation",
+   "direction": "aoa",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.05,
+     "D": 0.04622629599956497
+    },
+    {
+     "h": 0.1,
+     "D": 0.04503733181266088
+    },
+    {
+     "h": 0.2,
+     "D": 0.042836476751697605
+    }
+   ],
+   "adjoint": 0.04651849385113766,
+   "status": "inconclusive",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.04651849385113766,
+    "u_R": 2.5600106248746535e-07,
+    "levels": [
+     {
+      "h": 0.05,
+      "fd": 0.04622629599956497,
+      "u_noise": 3.620401745516957e-06,
+      "e_trunc": null,
+      "u_D": 3.620401745516957e-06,
+      "meaningful": true,
+      "abs_difference": 0.00029219785157268835,
+      "truncation_available": false,
+      "noise_to_signal": 7.831909667932356e-05,
+      "e_rel": 0.006321031033406574,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.1,
+      "fd": 0.04503733181266088,
+      "u_noise": 1.8102008727584784e-06,
+      "e_trunc": 0.0015852855825387868,
+      "u_D": 0.0015852866160516654,
+      "meaningful": true,
+      "abs_difference": 0.0014811620384767785,
+      "truncation_available": true,
+      "noise_to_signal": 4.0193341832244056e-05,
+      "e_rel": 0.032887428692220944,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.2,
+      "fd": 0.042836476751697605,
+      "u_noise": 9.051004363792392e-07,
+      "e_trunc": 0.0029344734146177034,
+      "u_D": 0.002934473554200972,
+      "meaningful": true,
+      "abs_difference": 0.003682017099440056,
+      "truncation_available": true,
+      "noise_to_signal": 2.112919887472702e-05,
+      "e_rel": 0.08595518069291584,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 1.0861205236550871e-06,
+     "points": [
+      {
+       "h": 0.05,
+       "remainder": 3.253885109637646e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.05,
+       "remainder": 6.175863625364512e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.1,
+       "remainder": 0.00010524612391619222,
+       "resolved": true
+      },
+      {
+       "h": -0.1,
+       "remainder": 0.00019098628377916312,
+       "resolved": true
+      },
+      {
+       "h": 0.2,
+       "remainder": 0.000574513595212307,
+       "resolved": true
+      },
+      {
+       "h": -0.2,
+       "remainder": 0.0008982932445637127,
+       "resolved": true
+      }
+     ],
+     "order": 2.0011448748460654,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "inconclusive",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.003682017099440056
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapSeparation",
+   "direction": "aoa",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.05,
+     "D": 0.0003199915577815123
+    },
+    {
+     "h": 0.1,
+     "D": 0.0003185312850315764
+    },
+    {
+     "h": 0.2,
+     "D": 0.0003140069411011921
+    }
+   ],
+   "adjoint": 0.00032018232593176836,
+   "status": "verified",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.00032018232593176836,
+    "u_R": 8.070537168246295e-10,
+    "levels": [
+     {
+      "h": 0.05,
+      "fd": 0.0003199915577815123,
+      "u_noise": 1.1413463118970062e-08,
+      "e_trunc": null,
+      "u_D": 1.1413463118970062e-08,
+      "meaningful": true,
+      "abs_difference": 1.9076815025603246e-07,
+      "truncation_available": false,
+      "noise_to_signal": 3.566801323790887e-05,
+      "e_rel": 0.0005961661975666478,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.1,
+      "fd": 0.0003185312850315764,
+      "u_noise": 5.706731559485031e-09,
+      "e_trunc": 1.9470303332478943e-06,
+      "u_D": 1.9470386964240073e-06,
+      "meaningful": true,
+      "abs_difference": 1.6510409001919534e-06,
+      "truncation_available": true,
+      "noise_to_signal": 1.791576472282563e-05,
+      "e_rel": 0.005183292749496439,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.2,
+      "fd": 0.0003140069411011921,
+      "u_noise": 2.8533657797425155e-09,
+      "e_trunc": 6.032458573845706e-06,
+      "u_D": 6.032459248669721e-06,
+      "meaningful": true,
+      "abs_difference": 6.1753848305762336e-06,
+      "truncation_available": true,
+      "noise_to_signal": 9.086951293930117e-06,
+      "e_rel": 0.019666395936725964,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 3.4240389356910192e-09,
+     "points": [
+      {
+       "h": 0.05,
+       "remainder": 2.555915710222369e-07,
+       "resolved": true
+      },
+      {
+       "h": -0.05,
+       "remainder": 2.746683860478442e-07,
+       "resolved": true
+      },
+      {
+       "h": 0.1,
+       "remainder": 1.2629177321795123e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.1,
+       "remainder": 1.593125912217911e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.2,
+       "remainder": 4.45835835885762e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.2,
+       "remainder": 6.92851229108813e-06,
+       "resolved": true
+      }
+     ],
+     "order": 2.195345813153602,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "verified",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 6.1753848305762336e-06
+   }
+  },
+  {
+   "response": "high_lift.aero_post.CL",
+   "direction": "aoa",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.05,
+     "D": -0.008661812411641101
+    },
+    {
+     "h": 0.1,
+     "D": -0.00483958051221034
+    },
+    {
+     "h": 0.2,
+     "D": 0.002039055912718135
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  },
+  {
+   "response": "high_lift.aero_post.CD",
+   "direction": "aoa",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.05,
+     "D": 0.01233486373464765
+    },
+    {
+     "h": 0.1,
+     "D": 0.01201972038624946
+    },
+    {
+     "h": 0.2,
+     "D": 0.011498639200429664
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  },
+  {
+   "response": "high_lift.aero_post.mainCfMargin",
+   "direction": "flaprot",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.0625,
+     "D": 0.00012040315319983286
+    },
+    {
+     "h": 0.125,
+     "D": 0.00017799742983259925
+    },
+    {
+     "h": 0.25,
+     "D": 0.0001423122765469298
+    }
+   ],
+   "adjoint": 0.00014299110185725047,
+   "status": "fail",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.00014299110185725047,
+    "u_R": 2.2729398932441747e-07,
+    "levels": [
+     {
+      "h": 0.0625,
+      "fd": 0.00012040315319983286,
+      "u_noise": 2.5715379387878135e-06,
+      "e_trunc": null,
+      "u_D": 2.5715379387878135e-06,
+      "meaningful": true,
+      "abs_difference": 2.2587948657417614e-05,
+      "truncation_available": false,
+      "noise_to_signal": 0.02135772918272196,
+      "e_rel": 0.18760263379422001,
+      "above_target": true,
+      "status": "fail"
+     },
+     {
+      "h": 0.125,
+      "fd": 0.00017799742983259925,
+      "u_noise": 1.2857689693939068e-06,
+      "e_trunc": 7.679236884368852e-05,
+      "u_D": 7.680313219177822e-05,
+      "meaningful": true,
+      "abs_difference": 3.500632797534878e-05,
+      "truncation_available": true,
+      "noise_to_signal": 0.007223525477885441,
+      "e_rel": 0.19666760361804708,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.25,
+      "fd": 0.0001423122765469298,
+      "u_noise": 6.428844846969534e-07,
+      "e_trunc": 4.758020438089261e-05,
+      "u_D": 4.758454738030169e-05,
+      "meaningful": true,
+      "abs_difference": 6.788253103206772e-07,
+      "truncation_available": true,
+      "noise_to_signal": 0.004517421126946499,
+      "e_rel": 0.004769970144471855,
+      "above_target": false,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 9.6432672704543e-07,
+     "points": [
+      {
+       "h": 0.0625,
+       "remainder": 3.3541119061883585e-07,
+       "resolved": false
+      },
+      {
+       "h": -0.0625,
+       "remainder": 3.1589047727960376e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.125,
+       "remainder": 2.6610200727358594e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.125,
+       "remainder": 1.78586187335214e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.25,
+       "remainder": 2.162064306166723e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.25,
+       "remainder": 2.1960055716827568e-05,
+       "resolved": true
+      }
+     ],
+     "order": 1.1939704706621357,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "fail",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 3.500632797534878e-05
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapCfMargin",
+   "direction": "flaprot",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.0625,
+     "D": 0.0032202793695624565
+    },
+    {
+     "h": 0.125,
+     "D": 0.003154974840368724
+    },
+    {
+     "h": 0.25,
+     "D": 0.003176520025268366
+    }
+   ],
+   "adjoint": 0.0032150479698443216,
+   "status": "inconclusive",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.0032150479698443216,
+    "u_R": 2.146414637659022e-07,
+    "levels": [
+     {
+      "h": 0.0625,
+      "fd": 0.0032202793695624565,
+      "u_noise": 2.4283909528428174e-06,
+      "e_trunc": null,
+      "u_D": 2.4283909528428174e-06,
+      "meaningful": true,
+      "abs_difference": 5.231399718134966e-06,
+      "truncation_available": false,
+      "noise_to_signal": 0.0007540932553229896,
+      "e_rel": 0.0016245173532399963,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.125,
+      "fd": 0.003154974840368724,
+      "u_noise": 1.2141954764214087e-06,
+      "e_trunc": 8.707270559164351e-05,
+      "u_D": 8.708117092520052e-05,
+      "meaningful": true,
+      "abs_difference": 6.0073129475597675e-05,
+      "truncation_available": true,
+      "noise_to_signal": 0.0003848510805491891,
+      "e_rel": 0.01904076340227705,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.25,
+      "fd": 0.003176520025268366,
+      "u_noise": 6.070977382107043e-07,
+      "e_trunc": 2.8726913199522697e-05,
+      "u_D": 2.8733327507211063e-05,
+      "meaningful": true,
+      "abs_difference": 3.852794457595565e-05,
+      "truncation_available": true,
+      "noise_to_signal": 0.0001911203875251547,
+      "e_rel": 0.012128978967384489,
+      "above_target": true,
+      "status": "verified"
+     }
+    ],
+    "taylor": {
+     "floor": 9.106466073160566e-07,
+     "points": [
+      {
+       "h": 0.0625,
+       "remainder": 1.6153589447467052e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.0625,
+       "remainder": 9.614339799798345e-07,
+       "resolved": true
+      },
+      {
+       "h": 0.125,
+       "remainder": 1.8353214165733357e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.125,
+       "remainder": 3.3349317968339384e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.25,
+       "remainder": 8.071132863518918e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.25,
+       "remainder": 1.1192839424458909e-05,
+       "resolved": true
+      }
+     ],
+     "order": 1.4655402178045551,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "inconclusive",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 6.0073129475597675e-05
+   }
+  },
+  {
+   "response": "high_lift.aero_post.mainSeparation",
+   "direction": "flaprot",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.0625,
+     "D": -0.0002787285846478915
+    },
+    {
+     "h": 0.125,
+     "D": -0.0002003685458183968
+    },
+    {
+     "h": 0.25,
+     "D": -0.00025002622117684115
+    }
+   ],
+   "adjoint": -0.000247437791006848,
+   "status": "fail",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": -0.000247437791006848,
+    "u_R": 2.5600106248746535e-07,
+    "levels": [
+     {
+      "h": 0.0625,
+      "fd": -0.0002787285846478915,
+      "u_noise": 2.8963213964135658e-06,
+      "e_trunc": null,
+      "u_D": 2.8963213964135658e-06,
+      "meaningful": true,
+      "abs_difference": 3.1290793641043516e-05,
+      "truncation_available": false,
+      "noise_to_signal": 0.010391188977163542,
+      "e_rel": 0.11226259294708552,
+      "above_target": true,
+      "status": "fail"
+     },
+     {
+      "h": 0.125,
+      "fd": -0.0002003685458183968,
+      "u_noise": 1.4481606982067829e-06,
+      "e_trunc": 0.00010448005177265962,
+      "u_D": 0.00010449008750989477,
+      "meaningful": true,
+      "abs_difference": 4.70692451884512e-05,
+      "truncation_available": true,
+      "noise_to_signal": 0.007227485193805405,
+      "e_rel": 0.23491334428864005,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.25,
+      "fd": -0.00025002622117684115,
+      "u_noise": 7.240803491033914e-07,
+      "e_trunc": 6.621023381125912e-05,
+      "u_D": 6.621419299284375e-05,
+      "meaningful": true,
+      "abs_difference": 2.588430169993142e-06,
+      "truncation_available": true,
+      "noise_to_signal": 0.0028960176484499854,
+      "e_rel": 0.010352634846896198,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 1.0861205236550871e-06,
+     "points": [
+      {
+       "h": 0.0625,
+       "remainder": 4.885349403949043e-07,
+       "resolved": false
+      },
+      {
+       "h": -0.0625,
+       "remainder": 4.399884145525344e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.125,
+       "remainder": 3.635545229126373e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.125,
+       "remainder": 2.4588140994150927e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.25,
+       "remainder": 2.9525174636589287e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.25,
+       "remainder": 3.081938972158586e-05,
+       "resolved": true
+      }
+     ],
+     "order": 1.1921268923938442,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "fail",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 4.70692451884512e-05
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapSeparation",
+   "direction": "flaprot",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.0625,
+     "D": 0.0004504736034178468
+    },
+    {
+     "h": 0.125,
+     "D": 0.000450186724299393
+    },
+    {
+     "h": 0.25,
+     "D": 0.00045021749775006354
+    }
+   ],
+   "adjoint": 0.00045041411101410524,
+   "status": "verified",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.00045041411101410524,
+    "u_R": 8.070537168246295e-10,
+    "levels": [
+     {
+      "h": 0.0625,
+      "fd": 0.0004504736034178468,
+      "u_noise": 9.13077049517605e-09,
+      "e_trunc": null,
+      "u_D": 9.13077049517605e-09,
+      "meaningful": true,
+      "abs_difference": 5.94924037415406e-08,
+      "truncation_available": false,
+      "noise_to_signal": 2.026926866723998e-05,
+      "e_rel": 0.00013206634815038674,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 0.125,
+      "fd": 0.000450186724299393,
+      "u_noise": 4.565385247588025e-09,
+      "e_trunc": 3.8250549127168593e-07,
+      "u_D": 3.8253273532529564e-07,
+      "meaningful": true,
+      "abs_difference": 2.2738671471222386e-07,
+      "truncation_available": true,
+      "noise_to_signal": 1.0141092575959333e-05,
+      "e_rel": 0.000505094225215318,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.25,
+      "fd": 0.00045021749775006354,
+      "u_noise": 2.2826926237940126e-09,
+      "e_trunc": 4.103126756069275e-08,
+      "u_D": 4.1094715028235456e-08,
+      "meaningful": true,
+      "abs_difference": 1.966132640417043e-07,
+      "truncation_available": true,
+      "noise_to_signal": 5.070199703924525e-06,
+      "e_rel": 0.00043670729152968943,
+      "above_target": false,
+      "status": "verified"
+     }
+    ],
+    "taylor": {
+     "floor": 3.4240389356910192e-09,
+     "points": [
+      {
+       "h": 0.0625,
+       "remainder": 1.528909981162108e-08,
+       "resolved": true
+      },
+      {
+       "h": -0.0625,
+       "remainder": 7.852549343928506e-09,
+       "resolved": true
+      },
+      {
+       "h": 0.125,
+       "remainder": 4.977757758952838e-08,
+       "resolved": true
+      },
+      {
+       "h": -0.125,
+       "remainder": 7.069101088527587e-09,
+       "resolved": true
+      },
+      {
+       "h": 0.25,
+       "remainder": 7.56798386108233e-08,
+       "resolved": true
+      },
+      {
+       "h": -0.25,
+       "remainder": 1.7398647063167545e-07,
+       "resolved": true
+      }
+     ],
+     "order": 1.694268939202871,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "verified",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 2.2738671471222386e-07
+   }
+  },
+  {
+   "response": "high_lift.aero_post.CL",
+   "direction": "flaprot",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.0625,
+     "D": 0.016874750440106112
+    },
+    {
+     "h": 0.125,
+     "D": 0.016479060726444672
+    },
+    {
+     "h": 0.25,
+     "D": 0.016690350593833614
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  },
+  {
+   "response": "high_lift.aero_post.CD",
+   "direction": "flaprot",
+   "unit": "deg",
+   "fd": [
+    {
+     "h": 0.0625,
+     "D": 0.0031389758077093877
+    },
+    {
+     "h": 0.125,
+     "D": 0.003164033560784485
+    },
+    {
+     "h": 0.25,
+     "D": 0.003152502100102289
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  },
+  {
+   "response": "high_lift.aero_post.mainCfMargin",
+   "direction": "flapty",
+   "unit": "m",
+   "fd": [
+    {
+     "h": 3.125e-05,
+     "D": 0.0328534866065322
+    },
+    {
+     "h": 6.25e-05,
+     "D": 0.07278266003796219
+    },
+    {
+     "h": 0.000125,
+     "D": 0.0944975254464353
+    },
+    {
+     "h": 0.00025,
+     "D": 0.15988393164073633
+    },
+    {
+     "h": 0.0005,
+     "D": 0.2967205091903985
+    }
+   ],
+   "adjoint": 0.06956705761934473,
+   "status": "fail",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.06956705761934473,
+    "u_R": 2.2729398932441747e-07,
+    "levels": [
+     {
+      "h": 3.125e-05,
+      "fd": 0.0328534866065322,
+      "u_noise": 0.005143075877575627,
+      "e_trunc": null,
+      "u_D": 0.005143075877575627,
+      "meaningful": true,
+      "abs_difference": 0.03671357101281253,
+      "truncation_available": false,
+      "noise_to_signal": 0.1565458162529708,
+      "e_rel": 1.117493904148147,
+      "above_target": true,
+      "status": "fail"
+     },
+     {
+      "h": 6.25e-05,
+      "fd": 0.07278266003796219,
+      "u_noise": 0.0025715379387878136,
+      "e_trunc": 0.053238897908573314,
+      "u_D": 0.05330096676318467,
+      "meaningful": true,
+      "abs_difference": 0.003215602418617458,
+      "truncation_available": true,
+      "noise_to_signal": 0.0353317388708594,
+      "e_rel": 0.04418088617454013,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.000125,
+      "fd": 0.0944975254464353,
+      "u_noise": 0.0012857689693939068,
+      "e_trunc": 0.028953153877964155,
+      "u_D": 0.028981689414589465,
+      "meaningful": true,
+      "abs_difference": 0.024930467827090574,
+      "truncation_available": true,
+      "noise_to_signal": 0.013606377133364494,
+      "e_rel": 0.263821382722049,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.00025,
+      "fd": 0.15988393164073633,
+      "u_noise": 0.0006428844846969534,
+      "e_trunc": 0.0871818749257347,
+      "u_D": 0.0871842452282929,
+      "meaningful": true,
+      "abs_difference": 0.0903168740213916,
+      "truncation_available": true,
+      "noise_to_signal": 0.004020944932362139,
+      "e_rel": 0.5648902494112801,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.0005,
+      "fd": 0.2967205091903985,
+      "u_noise": 0.0003214422423484767,
+      "e_trunc": 0.1824487700662162,
+      "u_D": 0.18244905322799074,
+      "meaningful": true,
+      "abs_difference": 0.22715345157105377,
+      "truncation_available": true,
+      "noise_to_signal": 0.001083316563541669,
+      "e_rel": 0.7655468514490005,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 9.6432672704543e-07,
+     "points": [
+      {
+       "h": 3.125e-05,
+       "remainder": 1.3838489072038972e-06,
+       "resolved": true
+      },
+      {
+       "h": -3.125e-05,
+       "remainder": 3.67844709550468e-06,
+       "resolved": true
+      },
+      {
+       "h": 6.25e-05,
+       "remainder": 7.65005146334898e-06,
+       "resolved": true
+      },
+      {
+       "h": -6.25e-05,
+       "remainder": 7.248101161021796e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.000125,
+       "remainder": 2.619395418532892e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.000125,
+       "remainder": 1.996133722855627e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.00025,
+       "remainder": 2.9679671709068448e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.00025,
+       "remainder": 1.5478765301627354e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.0005,
+       "remainder": 5.983596434144892e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.0005,
+       "remainder": 0.00016731748722960486,
+       "resolved": true
+      }
+     ],
+     "order": 1.246687670896545,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "fail",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.22715345157105377
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapCfMargin",
+   "direction": "flapty",
+   "unit": "m",
+   "fd": [
+    {
+     "h": 3.125e-05,
+     "D": -7.91575262672517
+    },
+    {
+     "h": 6.25e-05,
+     "D": -7.966088528733872
+    },
+    {
+     "h": 0.000125,
+     "D": -7.975995880837916
+    },
+    {
+     "h": 0.00025,
+     "D": -8.023716220065133
+    },
+    {
+     "h": 0.0005,
+     "D": -8.098374400627131
+    }
+   ],
+   "adjoint": -7.975059447162744,
+   "status": "verified",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": -7.975059447162744,
+    "u_R": 2.146414637659022e-07,
+    "levels": [
+     {
+      "h": 3.125e-05,
+      "fd": -7.91575262672517,
+      "u_noise": 0.004856781905685634,
+      "e_trunc": null,
+      "u_D": 0.004856781905685634,
+      "meaningful": true,
+      "abs_difference": 0.05930682043757418,
+      "truncation_available": false,
+      "noise_to_signal": 0.0006135590808242496,
+      "e_rel": 0.00749225288285822,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 6.25e-05,
+      "fd": -7.966088528733872,
+      "u_noise": 0.002428390952842817,
+      "e_trunc": 0.06711453601160262,
+      "u_D": 0.06715845461795972,
+      "meaningful": true,
+      "abs_difference": 0.00897091842887221,
+      "truncation_available": true,
+      "noise_to_signal": 0.00030484107025468686,
+      "e_rel": 0.0011261384299852924,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.000125,
+      "fd": -7.975995880837916,
+      "u_noise": 0.0012141954764214086,
+      "e_trunc": 0.013209802805391746,
+      "u_D": 0.013265487582908434,
+      "meaningful": true,
+      "abs_difference": 0.0009364336751715996,
+      "truncation_available": true,
+      "noise_to_signal": 0.00015223120655546925,
+      "e_rel": 0.00011740648931644418,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.00025,
+      "fd": -8.023716220065133,
+      "u_noise": 0.0006070977382107043,
+      "e_trunc": 0.06362711896962261,
+      "u_D": 0.06363001521324861,
+      "meaningful": true,
+      "abs_difference": 0.04865677290238857,
+      "truncation_available": true,
+      "noise_to_signal": 7.566291249091262e-05,
+      "e_rel": 0.006064119364130951,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.0005,
+      "fd": -8.098374400627131,
+      "u_noise": 0.00030354886910535214,
+      "e_trunc": 0.09954424074933144,
+      "u_D": 0.09954470356717525,
+      "meaningful": true,
+      "abs_difference": 0.12331495346438714,
+      "truncation_available": true,
+      "noise_to_signal": 3.748269147470456e-05,
+      "e_rel": 0.015227124280008312,
+      "above_target": true,
+      "status": "verified"
+     }
+    ],
+    "taylor": {
+     "floor": 9.106466073160566e-07,
+     "points": [
+      {
+       "h": 3.125e-05,
+       "remainder": 5.438498488648767e-07,
+       "resolved": false
+      },
+      {
+       "h": -3.125e-05,
+       "remainder": 3.1628264284835027e-06,
+       "resolved": true
+      },
+      {
+       "h": 6.25e-05,
+       "remainder": 9.09230288109221e-07,
+       "resolved": false
+      },
+      {
+       "h": -6.25e-05,
+       "remainder": 2.030595091718178e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.000125,
+       "remainder": 2.306905949047214e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.000125,
+       "remainder": 2.072797530254175e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.00025,
+       "remainder": 3.279352155770299e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.00025,
+       "remainder": 5.712190800889749e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.0005,
+       "remainder": 0.00017369805159974175,
+       "resolved": true
+      },
+      {
+       "h": -0.0005,
+       "remainder": 0.0002970130050641284,
+       "resolved": true
+      }
+     ],
+     "order": 1.876509907192281,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "verified",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.12331495346438714
+   }
+  },
+  {
+   "response": "high_lift.aero_post.mainSeparation",
+   "direction": "flapty",
+   "unit": "m",
+   "fd": [
+    {
+     "h": 3.125e-05,
+     "D": -0.041552567316527345
+    },
+    {
+     "h": 6.25e-05,
+     "D": 0.011941432905671068
+    },
+    {
+     "h": 0.000125,
+     "D": 0.04180061007277858
+    },
+    {
+     "h": 0.00025,
+     "D": 0.13204425103811868
+    },
+    {
+     "h": 0.0005,
+     "D": 0.3231166900424659
+    }
+   ],
+   "adjoint": 0.00588871261984536,
+   "status": "fail",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": 0.00588871261984536,
+    "u_R": 2.5600106248746535e-07,
+    "levels": [
+     {
+      "h": 3.125e-05,
+      "fd": -0.041552567316527345,
+      "u_noise": 0.005792642792827132,
+      "e_trunc": null,
+      "u_D": 0.005792642792827132,
+      "meaningful": false,
+      "abs_difference": 0.047441279936372704,
+      "truncation_available": false,
+      "noise_to_signal": 0.13940517197653715,
+      "status": "fail"
+     },
+     {
+      "h": 6.25e-05,
+      "fd": 0.011941432905671068,
+      "u_noise": 0.002896321396413566,
+      "e_trunc": 0.07132533362959788,
+      "u_D": 0.07138411514479093,
+      "meaningful": false,
+      "abs_difference": 0.006052720285825708,
+      "truncation_available": true,
+      "noise_to_signal": 0.24254387386274917,
+      "status": "consistent_unresolved"
+     },
+     {
+      "h": 0.000125,
+      "fd": 0.04180061007277858,
+      "u_noise": 0.001448160698206783,
+      "e_trunc": 0.03981223622281001,
+      "u_D": 0.039838565768218315,
+      "meaningful": false,
+      "abs_difference": 0.03591189745293322,
+      "truncation_available": true,
+      "noise_to_signal": 0.03464448714230262,
+      "status": "consistent_unresolved"
+     },
+     {
+      "h": 0.00025,
+      "fd": 0.13204425103811868,
+      "u_noise": 0.0007240803491033915,
+      "e_trunc": 0.12032485462045346,
+      "u_D": 0.12032703325431579,
+      "meaningful": false,
+      "abs_difference": 0.12615553841827332,
+      "truncation_available": true,
+      "noise_to_signal": 0.005483618888446443,
+      "status": "consistent_unresolved"
+     },
+     {
+      "h": 0.0005,
+      "fd": 0.3231166900424659,
+      "u_noise": 0.00036204017455169574,
+      "e_trunc": 0.2547632520057963,
+      "u_D": 0.2547635092505535,
+      "meaningful": true,
+      "abs_difference": 0.31722797742262054,
+      "truncation_available": true,
+      "noise_to_signal": 0.0011204626245215443,
+      "e_rel": 0.9817752756161514,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 1.0861205236550871e-06,
+     "points": [
+      {
+       "h": 3.125e-05,
+       "remainder": 1.9420973799878263e-06,
+       "resolved": true
+      },
+      {
+       "h": -3.125e-05,
+       "remainder": 4.90717737601112e-06,
+       "resolved": true
+      },
+      {
+       "h": 6.25e-05,
+       "remainder": 1.0619746713813223e-05,
+       "resolved": true
+      },
+      {
+       "h": -6.25e-05,
+       "remainder": 9.86315667808501e-06,
+       "resolved": true
+      },
+      {
+       "h": 0.000125,
+       "remainder": 3.6245928027175204e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.000125,
+       "remainder": 2.72679536639419e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.00025,
+       "remainder": 4.1351800785242727e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.00025,
+       "remainder": 2.1725968423893933e-05,
+       "resolved": true
+      },
+      {
+       "h": 0.0005,
+       "remainder": 8.476744623488297e-05,
+       "resolved": true
+      },
+      {
+       "h": -0.0005,
+       "remainder": 0.00023246053118773757,
+       "resolved": true
+      }
+     ],
+     "order": 1.2564021397099265,
+     "status": "out_of_band",
+     "passed": false
+    },
+    "status": "fail",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.31722797742262054
+   }
+  },
+  {
+   "response": "high_lift.aero_post.flapSeparation",
+   "direction": "flapty",
+   "unit": "m",
+   "fd": [
+    {
+     "h": 3.125e-05,
+     "D": -0.037000801206332756
+    },
+    {
+     "h": 6.25e-05,
+     "D": -0.03723044822137242
+    },
+    {
+     "h": 0.000125,
+     "D": -0.03736553048072286
+    },
+    {
+     "h": 0.00025,
+     "D": -0.03796773269332428
+    },
+    {
+     "h": 0.0005,
+     "D": -0.039946964764865124
+    }
+   ],
+   "adjoint": -0.037214451393292186,
+   "status": "verified",
+   "clear_disagreement": false,
+   "within_uncertainty": false,
+   "detail": {
+    "adjoint_slope": -0.037214451393292186,
+    "u_R": 8.070537168246295e-10,
+    "levels": [
+     {
+      "h": 3.125e-05,
+      "fd": -0.037000801206332756,
+      "u_noise": 1.82615409903521e-05,
+      "e_trunc": null,
+      "u_D": 1.82615409903521e-05,
+      "meaningful": true,
+      "abs_difference": 0.00021365018695942983,
+      "truncation_available": false,
+      "noise_to_signal": 0.0004935444745782046,
+      "e_rel": 0.005774204341360673,
+      "above_target": false,
+      "status": "supports"
+     },
+     {
+      "h": 6.25e-05,
+      "fd": -0.03723044822137242,
+      "u_noise": 9.13077049517605e-06,
+      "e_trunc": 0.0003061960200528846,
+      "u_D": 0.0003063321296665795,
+      "meaningful": true,
+      "abs_difference": 1.5996828080233616e-05,
+      "truncation_available": true,
+      "noise_to_signal": 0.00024525008242942567,
+      "e_rel": 0.00042967057460915865,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.000125,
+      "fd": -0.03736553048072286,
+      "u_noise": 4.565385247588025e-06,
+      "e_trunc": 0.00018010967913391812,
+      "u_D": 0.00018016753109309632,
+      "meaningful": true,
+      "abs_difference": 0.00015107908743067222,
+      "truncation_available": true,
+      "noise_to_signal": 0.00012218173243768986,
+      "e_rel": 0.004043274255362573,
+      "above_target": false,
+      "status": "verified"
+     },
+     {
+      "h": 0.00025,
+      "fd": -0.03796773269332428,
+      "u_noise": 2.2826926237940127e-06,
+      "e_trunc": 0.0008029362834685583,
+      "u_D": 0.0008029395282310591,
+      "meaningful": true,
+      "abs_difference": 0.0007532813000320909,
+      "truncation_available": true,
+      "noise_to_signal": 6.0121910418827033e-05,
+      "e_rel": 0.019840039069926804,
+      "above_target": true,
+      "status": "inconclusive"
+     },
+     {
+      "h": 0.0005,
+      "fd": -0.039946964764865124,
+      "u_noise": 1.1413463118970064e-06,
+      "e_trunc": 0.002638976095387796,
+      "u_D": 0.002638976342201578,
+      "meaningful": true,
+      "abs_difference": 0.002732513371572938,
+      "truncation_available": true,
+      "noise_to_signal": 2.857154025631664e-05,
+      "e_rel": 0.06840352922073037,
+      "above_target": true,
+      "status": "inconclusive"
+     }
+    ],
+    "taylor": {
+     "floor": 3.4240389356910192e-09,
+     "points": [
+      {
+       "h": 3.125e-05,
+       "remainder": 8.894765085956264e-09,
+       "resolved": true
+      },
+      {
+       "h": -3.125e-05,
+       "remainder": 4.458371599008355e-09,
+       "resolved": true
+      },
+      {
+       "h": 6.25e-05,
+       "remainder": 2.3009084837129813e-08,
+       "resolved": true
+      },
+      {
+       "h": -6.25e-05,
+       "remainder": 2.5008688347158507e-08,
+       "resolved": true
+      },
+      {
+       "h": 0.000125,
+       "remainder": 9.799587285313753e-08,
+       "resolved": true
+      },
+      {
+       "h": -0.000125,
+       "remainder": 1.3576564471080456e-07,
+       "resolved": true
+      },
+      {
+       "h": 0.00025,
+       "remainder": 5.518779668973853e-07,
+       "resolved": true
+      },
+      {
+       "h": -0.00025,
+       "remainder": 9.285186169134288e-07,
+       "resolved": true
+      },
+      {
+       "h": 0.0005,
+       "remainder": 2.0094367717370477e-06,
+       "resolved": true
+      },
+      {
+       "h": -0.0005,
+       "remainder": 4.741950143309982e-06,
+       "resolved": true
+      }
+     ],
+     "order": 2.2773618533923883,
+     "status": "second_order",
+     "passed": true
+    },
+    "status": "verified",
+    "clear_disagreement": false,
+    "within_uncertainty": false,
+    "max_abs_difference": 0.002732513371572938
+   }
+  },
+  {
+   "response": "high_lift.aero_post.CL",
+   "direction": "flapty",
+   "unit": "m",
+   "fd": [
+    {
+     "h": 3.125e-05,
+     "D": -4.976933122947003
+    },
+    {
+     "h": 6.25e-05,
+     "D": -5.253649106567337
+    },
+    {
+     "h": 0.000125,
+     "D": -5.384478939960857
+    },
+    {
+     "h": 0.00025,
+     "D": -5.743884306943059
+    },
+    {
+     "h": 0.0005,
+     "D": -6.551474284414827
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  },
+  {
+   "response": "high_lift.aero_post.CD",
+   "direction": "flapty",
+   "unit": "m",
+   "fd": [
+    {
+     "h": 3.125e-05,
+     "D": 0.16118293630262848
+    },
+    {
+     "h": 6.25e-05,
+     "D": 0.1759188930249289
+    },
+    {
+     "h": 0.000125,
+     "D": 0.1844128354010488
+    },
+    {
+     "h": 0.00025,
+     "D": 0.21307394326836038
+    },
+    {
+     "h": 0.0005,
+     "D": 0.27403533688878656
+    }
+   ],
+   "status": "no_adjoint_in_this_pilot"
+  }
+ ],
+ "noise": {
+  "high_lift.aero_post.mainCfMargin": {
+   "samples": [
+    {
+     "job": "base",
+     "leg": 0,
+     "value": 0.11836201208740854
+    },
+    {
+     "job": "noise_main10_p3mm",
+     "leg": 1,
+     "value": 0.11836202080090859
+    },
+    {
+     "job": "noise_main10_m3mm",
+     "leg": 1,
+     "value": 0.11836223938139787
+    }
+   ],
+   "measured_range": 2.2729398932441747e-07,
+   "prior": null,
+   "u_R": 2.2729398932441747e-07
+  },
+  "high_lift.aero_post.flapCfMargin": {
+   "samples": [
+    {
+     "job": "base",
+     "leg": 0,
+     "value": 0.024162198138774203
+    },
+    {
+     "job": "noise_main10_p3mm",
+     "leg": 1,
+     "value": 0.02416223303489271
+    },
+    {
+     "job": "noise_main10_m3mm",
+     "leg": 1,
+     "value": 0.024162018393428943
+    }
+   ],
+   "measured_range": 2.146414637659022e-07,
+   "prior": null,
+   "u_R": 2.146414637659022e-07
+  },
+  "high_lift.aero_post.mainSeparation": {
+   "samples": [
+    {
+     "job": "base",
+     "leg": 0,
+     "value": 0.037064249301907215
+    },
+    {
+     "job": "noise_main10_p3mm",
+     "leg": 1,
+     "value": 0.03706426464725172
+    },
+    {
+     "job": "noise_main10_m3mm",
+     "leg": 1,
+     "value": 0.0370645053029697
+    }
+   ],
+   "measured_range": 2.5600106248746535e-07,
+   "prior": null,
+   "u_R": 2.5600106248746535e-07
+  },
+  "high_lift.aero_post.flapSeparation": {
+   "samples": [
+    {
+     "job": "base",
+     "leg": 0,
+     "value": 0.002405389183187681
+    },
+    {
+     "job": "noise_main10_p3mm",
+     "leg": 1,
+     "value": 0.0024053893220095032
+    },
+    {
+     "job": "noise_main10_m3mm",
+     "leg": 1,
+     "value": 0.0024053885149557864
+    }
+   ],
+   "measured_range": 8.070537168246295e-10,
+   "prior": null,
+   "u_R": 8.070537168246295e-10
+  },
+  "high_lift.aero_post.CL": {
+   "samples": [
+    {
+     "job": "base",
+     "leg": 0,
+     "value": 3.148903093628983
+    },
+    {
+     "job": "noise_main10_p3mm",
+     "leg": 1,
+     "value": 3.1489032043902294
+    },
+    {
+     "job": "noise_main10_m3mm",
+     "leg": 1,
+     "value": 3.148902213049206
+    }
+   ],
+   "measured_range": 9.913410234929643e-07,
+   "prior": 3e-05,
+   "u_R": 3e-05
+  },
+  "high_lift.aero_post.CD": {
+   "samples": [
+    {
+     "job": "base",
+     "leg": 0,
+     "value": 0.08165226432171374
+    },
+    {
+     "job": "noise_main10_p3mm",
+     "leg": 1,
+     "value": 0.0816522501267676
+    },
+    {
+     "job": "noise_main10_m3mm",
+     "leg": 1,
+     "value": 0.08165235875043783
+    }
+   ],
+   "measured_range": 1.0862367022523856e-07,
+   "prior": null,
+   "u_R": 1.0862367022523856e-07
+  }
+ },
+ "identical_start": {
+  "high_lift.aero_post.mainCfMargin": {
+   "differences": {
+    "main10_p0.003 repeat": 0.0,
+    "main10_m0.003 repeat": 0.0,
+    "adjoint-task base repeat": 0.0
+   },
+   "limit": 0.0001,
+   "pass": true
+  },
+  "high_lift.aero_post.flapCfMargin": {
+   "differences": {
+    "main10_p0.003 repeat": 0.0,
+    "main10_m0.003 repeat": 0.0,
+    "adjoint-task base repeat": 0.0
+   },
+   "limit": 0.0001,
+   "pass": true
+  },
+  "high_lift.aero_post.mainSeparation": {
+   "differences": {
+    "main10_p0.003 repeat": 0.0,
+    "main10_m0.003 repeat": 0.0,
+    "adjoint-task base repeat": 0.0
+   },
+   "limit": 0.0001,
+   "pass": true
+  },
+  "high_lift.aero_post.flapSeparation": {
+   "differences": {
+    "main10_p0.003 repeat": 0.0,
+    "main10_m0.003 repeat": 0.0,
+    "adjoint-task base repeat": 0.0
+   },
+   "limit": 0.0001,
+   "pass": true
+  },
+  "high_lift.aero_post.CL": {
+   "differences": {
+    "main10_p0.003 repeat": 0.0,
+    "main10_m0.003 repeat": 0.0,
+    "adjoint-task base repeat": 0.0
+   },
+   "limit": 0.0001,
+   "pass": true
+  },
+  "high_lift.aero_post.CD": {
+   "differences": {
+    "main10_p0.003 repeat": 0.0,
+    "main10_m0.003 repeat": 0.0,
+    "adjoint-task base repeat": 0.0
+   },
+   "limit": 0.0001,
+   "pass": true
+  }
+ },
+ "activity": {
+  "mainCfMargin": {
+   "base_value": 0.11836201208740854,
+   "cap": 0.12,
+   "scaler": 8.333333333333334,
+   "scaled_slack": 0.013649899271595453,
+   "active": true
+  },
+  "flapCfMargin": {
+   "base_value": 0.024162198138774203,
+   "cap": 0.04,
+   "scaler": 25.0,
+   "scaled_slack": 0.39594504653064494,
+   "active": false
+  }
+ },
+ "applied_steps": [
+  {
+   "job": "main10_p0.00075",
+   "planned": 0.00075,
+   "applied": [
+    [
+     "mainShape",
+     10,
+     0.00075
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.00034216342376612585,
+    "moved_points": 704,
+    "points": 2326
+   }
+  },
+  {
+   "job": "main10_m0.00075",
+   "planned": -0.00075,
+   "applied": [
+    [
+     "mainShape",
+     10,
+     -0.00075
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.00034216342376613626,
+    "moved_points": 704,
+    "points": 2326
+   }
+  },
+  {
+   "job": "main10_p0.0015",
+   "planned": 0.0015,
+   "applied": [
+    [
+     "mainShape",
+     10,
+     0.0015
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0006843268475322517,
+    "moved_points": 704,
+    "points": 2326
+   }
+  },
+  {
+   "job": "main10_m0.0015",
+   "planned": -0.0015,
+   "applied": [
+    [
+     "mainShape",
+     10,
+     -0.0015
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0006843268475322656,
+    "moved_points": 704,
+    "points": 2326
+   }
+  },
+  {
+   "job": "main10_p0.003",
+   "planned": 0.003,
+   "applied": [
+    [
+     "mainShape",
+     10,
+     0.003
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0013686536950645103,
+    "moved_points": 704,
+    "points": 2326
+   }
+  },
+  {
+   "job": "main10_m0.003",
+   "planned": -0.003,
+   "applied": [
+    [
+     "mainShape",
+     10,
+     -0.003
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0013686536950645225,
+    "moved_points": 704,
+    "points": 2326
+   }
+  },
+  {
+   "job": "aoa_p0.05",
+   "planned": 0.05,
+   "applied": [
+    [
+     "patchV",
+     1,
+     0.05000000000000071
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 9.966915656992042e-13,
+    "moved_points": 0,
+    "points": 2326
+   }
+  },
+  {
+   "job": "aoa_m0.05",
+   "planned": -0.05,
+   "applied": [
+    [
+     "patchV",
+     1,
+     -0.05000000000000071
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 9.966915656992042e-13,
+    "moved_points": 0,
+    "points": 2326
+   }
+  },
+  {
+   "job": "aoa_p0.1",
+   "planned": 0.1,
+   "applied": [
+    [
+     "patchV",
+     1,
+     0.09999999999999964
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 9.966915656992042e-13,
+    "moved_points": 0,
+    "points": 2326
+   }
+  },
+  {
+   "job": "aoa_m0.1",
+   "planned": -0.1,
+   "applied": [
+    [
+     "patchV",
+     1,
+     -0.09999999999999964
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 9.966915656992042e-13,
+    "moved_points": 0,
+    "points": 2326
+   }
+  },
+  {
+   "job": "aoa_p0.2",
+   "planned": 0.2,
+   "applied": [
+    [
+     "patchV",
+     1,
+     0.1999999999999993
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 9.966915656992042e-13,
+    "moved_points": 0,
+    "points": 2326
+   }
+  },
+  {
+   "job": "aoa_m0.2",
+   "planned": -0.2,
+   "applied": [
+    [
+     "patchV",
+     1,
+     -0.1999999999999993
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 9.966915656992042e-13,
+    "moved_points": 0,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flaprot_p0.0625",
+   "planned": 0.0625,
+   "applied": [
+    [
+     "flapRotation",
+     0,
+     0.0625
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.00032999297156763085,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flaprot_m0.0625",
+   "planned": -0.0625,
+   "applied": [
+    [
+     "flapRotation",
+     0,
+     -0.0625
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0003299929715601232,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flaprot_p0.125",
+   "planned": 0.125,
+   "applied": [
+    [
+     "flapRotation",
+     0,
+     0.125
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0006599858449658807,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flaprot_m0.125",
+   "planned": -0.125,
+   "applied": [
+    [
+     "flapRotation",
+     0,
+     -0.125
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0006599858449584116,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flaprot_p0.25",
+   "planned": 0.25,
+   "applied": [
+    [
+     "flapRotation",
+     0,
+     0.25
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0013199709046031124,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flaprot_m0.25",
+   "planned": -0.25,
+   "applied": [
+    [
+     "flapRotation",
+     0,
+     -0.25
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0013199709045954844,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_p0.000125",
+   "planned": 0.000125,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     0.000125
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.00012500000050252869,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_m0.000125",
+   "planned": -0.000125,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     -0.000125
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.00012500000095524988,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_p0.00025",
+   "planned": 0.00025,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     0.00025
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0002500000005025288,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_m0.00025",
+   "planned": -0.00025,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     -0.00025
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.00025000000095525,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_p0.0005",
+   "planned": 0.0005,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     0.0005
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0005000000005025221,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_m0.0005",
+   "planned": -0.0005,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     -0.0005
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 0.0005000000009552363,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_p3.125e-05",
+   "planned": 3.125e-05,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     3.125e-05
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 3.1250000502518194e-05,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_m3.125e-05",
+   "planned": -3.125e-05,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     -3.125e-05
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 3.125000095523245e-05,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_p6.25e-05",
+   "planned": 6.25e-05,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     6.25e-05
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 6.250000050252863e-05,
+    "moved_points": 632,
+    "points": 2326
+   }
+  },
+  {
+   "job": "flapty_m6.25e-05",
+   "planned": -6.25e-05,
+   "applied": [
+    [
+     "flapTranslation",
+     1,
+     -6.25e-05
+    ]
+   ],
+   "matches_plan": true,
+   "surface": {
+    "max_abs_dz_m": 6.938893903907228e-17,
+    "max_displacement_m": 6.250000095525676e-05,
+    "moved_points": 632,
+    "points": 2326
+   }
+  }
+ ],
+ "status": "analysed"
+}

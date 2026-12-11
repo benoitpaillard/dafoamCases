@@ -1,0 +1,15 @@
+{
+  "frozen": "2026-12-08, before the comparative evaluation of this grid",
+  "thresholds": [0.0005, 0.001, 0.002],
+  "widths": [0.00015, 0.0003, 0.0006],
+  "windows": {
+    "aft10": {"window_start": 0.10, "window_width": 0.02},
+    "aft50": {"window_start": 0.50, "window_width": 0.05}
+  },
+  "rationale": {
+    "thresholds": "Area-weighted suction-side tangential Cf, exploration states only (cf_distributions.json). Far from stall (NLR7301 +1, 6 deg, three schemes) the 1st-5th percentile on the main element is 0.0020-0.0026: 0.002 is the largest threshold that can stay quiet on that reference; 0.001 and 0.0005 are one half and one quarter of it.",
+    "widths": "Factor-two ladder around 0.0003 so that every threshold is tested with epsilon/2 and 2 epsilon.",
+    "windows": "Local chord coordinate s of cf_margin_sensor.local_frame. aft10 removes the nose region only; aft50 keeps the aft half. The unmasked sensor is always evaluated as well.",
+    "disclosure": "One exploratory point (threshold 0.001, width 0.0003, x-extent window) had been looked at on the NLR7301 +1 linearUpwindV polar and the 10 deg capture before this grid was written; the grid is therefore not blind with respect to those states. NLR7301 +2 states were not examined and stay reserved for transfer evaluation."
+  }
+}

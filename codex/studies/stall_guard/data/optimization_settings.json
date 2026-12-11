@@ -1,0 +1,133 @@
+{
+  "flow_model": {
+    "schema_version": 1,
+    "model": "incompressible",
+    "solver": "DASimpleFoam",
+    "density_factor": 1.0,
+    "dynamic_pressure": 1250.0,
+    "tau_to_solver": 0.8161761658031087,
+    "p_reference": 0.0,
+    "p_normalization": 1250.0,
+    "U0": 50.0,
+    "rho0": 1.2252256827617731,
+    "nu": 1.4604656310880826e-05,
+    "mu": 1.7894e-05,
+    "p0_pa": null,
+    "T0_k": null,
+    "case_files_sha256": {
+      "0.orig/p": "6843be64f1b95de0d76d95421e68a421d77f5ac84acf05bfd6d4546e59a5e2b1",
+      "constant/transportProperties": "1cd8c3173e653565c8e34d024b7e7fda025b946f0d0656233008c6acd5143b2f",
+      "system/fvSchemes": "c4e121fb7642be31ff142a73f1b78a332d8b56744c2a0c0b0cad9cfb669aa912",
+      "system/fvSolution": "6a4de6dc56001b0c3eb5150936d4108b194fec651323ea73d7ec26d666c86c92"
+    },
+    "templates_match": true,
+    "modified_from_template": [],
+    "fields_model": "incompressible"
+  },
+  "primal_stopping": {
+    "schema_version": 3,
+    "name": "residual",
+    "cl_enabled": false,
+    "min_iterations": 25,
+    "end_time": 12000.0,
+    "std_tolerance": -1.0,
+    "slope_tolerance_per_iteration": -1.0,
+    "window_fraction": 0.25,
+    "minimum_window_samples": 8,
+    "normalization": "abs(mean(CL))",
+    "residual_tolerance": 1e-10,
+    "cold_start": false,
+    "angle_change_rule": "none",
+    "transition_rule": "none",
+    "angle_input_name": "patchV",
+    "angle_input_index": 1,
+    "angle_tolerance_deg": 1e-06,
+    "seed_angle_deg": 10.500000000002487,
+    "seed_angle_source": "0/U.gz:inletValue",
+    "seed_state": {
+      "source": "uncertified",
+      "reasons": [
+        "no_certificate"
+      ],
+      "certificate_path": "logs/primal_seed_certificate.json",
+      "certificate_sha256": null
+    },
+    "max_invocations": 462,
+    "iteration_budget": {
+      "cumulative_cap": 12000.0,
+      "per_invocation_cap": 12000.0,
+      "eligible_if": "cumulative_iterations < cumulative_cap",
+      "continuation_requires_remaining_above": 26,
+      "exact_interruption_available": false,
+      "max_overshoot": 11973.0
+    },
+    "co_requirements": {
+      "continuity_max": null,
+      "field_residual_max": null,
+      "applies_to": "native_cl_stops"
+    },
+    "history_print_interval": 0
+  },
+  "uno_primal_tolerance": 0.0001,
+  "uno_dual_tolerance": 0.01,
+  "uno_loose_primal_tolerance": 0.0005,
+  "uno_loose_dual_tolerance": 0.03,
+  "max_iterations": 30,
+  "user_terminate_signal": "SIGUSR1",
+  "physical_main_separation_limit": 0.3,
+  "physical_flap_separation_limit": 0.3,
+  "optimizer_main_separation_limit": 0.3,
+  "optimizer_flap_separation_limit": 0.3,
+  "separation_measure_mode": "separatedAreaFraction",
+  "stall_slope_constraint": false,
+  "separation_optimizer_constraint": false,
+  "cf_margin_constraint": true,
+  "cf_margin_caps": {
+    "main": 0.11836228051213127,
+    "flap": 0.11836228051213127
+  },
+  "cf_margin_options": {
+    "threshold": 0.001,
+    "width": 0.0003,
+    "direction_mode": "geometricTangent",
+    "chordwise_mask": "none",
+    "reference_pressure_solver": 1250.0
+  },
+  "skewness_constraint": false,
+  "idwarp_use_rotations": false,
+  "stall_probe_delta_deg": 1.0,
+  "design_variable_scalers": {
+    "aoa": 0.2,
+    "flap_rotation": 0.2,
+    "flap_translation": 100.0,
+    "main_shape": 20.0,
+    "flap_shape": 30.0
+  },
+  "ffd_fairness": {
+    "second_difference_fraction": 0.5,
+    "main_limit_m": 0.0045,
+    "flap_limit_m": 0.003
+  },
+  "cumulative_curvature_fairness": {
+    "constraint_names": [
+      "geometry.mainCumulativeFairness",
+      "geometry.flapCumulativeFairness"
+    ],
+    "component_order": [
+      "suction",
+      "pressure"
+    ],
+    "maximum_ratio": 3.5,
+    "reference_directory": "reference/analytic_cad",
+    "edge_exclusion": 0.05,
+    "smoothing_points": 7,
+    "absolute_smoothing": 1e-06
+  },
+  "local_trust_window": {
+    "aoa_deg": 1.5,
+    "flap_rotation_deg": 3.0,
+    "flap_translation_m": 0.003,
+    "main_shape_m": 0.009,
+    "flap_shape_m": 0.006
+  }
+}

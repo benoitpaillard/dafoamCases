@@ -1,5 +1,79 @@
 # Findings, decisions and remaining risks
 
+**December 8, finite plan (user decisions):** the goal is a functioning tool,
+a stall constraint with an efficient adjoint for multi-element high-lift
+optimization near maximum lift. Mantle with fixed connectivity is the working
+mesh (+2 as check, snappy as one final cross-check). The gradient pilot is the
+last gate before one bounded optimization (go unless the main-element
+Cf-margin gradient has a wrong sign or a resolved error above 20 %); caps come
+from a baseline polar on the same mesh (0.5° before its CLmax; flap given the
+same value); incidence stays a design variable; the result is judged by polars
+of the optimized shape, with one fallback only. **Pilot result (December 9):**
+both Cf-margin adjoint gradients agree with central differences within 0.4 %
+at the smallest step wherever the sensitivity is material; one near-zero
+cross-sensitivity needed smaller steps (4.4 % at 0.0625 mm). Decision go;
+caps 0.11836 from the baseline polar (CLmax at 11.0°); the bounded
+optimization started on December 9 at 09:46 UTC (see `HANDOFF.md`).
+**Result (December 9–11):** stopped at iteration 10 on user decision with CL
+flat; best feasible design CL 3.3365 at 11.35° against 3.1489 at 10.5°.
+Polars on Mantle +1 and +2: maximum CL 3.3391 vs 3.1516 (+1) and 3.4295 vs
+3.2777 (+2), with the same design-point margin as the baseline on each mesh
+(0.5° on +1, 2.0° on +2). The tool passes the criterion fixed in advance.
+Reservation: on +2 the optimized flap shows 21 % reversed-shear area at the
+design point and a Cf margin of 0.31 against the 0.118 cap calibrated on +1;
+the flap cap (an assumption) does not transfer across meshes. Every future
+optimization stops itself after six evaluations without feasible lift
+improvement (user rule).
+
+**December 8, Cf-margin lot (results):** offline comparison, offline shape
+factor and the optional C++ mode are done; see the
+[report](../studies/cfd_validity/CF_MARGIN_AND_H_20261208.md). On 23 saved
+incompressible states a positive tangential-Cf threshold (1e-3, width 3e-4)
+gives a pre-stall signal on the aft suction side where the current sensor
+stays near zero (NLR7301 +1 / linearUpwindV: 0.0024 / 0.045 / 0.118 / 0.171 at
+6 / 10 / 12 / 13.1° against 0.003–0.006). The independently extracted shape
+factor agrees: aft-main H rises 1.70 → 2.49 and Cf = 1e-3 corresponds to
+H ≈ 2.0–2.1 on every family. Chordwise windows add nothing and are not
+retained. No cap is calibrated: the last converged state before lift loss
+reads 0.09, 0.17 or 0.29 depending on the convection scheme, the +2 mesh reads
+lower than +1 at the same incidence, and the flap sensor decreases with
+incidence. A new image (`…-gmsh-cfmargin-20261208`, id `58f9c4090743…`) carries
+the optional mode; the reference tag and legacy defaults are unchanged.
+On two frozen
+captures the old and new binaries give bit-identical legacy responses and the
+new mode matches the offline reference within 6.2e-9; a 1-rank frozen
+evaluation differs from the 8-rank one (CL by 5e-4) in the old image as well,
+unexplained, so frozen evaluations are trusted on 8 ranks only. The gradient pilot (C03) was launched on December 8
+(base 10.5°, every process from the converged base, pilot caps 0.12 / 0.04 as
+hypotheses); its results are pending. CL remains unqualified.
+
+**December 8, Cf-margin proposal:** the user requested a
+[dedicated brief](BRIEF_20261208_CF_MARGIN_AND_OFFLINE_H.md) for a positive-Cf
+threshold, optional geometric tangent/chordwise mask, an isolated primal/AD
+rebuild, one bounded derivative pilot and offline H extraction. The proposed
+scope explicitly supersedes the no-rebuild restriction, with legacy defaults
+preserved. The reported early-warning Cf sequence is not yet reproduced in
+the saved audit. This is a prepared plan, not implemented or validated work;
+14.1° +2 need not finish before implementation or initial gradient checks.
+
+**December 8 update:** the stall-constraint diagnostic campaign is authorized
+and started; see [the execution brief](BRIEF_20261208_STALL_CONSTRAINT_EXECUTION.md)
+and the latest `HANDOFF.md` entry. The reclassified December pilots do not
+establish complete CL or separation-gradient qualification. Historical statements
+below about earlier meshes/models retain their original scope.
+
+**December 8, S02 follow-up:** the [wall-field audit](../studies/cfd_validity/STALL_FIELD_AUDIT_20261208.md)
+finished with 27 extracted states / 138 inventoried cases. A postprocessing-only
+comparison reproduces both DAFoam scalars on one saved compressible state within
+1.01e-11 absolute. Keep the current sensor; LE projection bias is measured, but
+caps and physical false-negative rates remain uncalibrated. A single
+incompressible capture also finished (10°, CL 3.14726602, residual 9.99e-11).
+Its initial scalar comparison failed because the extractor rounded the recorded
+density. Using exact recorded units gives agreement within 1.19e-13 without
+rerunning CFD or changing tolerance. NLR +2 at 6/10/13.1° is available; +2 at
+14.1° was stopped for resources, and pending LUST cases did not launch after
+xargs ended. Guard implementation and gradient qualification remain outstanding.
+
 ## Current state in one page
 
 Snapshot as of October 9, 2026. Numbers are copied from the cited sections.

@@ -1,0 +1,1805 @@
+{
+ "schema_version": 1,
+ "name": "C03 Cf-margin gradient pilot",
+ "frozen": "2026-12-08, before launch",
+ "brief": "docs/BRIEF_20261208_CF_MARGIN_AND_OFFLINE_H.md",
+ "image": {
+  "tag": "dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh-cfmargin-20261208",
+  "id": "sha256:58f9c4090743f977f0d77ce6de05af6fb21675e226fbbb885f4890b2354789db"
+ },
+ "base_state": {
+  "source_case": "/home/jony/dafoamRuns/codex_stall_capture_20261208T133421Z/case",
+  "time": "8699",
+  "aoa_deg": 10.5,
+  "geometry": "archived C2 CAD/FFD (separated FFD), zero design",
+  "mesh": "Mantle +1 (m_d100_p1), fixed connectivity, IDWarp rotations off",
+  "model": "DASimpleFoam, SpalartAllmarasFv3, bounded Gauss linearUpwindV grad(U)",
+  "qualification": "residual stop 9.98679565035e-11 at 1e-10; scalar comparison passed; not a complete CFD/adjoint qualification",
+  "recorded": {
+   "CL": 3.148902222472017,
+   "main_separation": 0.037064503122073995,
+   "flap_separation": 0.002405388520405446
+  },
+  "frozen_8_rank_cf_margin": {
+   "main": 0.118362237973,
+   "flap": 0.0241620210815
+  }
+ },
+ "seed": "Every process starts from a private copy of the same template: original mesh, start fields = saved final fields of the base state (U, p, nuTilda, nut, phi). No chaining between processes; the only in-process chained legs are the two return-to-x0 noise legs.",
+ "sensor": {
+  "measureMode": "cfMargin",
+  "directionMode": "geometricTangent",
+  "CfThreshold": 0.001,
+  "CfWidth": 0.0003,
+  "CfReferencePressure_solver_units": 1250.0,
+  "surfaceMode": "suction",
+  "sideSharpness": 20.0,
+  "chordwiseMask": "none",
+  "witness": "separatedAreaFraction, tauRef 1 Pa, beta 10, parallelToFlow"
+ },
+ "environment": {
+  "FLOW_MODEL": "incompressible",
+  "BASELINE_AOA": "10.5",
+  "PRIMAL_STOP_POLICY": "residual",
+  "PRIMAL_MIN_RES_TOL": "1e-10",
+  "ENABLE_STALL_SLOPE_CONSTRAINT": "0",
+  "ENABLE_SEPARATION_CONSTRAINT": "1",
+  "SEPARATION_MEASURE_MODE": "separatedAreaFraction",
+  "SEPARATION_TAU_REF": "1",
+  "SEPARATION_SOFTPLUS_BETA": "10",
+  "IDWARP_USE_ROTATIONS": "0",
+  "PROFILE_FAIRNESS_REFERENCE_DIR": "reference/analytic_cad",
+  "ENABLE_CF_MARGIN_RESPONSE": "1",
+  "CF_MARGIN_THRESHOLD": "0.001",
+  "CF_MARGIN_WIDTH": "0.0003",
+  "ADJ_GMRES_REL_TOL": "1.0e-8",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MALLOC_ARENA_MAX": "2",
+  "HOME": "/home/dafoamuser"
+ },
+ "primal": {
+  "residual_target": 1e-10,
+  "iteration_cap": 24000,
+  "timeout_s_per_solve": 14400,
+  "mpi_ranks": 8,
+  "rule": "no gradient on a failed state; caps are never adapted"
+ },
+ "adjoint": {
+  "responses": [
+   "high_lift.aero_post.mainCfMargin",
+   "high_lift.aero_post.flapCfMargin",
+   "high_lift.aero_post.mainSeparation",
+   "high_lift.aero_post.flapSeparation"
+  ],
+  "gmres_relative_tolerance": 1e-08,
+  "gmres_max_iterations": 2000,
+  "timeout_s_total": 14400,
+  "state": "base repeat solved in the same process from the seed",
+  "CL": "measured on every primal; its adjoint is not computed or qualified in this pilot"
+ },
+ "directions": [
+  {
+   "id": "main10",
+   "group": "mainShape",
+   "index": 10,
+   "steps": [
+    0.00075,
+    0.0015,
+    0.003
+   ],
+   "unit": "m (FFD control-point displacement)"
+  },
+  {
+   "id": "aoa",
+   "group": "patchV",
+   "index": 1,
+   "steps": [
+    0.05,
+    0.1,
+    0.2
+   ],
+   "unit": "deg"
+  },
+  {
+   "id": "flaprot",
+   "group": "flapRotation",
+   "index": 0,
+   "steps": [
+    0.0625,
+    0.125,
+    0.25
+   ],
+   "unit": "deg"
+  },
+  {
+   "id": "flapty",
+   "group": "flapTranslation",
+   "index": 1,
+   "steps": [
+    0.000125,
+    0.00025,
+    0.0005
+   ],
+   "unit": "m"
+  }
+ ],
+ "candidate_caps": {
+  "status": "pilot hypotheses chosen by the user before any derivative result; not calibrated limits. They were chosen knowing the base-state values, so activity is a near-limit numerical test, not a calibration.",
+  "main": 0.12,
+  "flap": 0.04,
+  "scalers": {
+   "main": 8.333333333333334,
+   "flap": 25.0
+  },
+  "activity_rule": "scaled slack scaler*(cap - value) <= 0.05 at the base (existing contract)",
+  "expected_scaled_slack_from_frozen_values": {
+   "main": 0.01364801689166667,
+   "flap": 0.3959494729625
+  }
+ },
+ "classification": {
+  "source": "post/topology/derivatives.py classify_component, constants of studies/adaptive_topology/derivatives_design.json",
+  "coverage_factor_k": 2,
+  "relative_error_ceiling": 0.05,
+  "relative_error_target": 0.01,
+  "noise": "u_R = max(prior, range of the noise set {base, return_from_p3mm, return_from_m3mm}); prior 3e-5 for CL only, no prior transplanted to the Cf responses or witnesses",
+  "noise_priors": {
+   "high_lift.aero_post.CL": 3e-05
+  },
+  "identical_start_checks": [
+   "main10 +/-3 mm repeats against the finite-difference legs",
+   "adjoint-task base repeat against base"
+  ],
+  "identical_start_limit": 0.0001
+ },
+ "order": "phase 1: base, two noise processes, adjoint task, main10 legs; phase 2: aoa, flaprot, flapty",
+ "continuation_rule": "Phase 2 starts only if every critical phase-1 process completed and mainCfMargin in direction main10 shows no clear disagreement (contract definition) with the measured noise. A failed finite-difference leg is recorded and the level is missing.",
+ "budget": {
+  "primal_solves": 30,
+  "adjoint_right_hand_sides": 4,
+  "additional_primals_imposed_by_framework": 0,
+  "deadline_s": 86400,
+  "cpus": 8,
+  "memory": "16g",
+  "swap": "none",
+  "estimate": "earlier warm legs at 1e-10 took about 14 min and adjoints about 10 min each (pilot_c4_steps_a10); measured times of this run replace this estimate"
+ },
+ "not_covered": [
+  "flapShape",
+  "flapTranslation x",
+  "other mainShape components",
+  "combined directions",
+  "second incidence or guard scenario",
+  "CL adjoint",
+  "flap response near its cap"
+ ],
+ "jobs": [
+  {
+   "id": "base",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "base from the seed",
+   "legs": [
+    {
+     "label": "base",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": true
+  },
+  {
+   "id": "noise_main10_p3mm",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "repeat of main10 +3 mm from the seed, then return to x0 from that state",
+   "legs": [
+    {
+     "label": "main10_p3mm_repeat",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.003,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "label": "return_from_p3mm",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": true
+  },
+  {
+   "id": "noise_main10_m3mm",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "repeat of main10 -3 mm from the seed, then return to x0 from that state",
+   "legs": [
+    {
+     "label": "main10_m3mm_repeat",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.003,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "label": "return_from_m3mm",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": true
+  },
+  {
+   "id": "adjoint",
+   "phase": 1,
+   "task": "derivative_totals",
+   "role": "base repeat, then four adjoints",
+   "legs": [
+    {
+     "label": "base_repeat",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": true,
+   "totals_of": [
+    "high_lift.aero_post.mainCfMargin",
+    "high_lift.aero_post.flapCfMargin",
+    "high_lift.aero_post.mainSeparation",
+    "high_lift.aero_post.flapSeparation"
+   ]
+  },
+  {
+   "id": "main10_p0.00075",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "main10",
+   "h": 0.00075,
+   "legs": [
+    {
+     "label": "main10_p0.00075",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.00075,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "main10_m0.00075",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "main10",
+   "h": -0.00075,
+   "legs": [
+    {
+     "label": "main10_m0.00075",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.00075,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "main10_p0.0015",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "main10",
+   "h": 0.0015,
+   "legs": [
+    {
+     "label": "main10_p0.0015",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0015,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "main10_m0.0015",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "main10",
+   "h": -0.0015,
+   "legs": [
+    {
+     "label": "main10_m0.0015",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.0015,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "main10_p0.003",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "main10",
+   "h": 0.003,
+   "legs": [
+    {
+     "label": "main10_p0.003",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.003,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "main10_m0.003",
+   "phase": 1,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "main10",
+   "h": -0.003,
+   "legs": [
+    {
+     "label": "main10_m0.003",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       -0.003,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_p0.05",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "aoa",
+   "h": 0.05,
+   "legs": [
+    {
+     "label": "aoa_p0.05",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.05
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_m0.05",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "aoa",
+   "h": -0.05,
+   "legs": [
+    {
+     "label": "aoa_m0.05",
+     "increments": {
+      "patchV": [
+       0.0,
+       -0.05
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_p0.1",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "aoa",
+   "h": 0.1,
+   "legs": [
+    {
+     "label": "aoa_p0.1",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.1
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_m0.1",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "aoa",
+   "h": -0.1,
+   "legs": [
+    {
+     "label": "aoa_m0.1",
+     "increments": {
+      "patchV": [
+       0.0,
+       -0.1
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_p0.2",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "aoa",
+   "h": 0.2,
+   "legs": [
+    {
+     "label": "aoa_p0.2",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.2
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "aoa_m0.2",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "aoa",
+   "h": -0.2,
+   "legs": [
+    {
+     "label": "aoa_m0.2",
+     "increments": {
+      "patchV": [
+       0.0,
+       -0.2
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flaprot_p0.0625",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flaprot",
+   "h": 0.0625,
+   "legs": [
+    {
+     "label": "flaprot_p0.0625",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0625
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flaprot_m0.0625",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flaprot",
+   "h": -0.0625,
+   "legs": [
+    {
+     "label": "flaprot_m0.0625",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       -0.0625
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flaprot_p0.125",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flaprot",
+   "h": 0.125,
+   "legs": [
+    {
+     "label": "flaprot_p0.125",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.125
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flaprot_m0.125",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flaprot",
+   "h": -0.125,
+   "legs": [
+    {
+     "label": "flaprot_m0.125",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       -0.125
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flaprot_p0.25",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flaprot",
+   "h": 0.25,
+   "legs": [
+    {
+     "label": "flaprot_p0.25",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.25
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flaprot_m0.25",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flaprot",
+   "h": -0.25,
+   "legs": [
+    {
+     "label": "flaprot_m0.25",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       -0.25
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flapty_p0.000125",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flapty",
+   "h": 0.000125,
+   "legs": [
+    {
+     "label": "flapty_p0.000125",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.000125
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flapty_m0.000125",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flapty",
+   "h": -0.000125,
+   "legs": [
+    {
+     "label": "flapty_m0.000125",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       -0.000125
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flapty_p0.00025",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flapty",
+   "h": 0.00025,
+   "legs": [
+    {
+     "label": "flapty_p0.00025",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.00025
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flapty_m0.00025",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flapty",
+   "h": -0.00025,
+   "legs": [
+    {
+     "label": "flapty_m0.00025",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       -0.00025
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flapty_p0.0005",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flapty",
+   "h": 0.0005,
+   "legs": [
+    {
+     "label": "flapty_p0.0005",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       0.0005
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  },
+  {
+   "id": "flapty_m0.0005",
+   "phase": 2,
+   "task": "derivative_point",
+   "role": "finite-difference leg from the seed",
+   "direction": "flapty",
+   "h": -0.0005,
+   "legs": [
+    {
+     "label": "flapty_m0.0005",
+     "increments": {
+      "patchV": [
+       0.0,
+       0.0
+      ],
+      "flapRotation": [
+       0.0
+      ],
+      "flapTranslation": [
+       0.0,
+       -0.0005
+      ],
+      "mainShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "flapShape": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "critical": false
+  }
+ ]
+}

@@ -935,8 +935,11 @@ def surface_state(problem):
         return {"error": f"{type(exc).__name__}: {exc}"}
 
 
-def collect_point(problem):
-    """Unscaled design variables and responses exactly as the optimizer sees them (collective on all ranks)."""
+def collect_point(problem, extra_values=()):
+    """Unscaled design variables and responses exactly as the optimizer sees them (collective on all ranks).
+
+    ``extra_values`` names additional model outputs (study responses that are not driver responses).
+    """
     driver = problem.driver
     record = {"design_variables": plain(driver.get_design_var_values(driver_scaling=False))}
     responses = {}
@@ -945,7 +948,8 @@ def collect_point(problem):
     record["responses"] = plain(responses)
     values = {}
     for name in ("patchV", "flapRotation", "flapTranslation", "mainShape", "flapShape", "high_lift.aero_post.CD",
-                 "stall_probe.aero_post.CL", "probe_flow.patchV_probe", "high_lift.aero_post.skewness"):
+                 "stall_probe.aero_post.CL", "probe_flow.patchV_probe", "high_lift.aero_post.skewness",
+                 *extra_values):
         try:
             values[name] = plain(_get(problem, name))
         except Exception as exc:  # pragma: no cover

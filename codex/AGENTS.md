@@ -15,12 +15,21 @@ active working-case state.
   you when it is done.
 - When designing an optimization, create running scripts, launch them and
   stop your process. The user will relaunch you when it is done.
+- Every optimization run must stop itself on lift convergence: it must not
+  keep running for six evaluations without improvement of the best feasible
+  lift (user rule, December 9, 2026). Use `post/watch_lift_convergence.py
+  --stagnation-evaluations 6`, as `studies/cfd_validity/cf_opt_job.sh` does.
 
 ## Repository and scientific boundaries
 
-- SnappyHexMesh is the active reference for both exploration and validation.
-  Previous alternative-mesher experiments are historical evidence; do not
-  resume them unless the user explicitly changes this decision. See section
+- **Working mesh (user decision, December 8, 2026): Mantle with fixed
+  connectivity** for the stall-limited lift optimization tool; Mantle +2 is
+  the mesh check and snappy is used for one final cross-check only. The goal
+  is a functioning tool: a stall constraint with an efficient adjoint for
+  multi-element high-lift optimization near maximum lift. Keep the plan
+  finite (see the December 8 entry of `HANDOFF.md`): do not add qualification
+  campaigns before the optimization result has been judged by its polars.
+  Historical snappy results keep their original scope. See section
   16 of `docs/FINDINGS_AND_DECISIONS.md` for native CL stopping and reporting.
   Residual, continuity and adjoint status must be explicit; they do
   not veto the CL-only label. Full validation/restart eligibility is separate.

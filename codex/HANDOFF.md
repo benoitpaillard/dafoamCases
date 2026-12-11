@@ -1,5 +1,483 @@
 # Start here: two-element maximum-lift tool
 
+## December 11, 2026 — +2 check finished: the tool passes the agreed criterion; flap cap is the weak point
+
+- Both Mantle +2 sweeps completed on December 10 (about 10 h each). Summary
+  (`studies/cfd_validity/summarize_cf_tool_result.py`; figure
+  `studies/cfd_validity/figures/cf_tool_polars_20261209.png`; local data
+  `results/cf_margin_20261208/chain/plus2/`, `tool_polars_summary.json`):
+
+  | Mesh | Shape | Design point | CL at design | Max CL | Incidence of max | Margin |
+  |---|---|---:|---:|---:|---:|---:|
+  | +1 | baseline | 10.5° | 3.1489 | 3.1516 | 11.0° | 0.5° |
+  | +1 | optimized | 11.37° | 3.3364 | 3.3391 | 11.87° | 0.5° |
+  | +2 | baseline | 10.5° | 3.2278 | 3.2777 | 12.5° | 2.0° |
+  | +2 | optimized | 11.35° | 3.3623 | 3.4295 | 13.35° | 2.0° |
+
+- **Verdict by the criterion fixed in advance:** higher maximum CL on both
+  meshes (+0.187 / +5.9 % on +1, +0.152 / +4.6 % on +2) and the same
+  design-point margin as the baseline on each mesh. The adjoint-driven stall
+  constraint did its job on this case.
+- **Reservation, flap:** on +2 at the design point the optimized flap reads a
+  Cf margin of 0.31 (cap 0.118, calibrated on +1) with 21 % reversed-shear
+  area, against 7 % for the baseline at 10.5°. The flap cap was an assumption
+  (same value as the main element) and does not transfer to the finer mesh.
+- Incidence steps: 0.25° on +1, 0.5° on +2. The last optimized +2 point
+  (14.35°) hit the 12000 cap with CL oscillating 3.36–3.47: not converged,
+  past the maximum.
+- Not done: the single snappy cross-check; a flap-specific cap; a second
+  round re-centred on this design; 3-D walls. One geometry, one optimization,
+  steady RANS; no global-maximum claim.
+
+## December 9, 2026, 18:40 Paris — optimization stopped on user decision; Mantle +2 check RUNNING
+
+- **User decision:** stop the optimization now, do the +2 check, and make
+  every future optimization stop itself on lift convergence ("this should not
+  keep running for 6 iterations without improvement").
+- **Optimization stopped cleanly** at 17:37 UTC (SIGUSR1, exit 0) after 16
+  evaluations / 10 optimizer iterations. Final best feasible design
+  (`best.json`, evaluation 15): **CL 3.33651 at 11.353°**, +0.1876 over the
+  3.14890 start; both Cf margins at the 0.11836 cap. It is essentially
+  evaluation 9 (CL 3.33640 at 11.370°), whose +1 polar already exists
+  (maximum CL 3.3391 at 11.87°, 0.5° margin); that polar was not rerun. The
+  armed validation driver was stopped for that reason.
+- **Stagnation stop for future runs:** `post/watch_lift_convergence.py` gained
+  `--stagnation-evaluations N` (stop when the best feasible lift has not
+  improved by more than `--improvement-tol` over N distinct evaluations,
+  accepted or rejected; duplicates of one design count once; nothing stops
+  before a feasible point exists). `studies/cfd_validity/cf_opt_job.sh` now
+  runs it with N = 6, improvement 5e-4, feasibility 2e-3, terminating the MPI
+  job at the committed history (`opt/status.json` = `stopped_no_improvement`).
+  On this run's history it would have stopped after evaluation 12. Rule added
+  to `AGENTS.md`. Tests: 6 in `post/test_watch_lift_convergence.py`.
+- **Mantle +2 check launched 17:38 UTC**
+  (`studies/cfd_validity/launch_cf_plus2_check.py`, record
+  `results/cf_margin_20261208/chain/plus2_launch.json`): mesh
+  `m_d100_p2_g0.20` (173,375 cells, same CAD), optimized shape obtained by the
+  same FFD/IDWarp deformation. One upward incidence sweep per shape, cold
+  start at the first incidence then each from the previous one:
+  baseline 10.5 to 13.5° (step 0.5°) in `codex-cf-plus2-base-20261209t173831z`,
+  optimized 10.85 to 14.35° in `codex-cf-plus2-opt-20261209t173831z`.
+  Residual target 1e-7, iteration cap 12000 per incidence, both Cf margins
+  recorded. Both started iterating (about 0.5 s per iteration).
+  - Status: `ssh jony3 'for s in base opt; do cat /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/plus2/$s/status.json /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/plus2/$s/pilot.log; done'`
+  - Results: `plus2/<base|opt>/results/<shape>_sweep/derivative.json` (one leg
+    per incidence). The runner marks the process `failed` if any incidence
+    lacks a residual stop at 1e-7 or does not converge; the legs before it
+    are still valid data. A capped or failed incidence is not a physical
+    stall label by itself.
+  - Reading: the tool passes the mesh check if the optimized shape has a
+    higher maximum CL than the baseline on +2 as well, with a design-point
+    margin no smaller than the baseline's on that mesh.
+- Still not done: the single snappy cross-check.
+
+## December 9, 2026, 18:20 Paris — interim polar of the optimized shape: gain and margin hold on +1
+
+- A polar of the best feasible design so far (evaluation 9) ran in the second
+  slot (`studies/cfd_validity/launch_cf_interim_polar.py`; remote
+  `optpolar_interim_20261209T150026Z/`, local copy
+  `results/cf_margin_20261208/chain/optpolar_interim/`). Nine incidences, each
+  from the baseline seed, residual 1e-8, all converged.
+- **Maximum CL 3.3391 at 11.87°** against 3.1517 at 11.0° for the baseline on
+  the same mesh (+0.187, +5.9 %). **The design point (11.37°, CL 3.3364) is
+  0.5° before the optimized shape's maximum**, the same margin as the baseline
+  (10.5° vs 11.0°) that was used to set the cap. Incidence step 0.25°.
+- From the baseline seed the design point gives CL 3.33636 against 3.33640 in
+  the optimization: the result does not depend on the optimizer's path.
+- Below the design incidence the flap sensor exceeds its cap (0.19 at 10.37°):
+  the cap holds at the design point only.
+- Table in the report (section on the optimization). Scope: one geometry, one
+  mesh level, steady RANS, interim design. **Not done:** Mantle +2 check,
+  snappy cross-check.
+- At 17:20 UTC the optimization was still at iteration 9, rejecting trial
+  steps with a shrinking trust radius (CL flat at 3.336, design on its window
+  bounds). It runs until 30 iterations or 72 h unless stopped; a clean stop is
+  SIGUSR1 to the solver processes inside the container. The armed validation
+  step then reruns the polar on the final best design.
+
+## December 9, 2026, 15:50 Paris — optimization at iteration 9 of 30; validation polar armed
+
+- **Interim optimization state (14:46 UTC, not a result):** 11 evaluations,
+  9 optimizer iterations, about 33 minutes each. Best feasible so far
+  (evaluation 9): **CL 3.3364 at 11.37°** against 3.1489 at the start (+0.1875,
+  +6.0 %), `mainCfMargin` 0.11855 and `flapCfMargin` 0.11816 (cap 0.11836;
+  worst scaled violation 1.6e-3). CL has been flat since iteration 4.
+- **The design sits on its window bounds:** flap rotation +3.0°, flap
+  translation (+3 mm, −3 mm), seven of 14 main control points at ±9 mm and six
+  of 10 flap control points at ±6 mm. Further gain needs a wider window or a
+  re-centred second round; this run cannot show it.
+- **Validation step armed** (`studies/cfd_validity/arm_cf_validation.py`,
+  `driver_v4.sh`): when the optimization container exits, `cf_opt_best.py`
+  selects the largest-CL evaluation whose every constraint holds within 2e-3
+  (scaled) from `OptView.hst`, writes `best.json`, and a polar of that shape
+  runs in `codex-cf-optpolar-20261208t180001z`: nine incidences from −1° to
+  +1.5° around its design incidence, each from the baseline seed, residual
+  1e-8, as the baseline calibration polar. Results in `optpolar/results/`;
+  status in `validation_status.json` (`waiting_for_optimization`,
+  `best_design`, `optimum_polar`, `finished`, or `stopped_…`).
+  - Status: `ssh jony3 'cat /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/validation_status.json; cat /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/optpolar/pilot.log'`
+- **Still not prepared:** the Mantle +2 check (needs +2 meshes of the baseline
+  and of the optimized shape) and the single snappy cross-check.
+- History scaling, for whoever reads `OptView.hst`: values are driver-scaled
+  (incidence ×0.2, flap rotation ×0.2, translation ×100, main ×20, flap ×30,
+  objective −CL, Cf margins divided by the cap).
+
+## December 9, 2026, 10:46 Paris — pilot done, go, optimization RUNNING
+
+- **Pilot completed** (28 processes, 30 primals, four converged adjoints) at
+  02:05 UTC. Both Cf-margin adjoint gradients agree with central differences
+  within 0.4 % at the smallest step wherever the sensitivity is material
+  (main shape, incidence, and for the flap both of its motions). Full table:
+  [report, section C03](studies/cfd_validity/CF_MARGIN_AND_H_20261208.md).
+  The 5 % contract labels are mostly `inconclusive` for formal reasons (no
+  truncation estimate at the smallest step, Taylor band), not disagreement.
+- **The go rule first returned no-go** on one row: main-element Cf margin
+  along flap y-translation (FD 0.0945 / 0.160 / 0.297 per metre at 0.125 /
+  0.25 / 0.5 mm against an adjoint of 0.0696; error falling as h²; Richardson
+  0.0727). The rule was not overridden: four legs at 0.0625 and 0.03125 mm
+  were added (`studies/cfd_validity/extend_cf_pilot.py`, expectation written
+  first). Result: **0.0728 at 0.0625 mm (4.4 % from the adjoint)**; 0.033 at
+  0.03125 mm, noise-dominated (the second expectation, 0.071, was not met;
+  the x0-return noise estimate of 2.3e-7 probably understates leg-to-leg
+  scatter). With the unchanged rule the decision is go. That sensitivity is
+  tiny anyway (2e-4 over the whole ±3 mm window, 0.2 % of the cap).
+- **Calibration polar** (seven incidences, 1e-8): largest CL 3.15165 at 11.0°;
+  cap = sensor value at 10.5° = **0.11836** on both elements. The 10.5° base
+  state therefore starts exactly on the main-element constraint.
+- **Optimization started 09:46 UTC** in `codex-cf-opt-20261208t180001z`
+  (32 GiB): maximize CL, incidence free, `mainCfMargin` and `flapCfMargin`
+  ≤ 0.11836, residual 1e-10, iteration cap 12000, 30 optimizer iterations or
+  72 h. Case: `/home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/opt/case/`
+  (`OptView.hst`, `opt_Uno.txt`, `logs/run_driver.log`,
+  `logs/optimizer_settings.json`); `opt/status.json` and `opt/exit.json`.
+  - Status: `ssh jony3 'cat /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/status.json /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/opt/status.json; tail -20 /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/opt/case/opt_Uno.txt'`
+  - The optimization path had only a model-construction check before this
+    run; its first iterations are the real test.
+  - First iteration confirmed at 10:10 UTC: initial point CL 3.148903; three
+    adjoints converged (CL 578, mainCfMargin 586, flapCfMargin 593 GMRES
+    iterations; nonOrtho trivial); first trial step solved to 1e-10 with
+    CL 3.2035 at 10.255°, main Cf margin 0.090 (below the cap) and flap Cf
+    margin 0.173 (above the 0.118 cap, so that trial is infeasible on the
+    flap and the optimizer has to pull back). 17 of 32 GiB in use. This shows
+    the loop runs end to end; it is not an optimization result.
+- **Observation to keep in mind:** along incidence the central differences of
+  CL at 10.5° are −0.0087 / −0.0048 / +0.0020 per degree for 0.05 / 0.1 / 0.2°
+  while the polar rises towards 11°: CL ripples at the tenth-of-a-degree
+  scale with an amplitude near 1e-3. The objective is noisy at that level;
+  the two Cf constraints are not.
+- **Next (not prepared):** export the best feasible design, then polars of
+  baseline and optimum on Mantle +1 and +2. One fallback only if margin was
+  lost (same sensor at +0.5°).
+- Local copies: `results/cf_margin_20261208/pilot/` (results, `analysis.json`),
+  `chain/remote/` (polar results, decisions), `chain/caps_preview.json`.
+
+## December 9, 2026, 00:20 Paris — pilot adjoint OOM at 16 GiB; restarted with 32 GiB, chain re-armed
+
+- The pilot stopped at 20:40 UTC on December 8: base and both noise processes
+  completed, then the adjoint task was killed by the 16 GiB container limit
+  (`OOMKilled=true`, exit 137) while forming the mesh-coordinate product,
+  after the first adjoint solve had converged (586 GMRES iterations). This is
+  an infrastructure failure, not a physical or gradient result.
+- The first chain driver then stopped with a misleading `stopped_no_go`: its
+  analysis script crashed on a path default (fixed in
+  `studies/cfd_validity/cf_pilot_analysis.py`). No decision had been taken.
+- Restart at 23:20 UTC (`studies/cfd_validity/rearm_cf_tool_chain.py`, record
+  `results/cf_margin_20261208/chain/rearm.json`): pilot container limit raised
+  to **32 GiB** (deviation from the brief's 16 GiB) and restarted with the same
+  frozen plan; completed processes are skipped, the failed attempt is kept as
+  `results/adjoint.attempt_20261208T232000Z`. The 24 h pilot deadline still
+  counts from 17:30 UTC on December 8.
+- The baseline calibration polar now runs in parallel in the second slot
+  (`codex-cf-polar-20261208t180001z`, primal only, 16 GiB): it does not depend
+  on the pilot verdict. NLR +2 / 14.1° had finished, so both slots were free.
+- Driver v2 (`driver_v2.sh` in the chain root): pilot verdict, wait for the
+  polar, caps, then the optimization with a 32 GiB limit. New terminal state
+  `stopped_analysis_failed` (distinct from a no-go). Status commands unchanged.
+- Measured cost: the 1e-10 solves took 29 to 45 minutes each (noise
+  processes 5360 s and 3429 s for two solves), not the 14 minutes estimated.
+  The 24 remaining finite-difference legs may not all fit before the pilot
+  deadline; the go rule uses the directions that were run.
+- **Amendment before the optimization starts (user, December 9: long
+  convergence is acceptable if it secures the adjoint and the optimizer's
+  choices):** the optimization now solves to **1e-10**, the tolerance at which
+  the pilot verifies the gradients (was 1e-8), with an iteration cap of 12000
+  (was 8000) and a 72 h limit (was 48 h). The driver was replaced at 23:30 UTC
+  (`rearm_cf_tool_chain.py --driver-only`, record `rearm_driver_only.json`);
+  `cf_chain_plan.json` carries the amendment. The calibration polar, already
+  running, stays at 1e-8 / 8000: the caps are working values.
+- **Adjoint task confirmed under 32 GiB (00:04 UTC, December 9):** completed in
+  2627 s, four adjoint solves converged (586 / 593 / 587 / 558 GMRES
+  iterations, PETSc reason 2), no OOM. The finite-difference legs have
+  started. The polar had five of seven incidences done (about 7 min each at
+  1e-8). This confirms the restart, not a gradient verdict.
+- NLR +2 / 14.1° result (not yet analysed): cap of 30000 iterations reached,
+  source label `not_converged`, CL between 0.15 and 2.98 over the last window.
+  A cap or non-convergence is not a physical stall label.
+
+## December 8, 2026, 19:01 Paris — finite plan agreed; optimization chain armed behind the pilot
+
+User decisions: the goal is a working tool (stall constraint with an efficient
+adjoint, multi-element high lift near maximum lift), not open-ended
+qualification. **Mantle with fixed connectivity is the working mesh**, +2 the
+check, snappy one final cross-check. The gradient pilot is the last gate
+before an optimization; the physical check moves to the polars of the
+optimized shape.
+
+- **Go rule (frozen before any pilot derivative was seen):** no-go only if the
+  main-element Cf-margin gradient has a wrong sign or is off by more than 20 %
+  at every resolved step in a direction that was run. The 5 % contract status
+  is still reported.
+- **Caps:** main cap = baseline sensor value 0.5° before the incidence of its
+  largest converged CL, from a 7-point baseline polar on the same mesh
+  (10 to 12°, each from the 10.5° seed, residual 1e-8, iteration cap 8000).
+  The flap cannot be calibrated by an incidence polar (its sensor decreases
+  with incidence): it gets the same value. Both are working values.
+- **Optimization:** `run_driver`, Uno, 30 iterations or 48 h; maximize CL with
+  incidence, flap position and both shapes free; `mainCfMargin` and
+  `flapCfMargin` below the caps plus the existing geometric constraints;
+  witnesses recorded without adjoint. Window: ±1.5°, ±3° flap rotation,
+  ±3 mm flap translation, ±9 mm main and ±6 mm flap control points (three
+  times the documented per-remesh windows; not separately verified, a
+  mesh-quality failure rejects the step). 8 CPUs / 16 GiB.
+- **Chain armed on jony3**, root `/home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/`:
+  a detached host driver waits for the pilot container, applies the go rule,
+  runs the calibration polar (`codex-cf-polar-20261208t180001z`), computes
+  `caps.json`, then starts the optimization (`codex-cf-opt-20261208t180001z`).
+  One container at a time, never more than one other codex container. A
+  one-CPU model-construction check of the optimization problem passed.
+  - Status: `ssh jony3 'cat /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/status.json; tail -20 /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z/chain.log'`
+  - Stages: `waiting_for_pilot`, `pilot_decision`, `calibration_polar`,
+    `optimization`, then `finished`; or `stopped_no_go` / `stopped_no_caps`.
+  - Files: `pilot_decision.json`, `pilot_analysis.json`, `polar/results/`,
+    `caps.json`, `opt/case/` (`OptView.hst`, `opt_Uno.txt`, `logs/run_driver.log`),
+    `opt/exit.json`.
+  - To cancel before it proceeds: `ssh jony3 'pkill -f "driver.sh /home/jony/dafoamRuns/codex_cf_chain_20261208T180001Z"'`.
+  - Do not `docker start` the pilot container while the chain is armed: the
+    driver would consider the pilot finished at its next exit.
+- **After the optimization (not prepared yet):** export the best feasible
+  design, then polars of baseline and optimum on Mantle +1 and +2. The tool
+  works if the optimum has a higher CLmax on both meshes and stalls no
+  earlier relative to its design point. One fallback only if margin was lost:
+  add the same sensor at +0.5° and rerun once.
+- Not covered: 3-D walls (the tangent projection refuses non-extruded
+  walls), calibrated flap limit, CL adjoint qualification (5 % shape bias
+  accepted as a known risk).
+- Code: `runScript.py` (`ENABLE_CF_MARGIN_CONSTRAINT`, `CF_MARGIN_MAIN_CAP`,
+  `CF_MARGIN_FLAP_CAP`, `ENABLE_SEPARATION_OPT_CONSTRAINT`,
+  `DERIVATIVE_TOTALS_OF`); `studies/cfd_validity/`: `cf_chain_plan.json`,
+  `cf_polar_plan.json`, `make_cf_chain_plan.py`, `cf_caps_from_polar.py`,
+  `cf_opt_job.sh`, `launch_cf_tool_chain.py`, `cf_pilot_analysis.py`
+  (`tool_decision`). 20 offline tests pass (`post/test_cf_margin.py`).
+
+## December 8, 2026 — Cf-margin lot: offline stages done, image built, gradient pilot running
+
+Work launched from [the Cf-margin and H brief](docs/BRIEF_20261208_CF_MARGIN_AND_OFFLINE_H.md).
+Full results: [report](studies/cfd_validity/CF_MARGIN_AND_H_20261208.md).
+No optimization was run. The offline stages, the build and the frozen
+comparison used no primal or adjoint; the gradient pilot (last bullet) does.
+The NLR +2 / 14.1° restart and wingopt were not touched.
+
+- **C01 passed.** 23 incompressible saved states (299 files, hashed) compared
+  offline. On NLR7301 +1 / linearUpwindV the current sensor stays at
+  0.003–0.006 until stall; the candidate (tangential Cf, threshold 1e-3,
+  width 3e-4, suction mask, no chordwise window) reads 0.0024 / 0.045 / 0.118 /
+  0.171 at 6 / 10 / 12 / 13.1°. The signal sits on the aft suction side, not in
+  masked or saturated faces. Chordwise windows only change the denominator and
+  are not retained. No cap is proposed: the last converged state before lift
+  loss reads 0.09 (LUST), 0.17 (linearUpwindV) or 0.29 (cubic).
+- **H01 consistent.** Aft-main shape factor rises 1.70 → 2.49 (NLR +1) and is
+  2.42 / 2.62 on the codex captures at 10 / 10.5°. Cf = 1e-3 corresponds to
+  H ≈ 2.0–2.1 on every family. H is not usable on the flap (under-resolved or
+  merged with the main wake).
+- **C02 code.** `DAFunctionWallShearStressSoftplus` gained `measureMode=cfMargin`,
+  `directionMode=geometricTangent` and `chordwiseMask=smoothWindow`; absent
+  options keep the previous computation. `runScript.py`: optional responses
+  `mainCfMargin` / `flapCfMargin` (`ENABLE_CF_MARGIN_RESPONSE=1`, threshold and
+  width mandatory) and a `function_values` task (functions on the state read
+  from disk, original and ADR libraries, no primal).
+- **New image, reference tag untouched:**
+  `dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh-cfmargin-20261208`,
+  id `sha256:58f9c4090743f977f0d77ce6de05af6fb21675e226fbbb885f4890b2354789db`,
+  parent `9ad739b9ae4c…`. Built in a limited container (8 CPUs, 16 GiB, 4 jobs)
+  and committed after verification; original and ADR libraries rebuilt, ADF
+  not rebuilt (it never carried this function). Evidence on jony3:
+  `/home/jony/dafoamRuns/codex_cf_margin_build_20261208T150205Z/`.
+- **Frozen-field comparison (no primal), tolerance `max(1e-8, 1e-6*|ref|)`.**
+  Old vs new image on legacy options: 12 values bit-identical. Original vs
+  ADR library: 144 identical. New C++ `cfMargin` vs offline reference: 16
+  values, max error 6.2e-9. Zero-threshold limit equals the witness exactly.
+  8-rank frozen values reproduce the primal record (witnesses within 2e-12 at
+  10°, 5e-9 at 10.5°). **The 1-rank vs 8-rank check fails (22 of 40), identically
+  in the old image:** 1-rank CL 3.146784 vs 3.147266 at 10°. An offline force
+  recomputation from the files gives 3.147266020, so the serial frozen
+  evaluation is the outlier; cause not established (about 40 % of the viscous
+  lift, pointing at wall `nut` values after initialisation). Use
+  `function_values` on 8 ranks only until explained. Remote root
+  `/home/jony/dafoamRuns/codex_cf_equivalence_20261208T152106Z/`; the earlier
+  `…T150843Z` attempt lacked the boundary-condition update and is not used.
+- **Tests.** 15 new offline tests pass (`post/test_cf_margin.py`); 37 of 39 test
+  scripts pass individually. `migration/check_project.sh` still stops on the
+  known missing FFD fixtures (`test_apply_ffd_perturbation.py`,
+  `test_workflow_steps.py`); not repaired here. Handoff manifest: 2334 files.
+- **C03 gradient pilot LAUNCHED, 18:30 Paris (17:30 UTC).** User choices: base
+  state 10.5°, converged base fields as the seed of every process, pilot caps
+  0.12 (main) / 0.04 (flap) as hypotheses. Frozen plan
+  `studies/cfd_validity/cf_pilot_plan.json` (28 processes, 30 primals, four
+  adjoint right-hand sides: `mainCfMargin`, `flapCfMargin`, `mainSeparation`,
+  `flapSeparation`; CL measured, its adjoint not computed). Directions main10
+  (0.75/1.5/3 mm), AOA (0.05/0.1/0.2°), flapRotation (0.0625/0.125/0.25°),
+  flapTranslation y (0.125/0.25/0.5 mm). Residual 1e-10, cap 24000, 4 h per
+  solve, GMRES 1e-8, 24 h global deadline, 8 CPUs / 16 GiB / no swap.
+  Container `codex-cf-pilot-20261208t172952z`, root
+  `/home/jony/dafoamRuns/codex_cf_pilot_20261208T172952Z/`. Phase 2 (AOA and
+  the two flap motions) starts only if the base, noise and adjoint processes
+  completed and `mainCfMargin` along main10 shows no clear disagreement.
+  - Status: `ssh jony3 'cat /home/jony/dafoamRuns/codex_cf_pilot_20261208T172952Z/status.json; cat /home/jony/dafoamRuns/codex_cf_pilot_20261208T172952Z/pilot.log'`
+  - Per process: `results/<job>/record.json`, `derivative.json`, `run.log.gz`,
+    `final_fields.tar.gz`; `results/continuation.json` after phase 1.
+  - Terminal states in `status.json`: `completed`, `stopped_before_phase2`,
+    `stopped_critical_job_failed`, `deadline_reached`. A timeout or OOM is a
+    budget/infrastructure failure, not a physical conclusion.
+  - Resume after inspection: `ssh jony3 'docker start codex-cf-pilot-20261208t172952z'`
+    skips completed processes with the same plan hash, keeps failed attempts
+    aside, and does not extend the 24 h deadline (counted from the first start).
+  - Afterwards: copy `results/` and run
+    `python3 studies/cfd_validity/cf_pilot_analysis.py --plan studies/cfd_validity/cf_pilot_plan.json --results <copy> --output <copy>/analysis.json`.
+  - Known risk: the adjoint runs under the brief's 16 GiB limit, while earlier
+    pilots had 24 GiB.
+  - Start confirmed at 17:39 UTC: process `base` completed in 534 s with a
+    residual stop at 9.994e-11 (CL 3.14890309, `mainCfMargin` 0.11836201,
+    `flapCfMargin` 0.02416220, witnesses 0.03706425 / 0.00240539); the first
+    noise process was running, 2 GiB of 16 GiB in use. This confirms the
+    launch only, not a result.
+  - Nothing collects or analyses the results automatically.
+- Reproduce / inspect: commands at the end of the report. Local outputs under
+  `studies/cfd_validity/results/cf_margin_20261208/` (git-ignored).
+
+## December 8, 2026 — Cf-margin / offline H brief prepared
+
+Read [the Cf-margin and H brief](docs/BRIEF_20261208_CF_MARGIN_AND_OFFLINE_H.md)
+for the proposed optional C++ sensor, offline comparison, isolated primal/AD
+rebuild and bounded gradient pilot. It supersedes the earlier no-rebuild
+restriction for this work while preserving the legacy sensor and defaults.
+The reported Cf trend still needs reproduction. Work can proceed before
+14.1° finishes; final calibration needs the +2 result assessed.
+This handoff records preparation only: no new build, pilot or sensor change
+was performed. Initial pilot budget: one state, four directions, at most
+30 primals/four adjoint right-hand sides, with an independent 24 h deadline.
+H extraction needs saved volume fields; missing fields do not trigger CFD.
+
+## December 8, 2026, 15:00 Paris — NLR +2 / 14.1° resumed
+
+- Explicit user request: restart 14.1°. Launched **one MPI-8 job**, Docker
+  quota 8 CPUs, memory 16 GiB/no swap, pinned image `9ad739b9ae4c…`.
+  Container `codex-nlr-resume-20261208t141000z`; actual start recorded in
+  `launch.json` (the directory suffix is an identifier, not the actual start time).
+- Remote root `/home/jony/dafoamRuns/codex_nlr_resume_20261208T141000Z/`.
+  The original stopped case remains intact. All 40 recorded checkpoint hashes
+  verified before/after copying; the full copied input has its own manifest.
+  Confirmed advancing from 1790 to 1799, eight native `simpleFoam` ranks.
+- Same NLR7301 Mantle +2 mesh, linearUpwindV, standard SA and original cold
+  branch resumed from 1790. CL-only stopping uses the archived `cfdv.py`,
+  trailing 500 iterations, checks at 2000, 4000, …, absolute cap **30000**.
+  Residuals/continuity are logged; no adjoint or full-validation claim.
+- New restart tools: `studies/cfd_validity/nlr7301/launch_resume_nlr.py` and
+  `resume_nlr.py`. The worker retains decomposed fields and reconstructs the
+  final state; Cp extraction and scientific interpretation remain follow-up work.
+  Syntax and lightweight restart/checkpoint checks passed. Historical handoff
+  manifest: 2334 files verified. No LUST queue restarted; wingopt untouched.
+- Inspect: `ssh jony3 'cat /home/jony/dafoamRuns/codex_nlr_resume_20261208T141000Z/status.json'`.
+  Solver log: `case/logs/resume_solver.log`; final output: `case/result.json`.
+  After investigating any failure, resume the same preserved job with
+  `ssh jony3 'docker start codex-nlr-resume-20261208t141000z'`.
+  Local launch evidence: `studies/cfd_validity/results/stall_20261208/nlr_14p1_resume/`.
+- The separate 10.5° guard capture completed at 14:51 Paris; its fields and
+  comparison still need retrieval/review. Only NLR restart and wingopt are active.
+
+## December 8, 2026 — NLR7301 resource limit (user request)
+
+- User requested stopping the running NLR7301 +2/14.1°/linearUpwindV case
+  and limiting that campaign to **two concurrent MPI jobs of eight ranks each**.
+- Applied on jony3 to `codex-nlr7301`: xargs received SIGUSR2 **once**, reducing
+  its live limit from 3 to 2; Docker CPU quota is now 16. The original process
+  command line still displays `-P 3`; do not send the signal again by mistake.
+- 14.1° stopped cleanly through OpenFOAM `stopAt writeNow`, at iteration 1790.
+  All eight decomposed states, including wallShearStress, remain in
+  `/home/jony/dafoamRuns/codex_nlr7301_20261207T205116Z/cases_nlr/nlr_nlr_m_d100_p2_g0.20_a14.1_luv/`.
+  `user_stop.json` blocks automatic reruns/cleanup. It is a resource stop,
+  not a convergence or physical-stall result. Explicit restart preparation
+  is needed to resume it; do not run the old destructive case initializer.
+- 10° and 13.1° finished at 8000/10000 iterations, CL mean 2.78751797/3.05244800,
+  source CL label `converged`. Cp postprocessing failed on filename discovery;
+  raw Cp and reconstructed solution fields exist. This is not adjoint qualification.
+- **Correction after completion:** killing the stopped case's supervisor caused
+  xargs to end the pending queue after the two active cases completed. The four
+  +2/LUST cases did **not** run. The NLR container exited 0 at 11:26 UTC. No
+  automatic restart is planned. For future live cancellation, avoid killing an
+  xargs child if the pending queue must survive; have the worker exit normally.
+  Other campaigns were untouched. The two-slot limit remains in the scripts.
+- Local and remote NLR scripts retain the 2×8 limit and respect the stop marker.
+  Evidence: `studies/cfd_validity/results/stall_20261208/nlr_resource_change.json`;
+  remote `logs/resource_change_20261208.json`, including 40 checkpoint-field
+  SHA-256 hashes, process verification and backed-up scripts. Shell syntax passes.
+
+## December 8, 2026 — stall-constraint work authorized and started
+
+Read [the execution brief](docs/BRIEF_20261208_STALL_CONSTRAINT_EXECUTION.md)
+before continuing this work. The user authorized reclassification, offline
+wall-field audit, preliminary calibration, then a gated guard/gradient pilot.
+No shape optimization is authorized by this campaign.
+
+- 20 pilot cases / 170 files collected read-only from jony3 with SHA-256 checks.
+- 40 numerical comparisons reclassified with truncation and Taylor tests:
+  [results](studies/cfd_validity/STALL_RECLASSIFICATION_20261208.md).
+  CL remains unqualified; several separation components fail or are inconclusive.
+  The historical pilot paths do not satisfy the full T07 experiment contract.
+- The old brief and CFD conclusions have been corrected. The limiter remains
+  a hypothesis; CD does not establish CL partial correctness.
+- S02 audit **finished**, exit 0: 138 cases, 27 extracted states, 106 missing
+  wall fields, 3 unfinished cases excluded, 2 missing incidences, no extraction
+  error. [Full report](studies/cfd_validity/STALL_FIELD_AUDIT_20261208.md).
+  Remote root `/home/jony/dafoamRuns/codex_stall_audit_20261208/`; local frozen
+  data `studies/cfd_validity/results/stall_20261208/fields/` (193 files verified).
+- A native postprocessing-only check on a private copy of `yp_mantle_a13`
+  reproduces both saved DAFoam scalars within 1.01e-11 absolute. Scope: one
+  compressible state, not gradients or all models. No source fields changed.
+  Keep the current C++ sensor. The LE projection effect is measurable but
+  does not yet justify a replacement. Caps and false-negative rates remain
+  undetermined; production incompressible polar fields are missing here.
+- The 10° incompressible capture **finished**: residual 9.99098e-11 at 8102,
+  CL 3.147266020226, about 3281 s. The original container exited 1 because the
+  offline extractor used rounded rho=1.22523 instead of the recorded
+  1.2252256827617731. Version 2 uses exact recorded units and comparison now
+  agrees within 1.19e-13, with unchanged tolerance and no new CFD.
+  Frozen evidence: `studies/cfd_validity/results/stall_20261208/capture_frozen/`
+  (580 files SHA-256 verified); corrected analysis `capture_corrected/` and
+  remote `codex_stall_audit_20261208/s02_followup/capture_validation.json`.
+  Original failed comparison/status are retained: do not restart that container.
+- NLR follow-up: three +2 fields extracted, 14.1° explicitly `stopped_by_user`.
+  At 13.1°, S_main decreases from 0.00641070 (+1) to 0.00193561 (+2), while
+  CL increases by 0.0251. Caps remain mesh/model dependent and uncalibrated.
+- Next bounded experiment: a **single 10.5°** cold capture, same code/CAD/FFD
+  and original Mantle +1 mesh as 10°, to assess the proposed +0.5° guard point.
+  One MPI-8 slot, 16 GiB/no swap, residual 1e-10 / cap 24000 / timeout 4 h.
+  No NLR resumption, no adjoint, no optimization. Launcher takes `--aoa` and
+  a separate `--record`; never overwrite the 10° launch record.
+  **Launched December 8 at 14:34 Paris; completed at 14:51 Paris**:
+  `codex-stall-capture-20261208t133421z`, remote root
+  `/home/jony/dafoamRuns/codex_stall_capture_20261208T133421Z/`.
+  Local record `studies/cfd_validity/results/stall_20261208/capture_10p5_launch.json`.
+  Inspect `status.json`, `case/logs/run_primary.log`, then `comparison.json`.
+  Retrieval and scientific review remain pending; see the newer NLR restart above.
+- No production solver/constraint configuration changed. The new guard is
+  **not implemented yet**; calibration and its integration follow the audit.
+- Checks: 19 diagnostic tests pass (including exact-unit and user-stop regressions); existing derivative suite
+  39 tests, one skipped (first session, not rerun without relevant changes).
+  Global project checks stop on three errors from missing/inconsistent FFD
+  perturbation fixtures (including `topology_perturb_main_p3mm/FFD/twoElementFFD.xyz`),
+  unrelated to these edits. The 2,334-file historical bundle verifies.
+- Orchestra remains disabled. Preserve wingopt; NLR7301 restart is described above.
+
 ## Flow model switch — December 2026: incompressible `DASimpleFoam` is the default
 
 User decision: the chain now runs incompressible steady RANS (`FLOW_MODEL=incompressible`, same Re,

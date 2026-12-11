@@ -1,0 +1,92 @@
+{
+ "go": true,
+ "reason": "no wrong sign and no resolved error above 0.2 on the main element",
+ "limit": 0.2,
+ "directions": {
+  "main:main10": {
+   "verdict": "ok",
+   "best_relative_error": 2.7857721693144095e-06,
+   "relative_errors": {
+    "0.00075": 2.7857721693144095e-06,
+    "0.0015": 0.0021584970641362043,
+    "0.003": 0.002209279884363282
+   },
+   "contract_status": "inconclusive"
+  },
+  "main:aoa": {
+   "verdict": "ok",
+   "best_relative_error": 0.003672971685720015,
+   "relative_errors": {
+    "0.05": 0.003672971685720015,
+    "0.1": 0.02250132268358762,
+    "0.2": 0.05635632131725095
+   },
+   "contract_status": "inconclusive"
+  },
+  "main:flaprot": {
+   "verdict": "ok",
+   "best_relative_error": 0.004769970144471855,
+   "relative_errors": {
+    "0.0625": 0.18760263379422001,
+    "0.125": 0.19666760361804708,
+    "0.25": 0.004769970144471855
+   },
+   "contract_status": "fail"
+  },
+  "main:flapty": {
+   "verdict": "ok",
+   "best_relative_error": 0.04418088617454013,
+   "relative_errors": {
+    "3.125e-05": 1.117493904148147,
+    "6.25e-05": 0.04418088617454013,
+    "0.000125": 0.263821382722049,
+    "0.00025": 0.5648902494112801,
+    "0.0005": 0.7655468514490005
+   },
+   "contract_status": "fail"
+  },
+  "flap:main10": {
+   "verdict": "ok",
+   "best_relative_error": 0.0013820749023790483,
+   "relative_errors": {
+    "0.00075": 0.0016313114960078033,
+    "0.0015": 0.0013820749023790483,
+    "0.003": 0.0034652753940510477
+   },
+   "contract_status": "inconclusive"
+  },
+  "flap:aoa": {
+   "verdict": "ok",
+   "best_relative_error": 0.0005809496497771465,
+   "relative_errors": {
+    "0.05": 0.0005809496497771465,
+    "0.1": 0.001746361573165584,
+    "0.2": 0.00848183573499573
+   },
+   "contract_status": "inconclusive"
+  },
+  "flap:flaprot": {
+   "verdict": "ok",
+   "best_relative_error": 0.0016245173532399963,
+   "relative_errors": {
+    "0.0625": 0.0016245173532399963,
+    "0.125": 0.01904076340227705,
+    "0.25": 0.012128978967384489
+   },
+   "contract_status": "inconclusive"
+  },
+  "flap:flapty": {
+   "verdict": "ok",
+   "best_relative_error": 0.00011740648931644418,
+   "relative_errors": {
+    "3.125e-05": 0.00749225288285822,
+    "6.25e-05": 0.0011261384299852924,
+    "0.000125": 0.00011740648931644418,
+    "0.00025": 0.006064119364130951,
+    "0.0005": 0.015227124280008312
+   },
+   "contract_status": "verified"
+  }
+ },
+ "flap_note": "flap rows are reported, not gating: its response is far from its cap in this pilot"
+}

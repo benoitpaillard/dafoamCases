@@ -49,6 +49,16 @@ def parse_args():
         default=0.02,
         help="Ignore mesh violations below this normalized amount.",
     )
+    parser.add_argument(
+        "--stagnation-evaluations",
+        type=int,
+        default=0,
+        help=(
+            "Stop when the best feasible lift has not improved by more than "
+            "--improvement-tol over this many distinct design evaluations "
+            "(accepted or rejected); zero disables the rule."
+        ),
+    )
     parser.add_argument("--reference-lift", type=float)
     parser.add_argument("--expected-pids", type=int, default=1)
     parser.add_argument("--poll-seconds", type=float, default=10.0)
@@ -71,6 +81,7 @@ def parse_args():
         or args.remesh_max_major < 0
         or args.remesh_lift_gain < 0.0
         or args.mesh_violation_patience < 0
+        or args.stagnation_evaluations < 0
         or args.mesh_violation_relative_limit < 0.0
         or args.kill_after <= 0.0
     ):
@@ -134,12 +145,65 @@ def constraint_violation(values, info):
     return violation
 
 
+def evaluation_stagnation(records, con_info, objective_name, args):
+    """Distinct design evaluations since the best feasible lift last improved.
+
+    Counts every evaluated design, accepted or rejected, because each one costs
+    a flow solution: an optimizer that keeps rejecting trial steps is not
+    making progress either. A failed or infeasible evaluation never improves
+    the best value but does count as an evaluation.
+    """
+    seen = set()
+    best = None
+    best_at = None
+    since = 0
+    evaluations = 0
+    for _key, record in records:
+        design = record.get("xuser")
+        if isinstance(design, dict):
+            identity = tuple(
+                (name, np.ravel(np.asarray(design[name], dtype=float)).round(14).tobytes())
+                for name in sorted(design)
+            )
+        else:
+            identity = ("call", _key)
+        if identity in seen:
+            continue  # function and derivative records of the same design
+        seen.add(identity)
+        evaluations += 1
+        funcs = record.get("funcs", {})
+        lift = None
+        if not record.get("fail", False) and objective_name in funcs:
+            stored = float(np.ravel(np.asarray(funcs[objective_name], dtype=float))[0])
+            lift = -stored if objective_name.endswith(".CL") else stored
+            violation = max(
+                (constraint_violation(funcs[name], info) for name, info in con_info.items() if name in funcs),
+                default=0.0,
+            )
+            if not math.isfinite(lift) or violation > args.feasibility_tol:
+                lift = None
+        if lift is not None and (best is None or lift > best + args.improvement_tol):
+            best, best_at, since = lift, evaluations, 0
+        else:
+            since += 1
+    limit = getattr(args, "stagnation_evaluations", 0)
+    return {
+        "evaluations": evaluations,
+        "best_feasible_lift": best,
+        "best_feasible_evaluation": best_at,
+        "evaluations_since_improvement": since,
+        "limit": limit,
+        "stagnated": bool(limit > 0 and best is not None and since >= limit),
+    }
+
+
 def analyze(decoded, records, args):
     con_info = decoded.get("conInfo", {})
     objective_name = next(
         (name for name in decoded.get("objInfo", {}) if name.endswith(".CL")),
         "high_lift.aero_post.CL",
     )
+    stagnation = evaluation_stagnation(records, con_info, objective_name, args)
     # pyOptSparse normally commits both a function and a derivative record for
     # the same accepted UNO iterate. Keep the newest record for each nMajor so
     # those duplicate rows cannot fill a convergence window by themselves.
@@ -233,9 +297,13 @@ def analyze(decoded, records, args):
     if mesh_checkpoint_due:
         remesh_reasons.append("mesh_quality_violation")
     remesh_due = bool(remesh_reasons)
-    should_stop = converged or remesh_due
+    stagnated = stagnation["stagnated"]
+    should_stop = converged or remesh_due or stagnated
     return {
-        "status": "converged" if converged else ("remesh_due" if remesh_due else "monitoring"),
+        "status": "converged"
+        if converged
+        else ("remesh_due" if remesh_due else ("stagnated" if stagnated else "monitoring")),
+        "evaluation_stagnation": stagnation,
         "history": str(args.history),
         "major_iterations": len(major),
         "feasible_accepted_points": len(qualified),
@@ -260,7 +328,12 @@ def analyze(decoded, records, args):
             "mesh_violation_patience": args.mesh_violation_patience,
             "mesh_violation_relative_limit": args.mesh_violation_relative_limit,
         },
-        "stop_reason": "lift_converged" if converged else (",".join(remesh_reasons) or None),
+        "stop_reason": "lift_converged"
+        if converged
+        else (
+            ",".join(remesh_reasons)
+            or ("no_feasible_lift_improvement" if stagnated else None)
+        ),
         "remesh_due": remesh_due,
         "should_stop": should_stop,
         "checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

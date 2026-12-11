@@ -1,0 +1,232 @@
+{
+ "evaluations": 16,
+ "tolerance_scaled": 0.002,
+ "caps": {
+  "main": 0.11836228051213127,
+  "flap": 0.11836228051213127
+ },
+ "table": [
+  {
+   "evaluation": 0,
+   "CL": 3.148903093628983,
+   "aoa_deg": 10.5,
+   "mainCfMargin": 0.11836201208740854,
+   "flapCfMargin": 0.0241621981387742,
+   "worst_scaled_violation": 0.0,
+   "worst_constraint": null,
+   "feasible": true
+  },
+  {
+   "evaluation": 1,
+   "CL": 3.203542749440373,
+   "aoa_deg": 10.255123820804851,
+   "mainCfMargin": 0.09029564876676857,
+   "flapCfMargin": 0.17264678006509723,
+   "worst_scaled_violation": 0.4586300578029351,
+   "worst_constraint": "high_lift.aero_post.flapCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 2,
+   "CL": 3.2621978600924595,
+   "aoa_deg": 10.574335993843446,
+   "mainCfMargin": 0.09764293324530023,
+   "flapCfMargin": 0.12091357624006682,
+   "worst_scaled_violation": 0.021554972723545007,
+   "worst_constraint": "high_lift.aero_post.flapCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 3,
+   "CL": 3.3176823041532617,
+   "aoa_deg": 11.180573790844877,
+   "mainCfMargin": 0.12739283766974718,
+   "flapCfMargin": 0.11996253155848749,
+   "worst_scaled_violation": 0.07629590371647466,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 4,
+   "CL": 3.336531250500504,
+   "aoa_deg": 11.463460457544889,
+   "mainCfMargin": 0.12063501992850661,
+   "flapCfMargin": 0.11631869395953606,
+   "worst_scaled_violation": 0.019201551427884378,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 5,
+   "CL": 3.336173514001101,
+   "aoa_deg": 11.54498170162471,
+   "mainCfMargin": 0.11882069345654991,
+   "flapCfMargin": 0.11808642839105003,
+   "worst_scaled_violation": 0.0038729647860381577,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 6,
+   "CL": 3.3363066125287233,
+   "aoa_deg": 11.532918627789854,
+   "mainCfMargin": 0.11837301936492466,
+   "flapCfMargin": 0.11840069519661155,
+   "worst_scaled_violation": 0.00032455174329248937,
+   "worst_constraint": "high_lift.aero_post.flapCfMargin",
+   "feasible": true
+  },
+  {
+   "evaluation": 7,
+   "CL": 3.3362744718462642,
+   "aoa_deg": 11.425891882572552,
+   "mainCfMargin": 0.11858730428835752,
+   "flapCfMargin": 0.11829138750890722,
+   "worst_scaled_violation": 0.0019011443109463455,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": true
+  },
+  {
+   "evaluation": 8,
+   "CL": 3.336401350668122,
+   "aoa_deg": 11.478149810608588,
+   "mainCfMargin": 0.11842576209749937,
+   "flapCfMargin": 0.11836896531163676,
+   "worst_scaled_violation": 0.0005363329017779028,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": true
+  },
+  {
+   "evaluation": 9,
+   "CL": 3.336403195428308,
+   "aoa_deg": 11.370008342818144,
+   "mainCfMargin": 0.11855082690999098,
+   "flapCfMargin": 0.11815688786296417,
+   "worst_scaled_violation": 0.0015929601647072245,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": true
+  },
+  {
+   "evaluation": 10,
+   "CL": 3.333208035489492,
+   "aoa_deg": 11.036872967480441,
+   "mainCfMargin": 0.1188155230957355,
+   "flapCfMargin": 0.10798721491275154,
+   "worst_scaled_violation": 0.00382928228184809,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 11,
+   "CL": 3.3347823704047235,
+   "aoa_deg": 11.203440655149294,
+   "mainCfMargin": 0.1194856751469864,
+   "flapCfMargin": 0.11659154719079293,
+   "worst_scaled_violation": 0.009491154023008153,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 12,
+   "CL": 3.335803199206744,
+   "aoa_deg": 11.28672449898372,
+   "mainCfMargin": 0.11882210472049762,
+   "flapCfMargin": 0.11757610123962588,
+   "worst_scaled_violation": 0.0038848880435286004,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": false
+  },
+  {
+   "evaluation": 13,
+   "CL": 3.3363584702407745,
+   "aoa_deg": 11.335580120884266,
+   "mainCfMargin": 0.11849628097072108,
+   "flapCfMargin": 0.11812356119449896,
+   "worst_scaled_violation": 0.0011321212975116124,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": true
+  },
+  {
+   "evaluation": 14,
+   "CL": 3.3364929650886532,
+   "aoa_deg": 11.353151513855366,
+   "mainCfMargin": 0.1184008203319065,
+   "flapCfMargin": 0.11829623394773185,
+   "worst_scaled_violation": 0.00032560896603628375,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": true
+  },
+  {
+   "evaluation": 15,
+   "CL": 3.3365059938196135,
+   "aoa_deg": 11.352891915572336,
+   "mainCfMargin": 0.11836279763963864,
+   "flapCfMargin": 0.1183613223577489,
+   "worst_scaled_violation": 4.369022843619952e-06,
+   "worst_constraint": "high_lift.aero_post.mainCfMargin",
+   "feasible": true
+  }
+ ],
+ "best": {
+  "evaluation": 15,
+  "CL": 3.3365059938196135,
+  "aoa_deg": 11.352891915572336,
+  "mainCfMargin": 0.11836279763963864,
+  "flapCfMargin": 0.1183613223577489,
+  "worst_scaled_violation": 4.369022843619952e-06,
+  "worst_constraint": "high_lift.aero_post.mainCfMargin",
+  "feasible": true,
+  "design": {
+   "patchV": [
+    11.352891915572336
+   ],
+   "flapRotation": [
+    3.0000000000000004
+   ],
+   "flapTranslation": [
+    0.003,
+    -0.002969853982916786
+   ],
+   "mainShape": [
+    -0.0045000000000000005,
+    0.009,
+    0.004499999999999999,
+    0.009,
+    0.009,
+    0.00585652554170092,
+    0.009,
+    -0.0017869489165981602,
+    0.006749999999999999,
+    -0.007643474458299079,
+    0.009,
+    -0.009,
+    -0.009,
+    0.007014785716005406
+   ],
+   "flapShape": [
+    0.0010000000000000002,
+    0.006,
+    0.005,
+    0.006,
+    0.006,
+    0.006,
+    0.006,
+    0.003,
+    -0.006,
+    0.003
+   ]
+  }
+ },
+ "baseline": {
+  "evaluation": 0,
+  "CL": 3.148903093628983,
+  "aoa_deg": 10.5,
+  "mainCfMargin": 0.11836201208740854,
+  "flapCfMargin": 0.0241621981387742,
+  "worst_scaled_violation": 0.0,
+  "worst_constraint": null,
+  "feasible": true
+ },
+ "gain_CL": 0.18760290019063053,
+ "note": "selected from the optimizer history; not validated until its polar is examined"
+}

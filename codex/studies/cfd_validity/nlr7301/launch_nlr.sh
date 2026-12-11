@@ -10,8 +10,8 @@ cp -a "$V/mesh_study" "$R/mesh_study"; cp -a "$V/home" "$R/home"
 img=dafoam/opt-packages:v5.1.0-geograd-stallguard-gmsh
 gid=$(docker run --rm $img getent group dafoamuser | awk -F: '{print $3}')
 docker rm codex-nlr7301 >/dev/null 2>&1 || true
-docker run -d --name codex-nlr7301 --memory 48g --memory-swap 48g --shm-size 8g \
+docker run -d --name codex-nlr7301 --cpus 16 --memory 48g --memory-swap 48g --shm-size 8g \
   --user $(id -u):$(id -g) --group-add $gid --env HOME=/home/dafoamuser --env OMP_NUM_THREADS=1 --env MALLOC_ARENA_MAX=2 \
-  --env N_PROCS=8 --env NLR_PARALLEL=${NLR_PARALLEL:-3} --env STUDY_ROOT=/root_study \
+  --env N_PROCS=8 --env NLR_PARALLEL=2 --env STUDY_ROOT=/root_study \
   --volume $R:/root_study --workdir /root_study --entrypoint bash $img \
   -c "bash /root_study/study/nlr7301/run_nlr.sh >> /root_study/logs/nlr.out 2>&1"

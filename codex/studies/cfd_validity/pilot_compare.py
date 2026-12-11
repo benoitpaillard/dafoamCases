@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # Adjoint (pilot_totals/derivative.json -> totals.json) vs central FD (pilot_fdA/B -> fdA.json, fdB.json), in the cwd.
 # Noise u_R from cold base vs warm base_repeat; k = 2; acceptance per studies/adaptive_topology/derivatives_design.json.
-import json, math
+import json, math, sys
+print('LEGACY DIAGNOSTIC: noise-only labels omit truncation and Taylor checks. '
+      'Use reclassify_stall_derivatives.py for qualification evidence.', file=sys.stderr)
 t=json.load(open("totals.json")); T=t["totals"]
 L={l["label"]:l for f in ("fdA.json","fdB.json") for l in json.load(open(f))["legs"]}
 base=t["legs"][0]["responses"]

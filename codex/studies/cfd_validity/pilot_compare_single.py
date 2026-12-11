@@ -2,6 +2,8 @@
 # Adjoint vs central FD for one derivative-totals file whose legs include base, base_repeat,
 # main10 (+-3, +-1.5 mm) and aoa (+-0.2 deg). Usage: pilot_compare_single.py derivative.json
 import json, math, sys
+print('LEGACY DIAGNOSTIC: noise-only labels omit truncation and Taylor checks. '
+      'Use reclassify_stall_derivatives.py for qualification evidence.', file=sys.stderr)
 t=json.load(open(sys.argv[1])); T=t["totals"]
 L={l["label"]:l for l in t["legs"]}
 print("labels",list(L))

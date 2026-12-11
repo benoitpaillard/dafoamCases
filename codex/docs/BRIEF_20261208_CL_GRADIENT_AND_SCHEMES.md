@@ -1,5 +1,13 @@
 # Brief: CL adjoint, CL roughness and convection-scheme validation (5–8 Dec 2026)
 
+**Review update, 8 December.** The user has authorized the diagnostic work in
+[the execution brief](BRIEF_20261208_STALL_CONSTRAINT_EXECUTION.md), not an
+optimization. The earlier options below are historical. The
+[reclassification](../studies/cfd_validity/STALL_RECLASSIFICATION_20261208.md)
+supersedes the pilot scripts' simplified `verified` labels: it includes
+truncation and Taylor tests, and separates numerical agreement from missing
+experiment provenance/noise evidence. No complete derivative certification follows.
+
 Handover brief for the next agent on the codex case (`dafoamCases/codex`, branch
 `master`, local only, never pushed). It summarises the studies run since the
 incompressible polar (5 Dec 2026) and the decision that is still open. The full
@@ -56,7 +64,7 @@ values before quoting them.
 | FFD | Separated FFD `studies/adaptive_topology/ffd/twoElementFFD_separated_snappy_control_20261005.xyz`; IDWarp rotations off |
 | Scenarios | `high_lift` at α and `stall_probe` at α−1 share one solver; `stall_margin` = CL(α) − CL(α−1). `ENABLE_STALL_SLOPE_CONSTRAINT=0` removes the probe. |
 | Derivative tasks | `derivative-point` and `derivative-totals` via `studies/cfd_validity/quick_pilot.sh NAME TASK POINTFILE` (host launchers `launch_pilot*.sh`) |
-| Acceptance (derivatives) | Frozen in `studies/adaptive_topology/derivatives_design.json`: central FD, k = 2, 5 % ceiling, meaningful-signal rule |
+| Acceptance (derivatives) | Numerical rules referenced from `studies/adaptive_topology/derivatives_design.json`: central FD, k = 2, 5 % ceiling, meaningful signal, truncation uncertainty and Taylor test. The original pilot comparison scripts omitted the last two; the T07 experiment/reference itself was not reproduced. See the reclassification. |
 
 **Incompressible polar on Mantle +1, DAFoam CL by angle**
 
@@ -70,17 +78,20 @@ CLmax is **not mesh-converged**: native +2 reaches 3.27 at 12°.
 
 ### 4.1 Pilot: adjoint vs FD, 10°, residual 1e-8 (5–6 Dec)
 
-Results: separation derivatives verified. CL derivatives failed:
+Original simplified comparisons (not full-contract verification):
+separation showed several agreements, with exceptions. CL comparisons gave:
 
-- control point 10: −5 %;
+- control point 10: approximately −5 %, inconclusive under the pilot uncertainty;
 - AOA: +25 %;
 - stall margin: fails;
 - probe CL: +26 %.
 
 ### 4.2 Adjoint diagnostic D1–D3 (6 Dec)
 
-D1 (no probe), D2 (GMRES 1e-10) and D3 (single scenario at 9°) are all identical
-to the pilot. There is **no scenario leakage** and **no GMRES error**.
+D1 (no probe), D2 (GMRES 1e-10) and D3 (single scenario at 9°) give similar
+gradients to the pilot. These controls do not identify scenario leakage or
+GMRES tolerance as the explanation of the observed discrepancy; they do not
+prove the entire adjoint chain correct.
 
 ### 4.3 Consistency C2/C3 (6 Dec, `launch_pilot_c.sh`)
 
@@ -89,8 +100,9 @@ to the pilot. There is **no scenario leakage** and **no GMRES error**.
   is no floor.
 - **C2, residual 1e-10.** Repeatability improves to 1e-6, but the FD values are
   identical to the 1e-8 ones and the CL adjoint still disagrees (5 % on point 10
-  at 10°, 23 % on AOA, 28–44 % on point 10 at 9°). Separations are verified.
-  **Convergence was not the cause.**
+  at 10°, 23 % on AOA, 28–44 % on point 10 at 9°). Several separation
+  derivatives agree, but their qualification must follow the reclassification.
+  Tightening the residual alone did not remove the discrepancy.
 - **C3.** Unlimited `linearUpwind` stalls at a residual of 1.4e-3.
 
 ### 4.4 Step refinement C4 plus the CD adjoint (6–7 Dec, `launch_pilot_c4.sh`)
@@ -100,10 +112,11 @@ to the pilot. There is **no scenario leakage** and **no GMRES error**.
   The secant slopes zigzag.
 - **The CL response is rugged.** The ripple is about 1e-4 in CL, against a
   repeatability of 1e-6.
-- **The force partials are correct.** The CD adjoint, which uses the same
-  `force` function and the same `normalToFlow` direction code, verifies on AOA at
-  both angles. Separations verify.
-- **Reading.** The adjoint gives the slope of the local smooth branch. At 10° it
+- **Partial evidence from CD.** CD uses the same `force` function, but
+  `parallelToFlow`, whereas CL uses `normalToFlow`. Its small AOA errors in the
+  original comparisons do not independently verify CL partials or the full
+  Taylor criterion. Separation also has unresolved and failed components.
+- **Hypothesis.** The adjoint may give a local branch slope. At 10° it
   falls inside the FD scatter; at 9° it exceeds every secant (0.94 against
   0.50–0.84).
 - **Consequence for the margin.** The stall margin (≈ 0.01) is a difference of
@@ -119,10 +132,10 @@ Method: same 16-point sweep (point 10 from 0 to ±3 mm, AOA from 0 to ±0.2°, 1
 
 | Variant | Result |
 |---|---|
-| R1: Spalding wall function with tolerance 1e-10 and maxIter 100 | Identical to the baseline to 1e-6. **Wall function excluded.** |
+| R1: Spalding wall function with tolerance 1e-10 and maxIter 100 | Identical to the baseline to 1e-6. Its iterative tolerance does not explain the ripple; this does not exclude every wall-model effect. |
 | R2: `vanAlbadaV` | Stalls at a residual of 1.1e-5 |
 | R3, R4: U and p both fixed on the far field | Diverge (over-specified; setup error) |
-| R5: first-order `upwind` | CL rms 3e-7 on point 10, 6e-7 on AOA: **smooth**. The `inletOutlet` switches are still present in R5, so the **ripple source is the `linearUpwindV` limiter**. R5 itself is physically wrong (CL 3.026, dCL/dα < 0 at 10°). |
+| R5: first-order `upwind` | CL rms 3e-7 on point 10, 6e-7 on AOA: much smoother over this sweep. The change also alters the flow (CL 3.026, dCL/dα < 0 at 10°). The limiter is a suspected cause, not isolated by this experiment; retaining `inletOutlet` does not prove its switches occur identically. R5 is not a validated production replacement. |
 | R6: U fixed on the far field, p `fixedGradient` 0 plus pRef | Does not converge (p residual stays at 1). DAFoam rejects `zeroGradient` on `inout`. Not pursued after R5. |
 
 ### 4.6 Smooth second-order candidates S1–S3 on codex (7 Dec, `launch_pilot_s.sh`)
@@ -193,13 +206,14 @@ Prandtl–Glauert equivalent of the measurement.
 **Conclusion.**
 
 - Away from stall the schemes are equivalent.
-- Near CLmax, **`linearUpwindV` is the only scheme faithful to experiment**.
+- At 13.1° on this +1 setup, **`linearUpwindV` agrees better with experiment**.
   `LUST` and cubic stall about 1° earlier than `linearUpwindV` and about 2°
   earlier than the experiment.
 - On +1, all schemes stall before the measured CLmax.
-- Hence, of the schemes tested, the codex sign given by `linearUpwindV`
-  (dCL/d(point 10) > 0) is the most credible. This is **not** a direct
-  validation of that derivative: no experiment varies that control point.
+- This comparison supports retaining `linearUpwindV` provisionally for further
+  diagnostics. It does not rank or validate the sign of the codex shape
+  derivative: no experiment varies that control point, and the models,
+  geometries and mesh sensitivity differ.
 
 **+2 status (running).** `linearUpwindV` at 6, 10 and 13.1°, then 14.1°, then
 `LUST` at the same four angles.
@@ -208,33 +222,39 @@ Prandtl–Glauert equivalent of the measurement.
   so a case can take many hours.
 - Consider whether the +2 cases are worth their cost, or raise the priority
   once `wingopt` finishes.
-- The +2 cases use the corrected Cp extraction (`-fields '(p)'`, see section 7).
+- The repository has corrected Cp extraction (`-fields '(p)'`); the launched
+  remote copy was recorded as retaining the old line. Verify/re-extract +2 Cp
+  after completion before using them (see section 7).
 
 ## 5. What is established and what is not
 
 **Established**
 
-- The adjoint machinery is correct: Jacobian transpose, GMRES, scenario
-  separation, force partials (CD) and separation functions.
-- The CL disagreement comes from a non-smooth discrete CL response caused by the
-  `linearUpwindV` limiter.
-- Separation functions are smooth and their adjoints verify, which makes them
-  suitable optimisation constraints.
+- The sampled CL response depends on the convection scheme and FD step size.
+- The tested GMRES/context controls and tighter residual did not remove the CL gap.
+- Several separation derivatives pass the numerical noise/truncation/Taylor
+  checks, while others fail or remain inconclusive. The full experiment
+  eligibility is incomplete; the sensors remain candidates for investigation.
 
 **Not established**
 
-- That dCL/d(point 10) > 0 is physically right. It is only the most credible
-  sign among the tested schemes.
+- That dCL/d(point 10) > 0 is physically right, or that NLR7301 validates its sign.
+- That the limiter is the unique cause, or that all CL partials are correct.
+- That separation caps replace the stall margin across changing geometries.
 - Mesh convergence of CLmax, of the stall angle or of the ripple amplitude.
 - Behaviour on Mantle +2 for the codex sweeps (not run).
 
-## 6. Open decision (last question to the user, unanswered)
+## 6. Historical options (superseded by the authorized diagnostic sequence)
 
-Instead of answering, the user asked for this brief. The options offered were:
+The original options were recorded before review. On 8 December the user
+authorized the execution brief linked above, with reclassification and offline
+audit first, preliminary calibration, then a gated guard/gradient pilot. No
+option below authorizes an optimization or establishes separation limits.
+The options originally offered were:
 
 | Option | Content | Cost |
 |---|---|---|
-| A (recommended) | Keep `linearUpwindV`. Replace the probe and margin by main/flap separation constraints (≈ 0.05–0.06 on Mantle +1 corresponds to margin ≈ 0). Keep the CL objective at 10° (gradient error 5–15 % against the FD trend). Prepare, but do not launch, a short optimisation pilot. Check the margin a posteriori and re-evaluate retained designs on native +2. | About 1 h of preparation; reversible through environment knobs |
+| A (historical; not adopted as specified) | Keep `linearUpwindV`; investigate separate main/flap separation constraints. The proposed 0.05–0.06 caps were not calibrated for both elements or varying geometry. The stated 5–15 % CL error was a diagnostic comparison, exceeding the cited ceiling in some cases. | Original estimate: about 1 h preparation; not a validated campaign budget |
 | B | Wait for NLR7301 +2 before deciding. | Some hours of waiting |
 | C | Codex sweeps on Mantle +2 with `linearUpwindV`, to see whether the ripple shrinks and the sign holds. | About 10–15 h on jony3; an optimisation would then cost about 3× more |
 

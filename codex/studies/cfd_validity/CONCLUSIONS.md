@@ -1,5 +1,36 @@
 # Validité physique de la CFD de `codex` — constat du 4 décembre 2026
 
+> **Capture incompressible et contrôle +2 — 8 décembre 2026.** La capture
+> codex à 10° atteint CL=3,14726602 au résidu 9,99e-11. Après correction de
+> l'arrondi de densité dans l'extracteur, champs et scalaires de séparation
+> concordent à 1,19e-13 près, sans refaire de CFD. NLR7301/+2 à 13,1° donne
+> CL moyen=3,052448 et S principal=0,00193561, contre 3,027326 et 0,00641070
+> sur +1. Le plafond reste à calibrer ; ni ces valeurs ni le label CL source
+> ne qualifient les gradients. Le point 14,1°/+2 reste arrêté sur demande et
+> les quatre LUST suivants n'ont pas démarré. [Bilan détaillé](STALL_FIELD_AUDIT_20261208.md).
+
+> **Audit pariétal S02 — 8 décembre 2026.** [27 états extraits et comparaison
+> scalaire DAFoam](STALL_FIELD_AUDIT_20261208.md). L'extraction reproduit un état
+> compressible sauvegardé à 1e-11 près, sans résolution CFD supplémentaire.
+> Le biais de projection au bord d'attaque est mesuré ; l'indicateur actuel
+> est conservé. Les seuils de non-décrochage restent à calibrer et aucun
+> gradient n'est certifié par cet accord sur les valeurs.
+
+> **Mise à jour de qualification — 8 décembre 2026.** Les statuts « vérifié »
+> des comparaisons adjoint/DF historiques ci-dessous provenaient de scripts
+> sans troncature ni test de Taylor. Ils sont remplacés par
+> [la reclassification complète des formules](STALL_RECLASSIFICATION_20261208.md).
+> À 10°, les séparations passent plusieurs contrôles numériques, mais la
+> séparation du volet en incidence échoue. À 9°, la séparation du principal
+> selon main10 échoue et sa dérivée en incidence reste non concluante.
+> Les gradients CL restent non qualifiés. Les départs/répétitions des pilotes
+> ne reproduisent pas le contrat T07 : aucun succès numérique ne constitue une
+> certification complète. Les valeurs brutes historiques sont conservées.
+> Le limiteur reste une cause suspectée, non isolée ; CD ne prouve pas les
+> partielles de CL. La comparaison NLR7301 ne valide pas le signe d'une
+> sensibilité de forme sur codex. Le travail autorisé est décrit dans le
+> [brief d'exécution](../../docs/BRIEF_20261208_STALL_CONSTRAINT_EXECUTION.md).
+
 ## Conclusion
 
 La référence du 5 octobre (CL 3,3947 à 14,82°, marge +0,029, 17 096 cellules)
@@ -494,8 +525,9 @@ elle passe par un minimum à la base (0,00232 ; 0,00233 ; 0,00239).
     0,84.
   - Pour une réponse lisse, la dérivée locale se trouve entre ces deux
     pentes.
-- **Les séparations sont vérifiées sur tous les cas qui ont un signal.** Le
-  transposé du jacobien et la résolution GMRES sont donc corrects.
+- **Accords partiels des séparations.** Les labels doivent suivre la
+  reclassification du 8 décembre ; ces contrôles ne prouvent pas à eux seuls
+  l'ensemble du jacobien et de ses produits.
 - **Ce qui reste.** L'erreur porte soit sur les dérivées partielles propres
   au CL (`force`, `normalToFlow`, dF/dW ou dF/dX), soit sur une réponse non
   lisse à une échelle plus petite que 1,5 mm (commutations du limiteur
@@ -534,14 +566,16 @@ sont en /m pour le point 10 et en /° pour l'angle.
   - Ces ondulations du CL, d'environ 1e-4, sont 100 fois plus grandes que la
     reproductibilité (1e-6). La réponse discrète du CL est réellement non
     lisse sous le millimètre et sous 0,1°.
-- **Pas d'erreur de l'adjoint dans la fonction d'effort.**
-  - Le CD, qui utilise le même code `force` et la même rotation de direction
-    liée à l'angle, est vérifié en angle aux deux incidences (0,3 à 1,8 %).
+- **Contrôle partiel par la traînée, sans preuve générale des partielles CL.**
+  - Le CD utilise le même code `force`, mais le mode `parallelToFlow`, contre
+    `normalToFlow` pour CL. Les écarts en angle sont faibles aux deux
+    incidences (0,3 à 1,8 %), sans suffire au test complet de Taylor.
   - Au point 10, le CD est vérifié à 10° ; à 9°, l'écart est de 5 à 10 %.
   - Les séparations sont vérifiées, sauf la séparation du principal au point
     10 à 9° pour les petits pas (6 à 10 %).
-- **Lecture.** L'adjoint donne la pente de la branche lisse locale. Les DF
-  mesurent la tendance moyenne, qui inclut les petits sauts de la réponse.
+- **Hypothèse.** L'adjoint pourrait donner une pente de branche locale et les
+  DF une tendance moyenne. La présence de sauts et cette interprétation de
+  l'adjoint ne sont pas démontrées par les seules sécantes disponibles.
   - À 10°, l'adjoint du CL tombe dans la dispersion des DF (5 à 15 %).
   - À 9°, il dépasse toutes les sécantes (0,94 contre 0,50 à 0,84 /m), ce qui
     est cohérent avec des branches de pente ≈ 0,94 séparées par des sauts
@@ -596,8 +630,10 @@ sont monotones.
   - Les sécantes du point 10 sont monotones : 1,383 ; 1,349 ; … ; 1,253 /m.
   - La base répétée est reproduite à 6e-7 près.
   - Les bascules `inletOutlet` du champ lointain sont toujours présentes
-    dans R5, et la loi de paroi est déjà exclue par R1. **La source des
-    ondulations est donc le limiteur de `linearUpwindV`.**
+    dans R5, mais leur activation peut changer avec l'écoulement. R1 exclut
+    la tolérance itérative testée, pas tout effet de la loi de paroi.
+    **Le limiteur est suspecté ; R5 ne l'isole pas causalement**, car le
+    schéma et l'écoulement changent simultanément.
   - R5 n'est pas une configuration utilisable : il prédit un CL de 3,026 à
     10° et un CL qui décroît déjà avec l'angle (dCL/dα ≈ −0,012 /°), ce
     qui est le décrochage prématuré typique d'un schéma du premier ordre.
@@ -672,9 +708,9 @@ leurs empreintes).
     `linearUpwindV`, et 2° trop tôt par rapport à l'essai.
   - Sur Mantle +1, tous les schémas décrochent avant le CL maximal mesuré
     (14,1°).
-  - Le signe de sensibilité donné par `linearUpwindV` sur le cas codex
-    (point 10 : +) est donc le plus crédible des quatre. Ce n'est pas une
-    validation directe de cette dérivée : aucun essai ne mesure ce point.
+  - Ce résultat soutient une préférence provisoire de schéma pour les
+    diagnostics ; il ne départage pas les signes de sensibilité sur codex.
+    Aucun essai ne mesure la perturbation du point 10 et les modèles diffèrent.
 - **En cours.** Mantle +2 (190 235 cellules), `linearUpwindV` et `LUST` à
   6, 10, 13,1 et 14,1°.
 - La première extraction des Cp avait échoué (p non chargé, il manquait

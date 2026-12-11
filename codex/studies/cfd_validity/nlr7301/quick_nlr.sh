@@ -8,6 +8,7 @@
 STUDY_LIB_ONLY=1 source /root_study/study/run_study.sh
 mesh="$1" aoa="$2" scheme="$3" end="${END:-20000}"
 name="nlr_${mesh}_a${aoa}_${scheme}"; d="$ROOT/cases_nlr/$name"
+[[ -f "$d/user_stop.json" ]] && { say "skip $name: stopped by user; preserve checkpoint"; exit 0; }
 [[ -f "$d/result.json" ]] && { say "skip $name"; exit 0; }
 rm -rf "$d"; mkdir -p "$d/constant" "$d/logs" "$d/0"
 M="$SRC/flow_models/incompressible"

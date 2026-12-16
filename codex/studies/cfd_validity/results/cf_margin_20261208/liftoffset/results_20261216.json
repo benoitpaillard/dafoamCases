@@ -1,0 +1,494 @@
+{
+ "schema": "liftoffset_results_v1",
+ "extracted_utc": "2026-12-16",
+ "host": "jony3",
+ "root": "/home/jony/dafoamRuns/codex_cf_liftoffset_20261215T112819Z",
+ "chain_status": {
+  "stage": "finished",
+  "detail": "plus2=yes",
+  "time": "2026-12-15T22:46:01Z"
+ },
+ "opt_status": {
+  "stage": "completed",
+  "time": "2026-12-15T17:22:37Z"
+ },
+ "opt_exit": {
+  "exit_code": 0,
+  "main_cap": 0.11836228051213127,
+  "flap_cap": 0.024161974743059828,
+  "time": "2026-12-15T17:22:37Z"
+ },
+ "uno_summary": [
+  "Optimization status:\t\t\tSuccess",
+  "Solution status:\t\t\tFeasible KKT point",
+  "Objective value:\t\t\t-3.293749",
+  "Primal feasibility:\t\t\t1.554312e-15",
+  "\u250c Stationarity residual:\t\t0.007334576",
+  "\u2502 Primal feasibility:\t\t\t1.554312e-15",
+  "\u2514 Complementarity residual:\t\t3.014643e-08",
+  "CPU time:\t\t\t\t20676.23s",
+  "Iterations:\t\t\t\t9",
+  "Objective evaluations:\t\t\t12",
+  "Constraints evaluations:\t\t12",
+  "Objective gradient evaluations:\t\t12",
+  "Jacobian evaluations:\t\t\t12",
+  "Hessian evaluations:\t\t\t0"
+ ],
+ "watcher": null,
+ "best": {
+  "evaluations": 12,
+  "tolerance_scaled": 0.002,
+  "caps": {
+   "main": 0.11836228051213127,
+   "flap": 0.024161974743059828
+  },
+  "objective_name": "stall_probe.aero_post.CL",
+  "lift_objective_offset_deg": 1.0,
+  "table": [
+   {
+    "evaluation": 0,
+    "CL": 3.1431684644297184,
+    "aoa_deg": 10.5,
+    "mainCfMargin": 0.11836201208740854,
+    "flapCfMargin": 0.0241621981387742,
+    "worst_scaled_violation": 9.24575564498209e-06,
+    "worst_constraint": "high_lift.aero_post.flapCfMargin",
+    "feasible": true
+   },
+   {
+    "evaluation": 1,
+    "CL": 3.179178469794826,
+    "aoa_deg": 10.100478060236084,
+    "mainCfMargin": 0.09189133290656333,
+    "flapCfMargin": 0.02261542851508939,
+    "worst_scaled_violation": 0.0,
+    "worst_constraint": null,
+    "feasible": true
+   },
+   {
+    "evaluation": 2,
+    "CL": 3.249619515773257,
+    "aoa_deg": 10.493988478305916,
+    "mainCfMargin": 0.1000269526074972,
+    "flapCfMargin": 0.02374878186324669,
+    "worst_scaled_violation": 2.220446049250313e-16,
+    "worst_constraint": "main_fairness.upper_second_difference",
+    "feasible": true
+   },
+   {
+    "evaluation": 3,
+    "CL": 3.267895743636497,
+    "aoa_deg": 10.924715100430422,
+    "mainCfMargin": 0.12103277346575496,
+    "flapCfMargin": 0.02400163603473263,
+    "worst_scaled_violation": 0.022562026872657293,
+    "worst_constraint": "high_lift.aero_post.mainCfMargin",
+    "feasible": false
+   },
+   {
+    "evaluation": 4,
+    "CL": 3.2774287285503316,
+    "aoa_deg": 11.047893012491159,
+    "mainCfMargin": 0.11831543723994864,
+    "flapCfMargin": 0.024323232194317403,
+    "worst_scaled_violation": 0.00667401787198274,
+    "worst_constraint": "high_lift.aero_post.flapCfMargin",
+    "feasible": false
+   },
+   {
+    "evaluation": 5,
+    "CL": 3.290305296568518,
+    "aoa_deg": 11.076050063563189,
+    "mainCfMargin": 0.11035507115238341,
+    "flapCfMargin": 0.0241474796261,
+    "worst_scaled_violation": 4.440892098500626e-16,
+    "worst_constraint": "main_fairness.upper_second_difference",
+    "feasible": true
+   },
+   {
+    "evaluation": 6,
+    "CL": 3.292762138129666,
+    "aoa_deg": 11.160700164624492,
+    "mainCfMargin": 0.11108513317417855,
+    "flapCfMargin": 0.02416187954992428,
+    "worst_scaled_violation": 2.220446049250313e-16,
+    "worst_constraint": "main_fairness.lower_second_difference",
+    "feasible": true
+   },
+   {
+    "evaluation": 7,
+    "CL": 3.2936137167031743,
+    "aoa_deg": 11.144680170897358,
+    "mainCfMargin": 0.11117870569850566,
+    "flapCfMargin": 0.024125049371713253,
+    "worst_scaled_violation": 2.220446049250313e-16,
+    "worst_constraint": "main_fairness.lower_second_difference",
+    "feasible": true
+   },
+   {
+    "evaluation": 8,
+    "CL": 3.2937513328578953,
+    "aoa_deg": 11.153996045757763,
+    "mainCfMargin": 0.11173354692046211,
+    "flapCfMargin": 0.024165583622438695,
+    "worst_scaled_violation": 0.0001493619382210154,
+    "worst_constraint": "high_lift.aero_post.flapCfMargin",
+    "feasible": true
+   },
+   {
+    "evaluation": 9,
+    "CL": 3.2937490589750746,
+    "aoa_deg": 11.150977316172144,
+    "mainCfMargin": 0.11152898378714335,
+    "flapCfMargin": 0.02416178103803405,
+    "worst_scaled_violation": 4.440892098500626e-16,
+    "worst_constraint": "main_fairness.lower_second_difference",
+    "feasible": true
+   },
+   {
+    "evaluation": 10,
+    "CL": 3.2937500286795203,
+    "aoa_deg": 11.152486680964952,
+    "mainCfMargin": 0.11163018940609114,
+    "flapCfMargin": 0.02416192294515732,
+    "worst_scaled_violation": 6.661338147750939e-16,
+    "worst_constraint": "main_fairness.lower_second_difference",
+    "feasible": true
+   },
+   {
+    "evaluation": 11,
+    "CL": 3.2937494209298066,
+    "aoa_deg": 11.153241363361358,
+    "mainCfMargin": 0.11168087222545012,
+    "flapCfMargin": 0.02416194454967156,
+    "worst_scaled_violation": 4.440892098500626e-16,
+    "worst_constraint": "main_fairness.lower_second_difference",
+    "feasible": true
+   }
+  ],
+  "best": {
+   "evaluation": 8,
+   "CL": 3.2937513328578953,
+   "aoa_deg": 11.153996045757763,
+   "mainCfMargin": 0.11173354692046211,
+   "flapCfMargin": 0.024165583622438695,
+   "worst_scaled_violation": 0.0001493619382210154,
+   "worst_constraint": "high_lift.aero_post.flapCfMargin",
+   "feasible": true,
+   "design": {
+    "patchV": [
+     11.153996045757763
+    ],
+    "flapRotation": [
+     3.0000000000000004
+    ],
+    "flapTranslation": [
+     0.003,
+     0.003
+    ],
+    "mainShape": [
+     -0.004499999999999999,
+     0.009,
+     0.0045,
+     0.009,
+     0.009,
+     0.005658569592371878,
+     0.009,
+     -0.0021828608152562436,
+     0.006386189864123959,
+     -0.007841430407628122,
+     0.008272379728247917,
+     -0.009,
+     -0.009,
+     0.005658569592371878
+    ],
+    "flapShape": [
+     0.0010000000000000002,
+     0.006,
+     0.005,
+     0.006,
+     0.006,
+     0.006,
+     0.006,
+     0.003,
+     -0.006,
+     0.003
+    ]
+   }
+  },
+  "baseline": {
+   "evaluation": 0,
+   "CL": 3.1431684644297184,
+   "aoa_deg": 10.5,
+   "mainCfMargin": 0.11836201208740854,
+   "flapCfMargin": 0.0241621981387742,
+   "worst_scaled_violation": 9.24575564498209e-06,
+   "worst_constraint": "high_lift.aero_post.flapCfMargin",
+   "feasible": true
+  },
+  "gain_CL": 0.15058286842817692,
+  "note": "selected from the optimizer history; not validated until its polar is examined"
+ },
+ "polar_plus1": [
+  {
+   "label": "opt_aoa_-1",
+   "aoa_deg": 10.153996045757763,
+   "CL": 3.2960210963310277,
+   "CD": 0.08121321857492406,
+   "mainCfMargin": 0.06691931278295422,
+   "flapCfMargin": 0.05602215651670572,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.96701801184e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_-0.5",
+   "aoa_deg": 10.653996045757763,
+   "CL": 3.299269326706033,
+   "CD": 0.08632713509912954,
+   "mainCfMargin": 0.08743666031509675,
+   "flapCfMargin": 0.038383798680503574,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.98972400875e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_-0.25",
+   "aoa_deg": 10.903996045757763,
+   "CL": 3.299810643449103,
+   "CD": 0.08908230438218426,
+   "mainCfMargin": 0.09910431636185336,
+   "flapCfMargin": 0.030822585379965385,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.99986652754e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_+0",
+   "aoa_deg": 11.153996045757763,
+   "CL": 3.3001979685207035,
+   "CD": 0.09192221386051262,
+   "mainCfMargin": 0.11175444958221024,
+   "flapCfMargin": 0.024151308050936564,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.98519672593e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_+0.25",
+   "aoa_deg": 11.403996045757763,
+   "CL": 3.299525882849273,
+   "CD": 0.09497693633824607,
+   "mainCfMargin": 0.1258338428289307,
+   "flapCfMargin": 0.018371069871350697,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.9696741077e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_+0.5",
+   "aoa_deg": 11.653996045757763,
+   "CL": 3.2969848627314313,
+   "CD": 0.09829784605392672,
+   "mainCfMargin": 0.14178219507615786,
+   "flapCfMargin": 0.013372979978290655,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.91289416169e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_+0.75",
+   "aoa_deg": 11.903996045757763,
+   "CL": 3.29660268184942,
+   "CD": 0.10151309629613486,
+   "mainCfMargin": 0.15872101238501873,
+   "flapCfMargin": 0.009486494349209004,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.90590001795e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_+1",
+   "aoa_deg": 12.153996045757763,
+   "CL": 3.2937319318351226,
+   "CD": 0.10504572076625449,
+   "mainCfMargin": 0.17830218993307606,
+   "flapCfMargin": 0.006462659944106552,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.9903023459e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  },
+  {
+   "label": "opt_aoa_+1.5",
+   "aoa_deg": 12.653996045757763,
+   "CL": 3.2755451782150016,
+   "CD": 0.11372915966682395,
+   "mainCfMargin": 0.2288156884551135,
+   "flapCfMargin": 0.0026401267298490835,
+   "analysis_error": null,
+   "residual_stops": [
+    [
+     "9.995546784e-09",
+     "1e-08"
+    ]
+   ],
+   "status": "completed"
+  }
+ ],
+ "polar_plus1_status": {
+  "stage": "completed",
+  "time": "2026-12-15T19:06:52Z"
+ },
+ "sweep_plus2": [
+  {
+   "label": "opt_aoa_10.654",
+   "aoa_deg": 10.653996045757763,
+   "CL": 3.369153779490458,
+   "CD": 0.07560460900920274,
+   "mainCfMargin": 0.04660459283832784,
+   "flapCfMargin": 0.18890021358671996,
+   "analysis_error": null
+  },
+  {
+   "label": "opt_aoa_11.154",
+   "aoa_deg": 11.153996045757763,
+   "CL": 3.3899329134953216,
+   "CD": 0.07955046084268691,
+   "mainCfMargin": 0.06130045786186758,
+   "flapCfMargin": 0.16181434249229265,
+   "analysis_error": null
+  },
+  {
+   "label": "opt_aoa_11.654",
+   "aoa_deg": 11.653996045757763,
+   "CL": 3.4074018822170595,
+   "CD": 0.08392161228469613,
+   "mainCfMargin": 0.07957368778610435,
+   "flapCfMargin": 0.13563803736047494,
+   "analysis_error": null
+  },
+  {
+   "label": "opt_aoa_12.154",
+   "aoa_deg": 12.153996045757763,
+   "CL": 3.419036395659871,
+   "CD": 0.08894384158279112,
+   "mainCfMargin": 0.10307295726411446,
+   "flapCfMargin": 0.10926166486908805,
+   "analysis_error": null
+  },
+  {
+   "label": "opt_aoa_12.654",
+   "aoa_deg": 12.653996045757763,
+   "CL": 3.4252340902552216,
+   "CD": 0.09473045299730848,
+   "mainCfMargin": 0.13394848009898763,
+   "flapCfMargin": 0.08225439303801511,
+   "analysis_error": null
+  },
+  {
+   "label": "opt_aoa_13.154",
+   "aoa_deg": 13.153996045757763,
+   "CL": 3.4230517390836104,
+   "CD": 0.10169321414748134,
+   "mainCfMargin": 0.17789520954339594,
+   "flapCfMargin": 0.05469071783596026,
+   "analysis_error": null
+  },
+  {
+   "label": "opt_aoa_13.654",
+   "aoa_deg": 13.653996045757763,
+   "CL": 3.4051427405541213,
+   "CD": 0.11064212959977049,
+   "mainCfMargin": 0.2447581067409135,
+   "flapCfMargin": 0.026954259321096803,
+   "analysis_error": null
+  },
+  {
+   "label": "opt_aoa_14.154",
+   "aoa_deg": 14.153996045757763,
+   "CL": 3.33893187811218,
+   "CD": 0.1258317974824198,
+   "mainCfMargin": 0.3482872050804121,
+   "flapCfMargin": 0.004979731080976566,
+   "analysis_error": null
+  }
+ ],
+ "sweep_plus2_status": {
+  "stage": "completed",
+  "time": "2026-12-15T22:46:01Z"
+ },
+ "sweep_plus2_record_problems": [
+  "residual-stop evidence for 7 of 8 solves"
+ ],
+ "sweep_plus2_residual_stops": [
+  [
+   "9.98531961916e-08",
+   "1e-07"
+  ],
+  [
+   "9.9837595003e-08",
+   "1e-07"
+  ],
+  [
+   "9.99118324446e-08",
+   "1e-07"
+  ],
+  [
+   "9.96820064161e-08",
+   "1e-07"
+  ],
+  [
+   "9.9817566296e-08",
+   "1e-07"
+  ],
+  [
+   "9.98311407681e-08",
+   "1e-07"
+  ],
+  [
+   "9.96982719766e-08",
+   "1e-07"
+  ]
+ ],
+ "note": "polar CL is high_lift.aero_post.CL at the leg incidence (probe off in validation). +2 leg opt_aoa_14.154 has no residual stop (ran to the iteration cap, total residual norm 5.1e3): not converged, do not use. best.json CL is the objective (lift at design incidence + 1 deg)."
+}

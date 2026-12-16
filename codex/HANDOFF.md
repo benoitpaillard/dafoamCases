@@ -1,5 +1,44 @@
 # Start here: two-element maximum-lift tool
 
+## December 16, 2026 — lift-offset round (attempt 2) FINISHED: outcome rule FAILS on both criteria
+
+Read-only analysis; nothing launched. Compact evidence:
+`studies/cfd_validity/results/cf_margin_20261208/liftoffset/results_20261216.json`
+(remote root `jony3:/home/jony/dafoamRuns/codex_cf_liftoffset_20261215T112819Z`).
+Chain `finished` 2026-12-15 22:46 UTC.
+
+- **Optimization converged by itself:** Uno Success / Feasible KKT point,
+  9 iterations, 12 evaluations (feasibility 1.6e-15, stationarity 7.3e-3,
+  complementarity 3.0e-8), 5.9 h wall. Watcher active, not triggered (best at
+  evaluation 8, three evaluations since). 10 of 12 evaluations feasible.
+- **Best (evaluation 8):** objective CL(α+1°) 3.29375, design incidence
+  11.154°. **Only the flap cap binds** (0.024166 / 0.024162); main margin
+  0.1117 is below its cap 0.11836. The objective falls with incidence, so the
+  optimizer lowers α until the flap cap (a lower bound on α) stops it: the
+  design incidence is set by the mesh-dependent flap sensor alone.
+- **Geometry:** flap rotation +3° and translation x +3 mm unchanged; flap
+  translation y moved from −3 mm to **+3 mm** (opposite box bound); flap shape
+  identical to the flap-fix design; main shape differs in its aft variables
+  (indices 5, 7–11, 13). The flap is still decided by the window.
+- **Validation polars, Mantle +1:** 9 of 9 converged (residual 1e-8).
+  CL at design 3.30020 = largest CL; parabolic peak 11.120°, i.e. **0.03° below
+  the design incidence** (flap-fix: 0.31° below). Largest CL 3.30020 against
+  3.30727 for flap-fix (−0.0071) and 3.1516 for the baseline (+0.149).
+- **Mantle +2 sweep:** 7 of 8 converged (residual 1e-7). Point 14.154° has no
+  residual stop (ran to the iteration cap): do not use. Largest CL 3.42523 at
+  12.654°; parabolic peak 12.774°, **margin 1.62°** (flap-fix 1.31°, baseline
+  1.84°, same method). Largest CL −0.0006 against flap-fix.
+- **Outcome rule (fixed December 14):** +1 peak ≥ 0.5° above design: **no**
+  (−0.03°). +2 margin ≥ baseline 1.84°: **no** (1.62°). By the rule: do not
+  adopt the formulation; keep the single-point formulation and choose the
+  operating incidence from the polar (the December 14 addendum gives flap-fix
+  at 10.73°: CL 3.3071 with the baseline's margin). The offset moved the peak
+  relative to the design point by about +0.3° on both meshes, short of the
+  required 0.5°.
+
+Scope: Mantle +1 fixed connectivity, local steady-RANS optimum; no snappy
+cross-check, no global or physical maximum claim. No relaunch armed.
+
 ## Flow model switch — December 2026: incompressible `DASimpleFoam` is the default
 
 User decision: the chain now runs incompressible steady RANS (`FLOW_MODEL=incompressible`, same Re,
